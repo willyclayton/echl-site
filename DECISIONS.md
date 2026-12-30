@@ -10,6 +10,7 @@ What Will and Jake have agreed, newest first. One row per decision.
 |---|---|---|---|---|---|---|
 | D-001 | 2026-12-30 | Finished work is always pushed straight to `main`. | It deploys the live site; no side branches to lose track of. | Will | Chat with Claude | Active |
 | D-002 | 2026-12-30 | Track what each of us ships in `CHANGELOG.csv`, with date and time. | So we both know what the other pushed. | Will | Chat with Claude | Active |
+| D-004 | 2026-12-30 | Every idea, decision and change is routed through `PROJECT.md`: ideas to the backlog, agreements to this file, shipped work to the changelog. | One process both of us and Claude follow. | Will | Chat with Claude | Active |
 | D-003 | 2026-12-30 | No design or organization changes to the site until we have reviewed the research together. | Avoid redesigning on a hunch. | Will | Chat with Claude | Active |
 
 ## Waiting for a decision
