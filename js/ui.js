@@ -27,9 +27,10 @@ export const statusText = g => isLive(g) ? `● LIVE ${g.clock || g.text}` : sta
 // W / L / O (overtime or shootout loss) from a team's point of view
 export const result = (g, t) => { const me = g.h == t ? g.hg : g.vg, op = g.h == t ? g.vg : g.hg; return me > op ? 'W' : /OT|SO/i.test(g.text) ? 'O' : 'L'; };
 
+export const fav = () => localStorage.getItem('fav') || '';
 export function gameCard(g) {
   const s = started(g), hw = s && g.hg > g.vg, vw = s && g.vg > g.hg;
-  return `<a class="game ${isLive(g) ? 'live' : ''}" href="#/game/${g.id}">
+  return `<a class="game ${isLive(g) ? 'live' : ''} ${fav() && (g.h == fav() || g.v == fav()) ? 'fav' : ''}" href="#/game/${g.id}">
     <div class="st"><span>${esc(statusText(g))}</span><span>${dstr(g.date)}</span></div>
     <div class="row ${isFinal(g) && !vw ? 'lose' : ''}"><img src="${logo(g.v)}" alt=""><span>${esc(g.vn)}</span><b>${s ? g.vg : ''}</b></div>
     <div class="row ${isFinal(g) && !hw ? 'lose' : ''}"><img src="${logo(g.h)}" alt=""><span>${esc(g.hn)}</span><b>${s ? g.hg : ''}</b></div>
@@ -107,3 +108,29 @@ export function safeHtml(html) {
 document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && !t.getAttribute('onerror')) t.style.visibility = 'hidden'; }, true);
 
 export const storyCard = n => `<a class="story" href="${esc(n.url)}" target="_blank" rel="noopener"><div class="im">${n.image ? `<img loading="lazy" src="${esc(n.image)}" alt="">` : ''}</div><div class="bd"><div class="dt">${dstr(n.date, { weekday: 'long', month: 'long', day: 'numeric' })}</div><div class="tt">${esc(n.title)}</div><span class="btn">Read story on echl.com ↗</span></div></a>`;
+
+export const PAL = ['#002d72', '#c8102e', '#1a9b5f', '#e08a1e', '#7b3fb3', '#0a9bb5', '#5a6474', '#b5127a', '#6b8e23', '#444'];
+/* Step-line race chart. series: [{name, code, color, href, pts:[{t,y}]}] */
+export function raceChart(series, { h = 340 } = {}) {
+  const all = series.flatMap(s => s.pts); if (!all.length) return '<div class="empty">No games played yet.</div>';
+  const W = 800, pl = 30, pr = 48, pt = 10, pb = 22, t0 = Math.min(...all.map(p => p.t)), t1 = Math.max(...all.map(p => p.t)), my = Math.max(1, ...all.map(p => p.y));
+  const X = t => pl + (t - t0) / ((t1 - t0) || 1) * (W - pl - pr), Y = y => h - pb - y / my * (h - pt - pb);
+  const labels = series.map(s => ({ s, y: Y(s.pts.at(-1)?.y || 0) })).sort((a, b) => a.y - b.y);
+  labels.forEach((l, i) => { if (i && l.y - labels[i - 1].y < 11) l.y = labels[i - 1].y + 11; });
+  return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto">
+    ${[0, .25, .5, .75, 1].map(f => { const v = Math.round(my * f); return `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl - 5}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`; }).join('')}
+    ${[0, .25, .5, .75, 1].map(f => { const t = t0 + (t1 - t0) * f; return `<text x="${X(t)}" y="${h - 6}" text-anchor="middle">${new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</text>`; }).join('')}
+    ${series.map(s => `<a href="${s.href}"><path class="ln" data-tip="${esc(`${s.name} — ${s.pts.at(-1)?.y || 0} pts in ${s.pts.length} GP`)}" d="M${X(t0)},${Y(0)}${s.pts.map(p => `H${X(p.t).toFixed(1)}V${Y(p.y).toFixed(1)}`).join('')}" fill="none" stroke="${s.color}" stroke-width="2.2"/></a>`).join('')}
+    ${labels.map(l => `<text x="${W - pr + 5}" y="${l.y + 3}" style="fill:${l.s.color};font-weight:700">${esc(l.s.code)}</text>`).join('')}</svg>`;
+}
+/* Cumulative shots through a game with goal markers. */
+export function flowChart(events, { H, V, name }) {
+  const sec = e => { const [m, s] = String(e.time_formatted || e.time || '0:00').split(':').map(Number); return (num(e.period_id) - 1) * 1200 + (m || 0) * 60 + (s || 0); };
+  const ev = events.filter(e => (e.event === 'shot' && !e.game_goal_id) || e.event === 'goal').map(e => ({ t: sec(e), home: e.home === '1', goal: e.event === 'goal', e })).sort((a, b) => a.t - b.t);
+  const W = 800, h = 220, pl = 28, pr = 64, pb = 20, T = Math.max(3600, ...ev.map(e => e.t)), cnt = { true: 0, false: 0 }, path = { true: '', false: '' }, dots = [];
+  const my = Math.max(1, ev.filter(e => e.home).length, ev.filter(e => !e.home).length), X = t => pl + t / T * (W - pl - pr), Y = y => h - pb - y / my * (h - pb - 10);
+  for (const e of ev) { const n = ++cnt[e.home]; path[e.home] += `H${X(e.t).toFixed(1)}V${Y(n).toFixed(1)}`; if (e.goal) dots.push(`<circle data-tip="${esc(`GOAL ${e.home ? H.code : V.code} — ${name(e.e) || ''} · P${e.e.period_id} ${e.e.time_formatted || e.e.time}`)}" cx="${X(e.t)}" cy="${Y(n)}" r="6" fill="${e.home ? 'var(--acc)' : 'var(--acc2)'}" stroke="#fff" stroke-width="2"/>`); }
+  const per = []; for (let t = 0, i = 1; t < T; t += 1200, i++) per.push(`<line x1="${X(t)}" x2="${X(t)}" y1="6" y2="${h - pb}" stroke="var(--line)"/><text x="${X(Math.min(T, t + 1200) / 2 + t / 2)}" y="${h - 5}" text-anchor="middle">${i > 3 ? 'OT' : 'Period ' + i}</text>`);
+  return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto">${per.join('')}<line x1="${pl}" x2="${W - pr}" y1="${h - pb}" y2="${h - pb}" stroke="var(--mute)"/>
+    ${[[true, 'var(--acc)', H], [false, 'var(--acc2)', V]].map(([k, col, T2]) => `<path d="M${X(0)},${Y(0)}${path[k]}H${X(T)}" fill="none" stroke="${col}" stroke-width="2.5"/><text x="${W - pr + 5}" y="${Y(cnt[k]) + 3}" style="fill:${col};font-weight:700">${esc(T2.code)} ${cnt[k]}</text>`).join('')}${dots.join('')}</svg>`;
+}

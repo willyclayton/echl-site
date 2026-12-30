@@ -94,3 +94,11 @@ img.logo{border-radius:8px}.head img.logo[src*="120x160"]{width:84px;height:112p
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero .big{min-height:200px}}
 .hero .list a.btn{background:var(--acc);color:#fff;border-left:0;text-align:center;font-size:15px;padding:11px}
 #seasonSel{max-width:190px}.top{gap:12px}
+
+.ln{transition:stroke-width .1s;cursor:pointer}.ln:hover{stroke-width:5}
+tr.fav td:first-child{box-shadow:inset 4px 0 0 var(--acc2)}tr.fav{background:#fff6dc!important}
+.game.fav{border-left:4px solid var(--acc2)}
+.pcs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 28px}.pc{display:grid;grid-template-columns:110px 1fr 48px 44px;gap:10px;align-items:center}.pc b{text-align:right}.pc small{font-weight:400;color:var(--mute)}.pc .split i{background:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+nav a{padding:7px 9px}
+@media(max-width:900px){.pcs{grid-template-columns:1fr}}
