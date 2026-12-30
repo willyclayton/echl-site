@@ -1,14 +1,14 @@
-date,who,feature
-2026-12-29,Will,"Launched the site: scores, schedules, standings, stats, teams, players and game detail"
-2026-12-29,Will,News section and light navy-and-red look
-2026-12-29,Will,"Followed team, playoff race, game flow, percentiles and League page"
-2026-12-29,Will,"Polish pass: page banners, team menu, footer, loading skeletons, mobile header"
-2026-12-30,Will,"Scorers on score cards, top performers, matchup previews and team comparison"
-2026-12-30,Will,"Bottom tab bar, pinned name columns, sticky tabs, CSV export, glossary, per-game stats, search shortcuts"
-2026-12-30,Will,Renamed the site to Hockey Explorer
-2026-12-30,Will,Score strip is now an auto-scrolling ticker
-2026-12-30,Jake,Four homepage mock-ups with a side-by-side chooser page
-2026-12-30,Jake,NHL-style mock-up rebuilt from the real NHL layout
-2026-12-30,Jake,"Blended homepage mock-up: NHL-style layout, featured game, team picker, playoff race"
-2026-12-30,Jake,Blended design is now the live homepage
-2026-12-30,Jake,Homepage featured game is now a swipeable row of the day's games
+datetime,who,feature
+2026-12-29 22:19,Will,"Launched the site: scores, schedules, standings, stats, teams, players and game detail"
+2026-12-29 22:27,Will,News section and light navy-and-red look
+2026-12-29 22:38,Will,"Followed team, playoff race, game flow, percentiles and League page"
+2026-12-29 22:47,Will,"Polish pass: page banners, team menu, footer, loading skeletons, mobile header"
+2026-12-30 07:23,Will,"Scorers on score cards, top performers, matchup previews and team comparison"
+2026-12-30 07:41,Will,"Bottom tab bar, pinned name columns, sticky tabs, CSV export, glossary, per-game stats, search shortcuts"
+2026-12-30 11:09,Will,Renamed the site to Hockey Explorer
+2026-12-30 11:13,Will,Score strip is now an auto-scrolling ticker
+2026-12-30 11:17,Jake,Four homepage mock-ups with a side-by-side chooser page
+2026-12-30 11:21,Jake,NHL-style mock-up rebuilt from the real NHL layout
+2026-12-30 12:02,Jake,"Blended homepage mock-up: NHL-style layout, featured game, team picker, playoff race"
+2026-12-30 12:13,Jake,Blended design is now the live homepage
+2026-12-30 12:19,Jake,Homepage featured game is now a swipeable row of the day's games
