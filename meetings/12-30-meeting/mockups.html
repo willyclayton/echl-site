@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/30 meeting — mock-ups</title>
+<style>
+:root{--bg:#eef0f4;--panel:#fff;--line:#d5d9e1;--text:#141a24;--mute:#5a6474;--acc:#002d72;--red:#c8102e;--good:#1a9b5f;--wire:#c9ced8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header.pg{background:#000;color:#fff;padding:18px 20px}
+header.pg h1{margin:0;font-size:22px}
+header.pg p{margin:4px 0 0;color:#cfd3da;font-size:13px;max-width:70ch}
+nav.toc{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+nav.toc a{flex:none;color:var(--acc);text-decoration:none;font-weight:600;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:99px}
+main{max-width:1100px;margin:0 auto;padding:8px 16px 60px}
+section.topic{margin-top:34px;scroll-margin-top:60px}
+section.topic>h2{font-size:20px;margin:0 0 2px}
+.q{color:var(--mute);margin:0 0 14px;max-width:75ch}
+.opts{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.opt{flex:none;width:320px;max-width:100%}
+.opt.wide{width:min(100%,520px)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:#343c49;color:#fff;margin-bottom:6px}
+.tag.now{background:#7a8494}.tag.rec{background:var(--good)}
+.opt h3{margin:0 0 8px;font-size:15px}
+.phone{background:var(--panel);border:2px solid #343c49;border-radius:18px;overflow:hidden;font-size:12px}
+.bar{background:#000;color:#fff;padding:8px 10px;font-weight:800;font-size:12px;display:flex;justify-content:space-between}
+.pad{padding:10px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:10px 0 5px}
+.lbl:first-child{margin-top:0}
+.box{border:1px dashed var(--wire);border-radius:6px;background:#f6f7fa;color:var(--mute);display:grid;place-items:center;text-align:center;padding:8px;font-size:11px}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.game{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff}
+.game .st{font-size:9px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.game div{display:flex;justify-content:space-between;font-weight:700}
+.game.mine{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.bnav{display:flex;border-top:2px solid #343c49;background:#fff}
+.bnav span{flex:1;text-align:center;padding:8px 2px;font-size:10px;font-weight:700;color:var(--mute)}
+.bnav span.on{color:var(--acc)}.bnav span.new{background:#e6f4ec;color:var(--good)}
+.menu{display:flex;flex-wrap:wrap;gap:4px;background:#000;padding:8px;border-radius:6px}
+.menu span{color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:3px}
+.menu span.mv{background:var(--good)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left}
+tr.me td{background:#e8eefa;font-weight:700}
+.scroll{overflow-x:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:8px}
+.seg span{padding:4px 9px;font-size:11px;font-weight:700;color:var(--mute)}
+.seg span.on{background:var(--acc);color:#fff}
+.more{display:block;text-align:center;color:var(--acc);font-weight:700;padding:8px 0 0}
+.pct{display:grid;grid-template-columns:86px 1fr 30px;gap:8px;align-items:center;margin:7px 0}
+.pct .track{height:10px;background:#e3e6ec;border-radius:99px;position:relative}
+.pct .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.pct b{text-align:right}
+.cell{display:inline-block;min-width:44px;padding:2px 5px;border-radius:3px;text-align:right}
+.note{font-size:11px;color:var(--mute);margin-top:8px}
+.pros{font-size:13px;margin:10px 0 0;padding-left:18px;color:var(--text)}
+.pros li{margin:2px 0}
+.fake{background:#fff7d6;border:1px solid #e6d58a;border-radius:6px;padding:8px 12px;font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="pg">
+  <h1>12/30 meeting — mock-ups</h1>
+  <p>Rough wireframes to point at while we talk. Each topic matches a numbered item in the agenda. Nothing here is built on the real site.</p>
+</header>
+<nav class="toc" aria-label="Topics">
+  <a href="#t1">1 Homepage</a><a href="#t2">2 Menus</a><a href="#t3">3 Stats tables</a><a href="#t4">4 Percentiles</a><a href="#t5">5 Ratings &amp; odds</a><a href="#t6">6 My team</a>
+</nav>
+<main>
+<div class="fake"><b>All names and numbers below are made up</b> to show layout only. Grey <span class="tag now">Today</span> = roughly what the site does now. Green <span class="tag rec">Suggested</span> = what the research points toward.</div>
+
+<section class="topic" id="t1">
+  <h2>1. Homepage: what comes first?</h2>
+  <p class="q">Research: scores are why people come and why they come back. Do we lead with tonight's games, or keep the magazine-style front page?</p>
+  <div class="opts">
+    <div class="opt"><span class="tag now">Today</span><h3>A. Front page</h3>
+      <div class="phone"><div class="bar"><span>HOCKEY EXPLORER</span><span>☰</span></div><div class="pad">
+        <div class="lbl">Featured games (swipe)</div><div class="box" style="height:70px">One big game card, swipe for more</div>
+        <div class="lbl">Pick your team</div><div class="box" style="height:34px">Row of team logos</div>
+        <div class="lbl">Must watch</div><div class="row"><div class="box" style="height:54px">Story</div><div class="box" style="height:54px">Story</div></div>
+        <div class="lbl">Spotlight</div><div class="box" style="height:54px">Story photos</div>
+        <div class="lbl">Notebooks · Transactions · Stat leaders</div><div class="box" style="height:40px">Lists</div>
+      </div><div class="bnav"><span class="on">Home</span><span>Scores</span><span>Standings</span><span>Stats</span><span>More</span></div></div>
+      <ul class="pros"><li>Looks like a big league site</li><li>Most of the screen is stories that open on echl.com</li><li>Standings are not on the page</li></ul>
+    </div>
+    <div class="opt"><span class="tag rec">Suggested</span><h3>B. Scores first</h3>
+      <div class="phone"><div class="bar"><span>HOCKEY EXPLORER</span><span>☰</span></div><div class="pad">
+        <div class="lbl">Tonight · Wed Dec 30</div>
+        <div class="game mine"><div class="st">Final · your team</div><div><span>Toledo</span><span>4</span></div><div><span>Fort Wayne</span><span>2</span></div></div>
+        <div class="row" style="margin-top:6px"><div class="game"><div class="st">2nd 11:40</div><div><span>FLA</span><span>1</span></div><div><span>SC</span><span>1</span></div></div><div class="game"><div class="st" style="color:var(--mute)">7:05 PM</div><div><span>KC</span><span>–</span></div><div><span>IDH</span><span>–</span></div></div></div>
+        <div class="lbl">Playoff race · Central</div><div class="box" style="height:58px">Top of the division + cut line</div>
+        <div class="lbl">Leaders</div><div class="box" style="height:40px">Points · Goals · Save %</div>
+        <div class="lbl">Headlines</div><div class="box" style="height:34px">3 text links to echl.com</div>
+      </div><div class="bnav"><span class="on">Home</span><span>Scores</span><span>Standings</span><span>Stats</span><span>More</span></div></div>
+      <ul class="pros"><li>Your team's score with no tapping</li><li>Everything on screen is our own data</li><li>Less "big league" polish; news shrinks to links</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t2">
+  <h2>2. Menus: order and phone bar slots</h2>
+  <p class="q">Research: big sites put Scores first (ESPN, NHL.com) and keep navigation visible on phones. Two small questions: where does News go, and does Home earn a slot on the phone bar?</p>
+  <div class="opts">
+    <div class="opt wide"><span class="tag now">Today</span><h3>A. Top menu</h3>
+      <div class="menu"><span>News</span><span>Scores</span><span>Schedule</span><span>Standings</span><span>Stats</span><span>Teams ▾</span><span>More ▾</span></div>
+      <h3 style="margin-top:14px">A. Phone bar</h3>
+      <div class="phone"><div class="bnav" style="border-top:0"><span class="on">Home</span><span>Scores</span><span>Standings</span><span>Stats</span><span>More</span></div></div>
+      <ul class="pros"><li>Schedule and Teams are two taps away on a phone</li></ul>
+    </div>
+    <div class="opt wide"><span class="tag rec">Suggested</span><h3>B. Top menu</h3>
+      <div class="menu"><span>Scores</span><span>Schedule</span><span>Standings</span><span>Stats</span><span>Teams ▾</span><span class="mv">News</span><span>More ▾</span></div>
+      <h3 style="margin-top:14px">B. Phone bar</h3>
+      <div class="phone"><div class="bnav" style="border-top:0"><span class="on">Scores</span><span>Standings</span><span>Stats</span><span class="new">My team</span><span>More</span></div></div>
+      <ul class="pros"><li>The logo already goes Home, so the slot goes to "My team" (or Teams until one is picked)</li><li>Risk: regulars dislike menu changes — do it once, not twice</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t3">
+  <h2>3. Stats tables: how much to show by default</h2>
+  <p class="q">Research: show fewer columns on phones, pin the name, and let people ask for more. The player career table has 12 stat columns today.</p>
+  <div class="opts">
+    <div class="opt"><span class="tag now">Today</span><h3>A. Everything, scroll sideways</h3>
+      <div class="phone"><div class="pad"><div class="scroll"><table>
+        <tr><th>Player</th><th>GP</th><th>G</th><th>A</th><th>PTS</th><th>+/-</th><th>PIM</th><th>PPG</th><th>SHG</th><th>GWG</th><th>S</th><th>S%</th></tr>
+        <tr><td>A. Sample</td><td>28</td><td>17</td><td>21</td><td>38</td><td>+12</td><td>14</td><td>6</td><td>1</td><td>4</td><td>96</td><td>17.7</td></tr>
+        <tr><td>B. Example</td><td>29</td><td>12</td><td>24</td><td>36</td><td>+8</td><td>22</td><td>3</td><td>0</td><td>2</td><td>81</td><td>14.8</td></tr>
+        <tr><td>C. Placeholder</td><td>27</td><td>15</td><td>18</td><td>33</td><td>+5</td><td>30</td><td>5</td><td>0</td><td>3</td><td>88</td><td>17.0</td></tr>
+        <tr><td>D. Demo</td><td>29</td><td>9</td><td>23</td><td>32</td><td>-2</td><td>8</td><td>2</td><td>1</td><td>1</td><td>70</td><td>12.9</td></tr>
+      </table></div></div></div>
+      <ul class="pros"><li>Nothing hidden</li><li>Only 3–4 columns fit; the rest is off-screen</li></ul>
+    </div>
+    <div class="opt"><span class="tag rec">Suggested</span><h3>B. Five columns + switches</h3>
+      <div class="phone"><div class="pad">
+        <div class="seg"><span class="on">Totals</span><span>Per game</span></div>
+        <table>
+        <tr><th>Player</th><th>GP</th><th>G</th><th>A</th><th>PTS ▾</th><th>+/-</th></tr>
+        <tr><td>1 &nbsp;A. Sample</td><td>28</td><td>17</td><td>21</td><td><b>38</b></td><td>+12</td></tr>
+        <tr><td>2 &nbsp;B. Example</td><td>29</td><td>12</td><td>24</td><td><b>36</b></td><td>+8</td></tr>
+        <tr><td>3 &nbsp;C. Placeholder</td><td>27</td><td>15</td><td>18</td><td><b>33</b></td><td>+5</td></tr>
+        <tr><td>4 &nbsp;D. Demo</td><td>29</td><td>9</td><td>23</td><td><b>32</b></td><td>-2</td></tr>
+        </table>
+        <span class="more">More stats ›</span>
+        <div class="note">Tap any column heading for a one-line definition.</div>
+      </div></div>
+      <ul class="pros"><li>Fits a phone with no scrolling</li><li>Stat fans need one extra tap for PIM, PPG, S%…</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t4">
+  <h2>4. Percentiles on player pages</h2>
+  <p class="q">Research: "better than 91% of the league" is the easiest summary for casual fans (Baseball Savant, hockey player cards). Shown above the real numbers, never instead of them.</p>
+  <div class="opts">
+    <div class="opt"><span class="tag now">Today</span><h3>A. Numbers only</h3>
+      <div class="phone"><div class="pad">
+        <div style="font-weight:800;font-size:15px">A. Sample <span style="color:var(--mute);font-weight:600;font-size:11px">· F · Toledo</span></div>
+        <div class="row" style="margin-top:8px"><div class="box"><b style="color:var(--text);font-size:15px">28</b>GP</div><div class="box"><b style="color:var(--text);font-size:15px">17</b>G</div><div class="box"><b style="color:var(--text);font-size:15px">21</b>A</div><div class="box"><b style="color:var(--text);font-size:15px">38</b>PTS</div></div>
+        <div class="lbl">Career</div><div class="box" style="height:70px">Season-by-season table</div>
+      </div></div>
+      <ul class="pros"><li>Is 38 points in 28 games good? The page doesn't say.</li></ul>
+    </div>
+    <div class="opt"><span class="tag rec">Suggested</span><h3>B. Percentile bars + rank</h3>
+      <div class="phone"><div class="pad">
+        <div style="font-weight:800;font-size:15px">A. Sample <span style="color:var(--mute);font-weight:600;font-size:11px">· F · Toledo</span></div>
+        <div style="margin:4px 0 8px;font-weight:700;color:var(--acc)">3rd in the league in points</div>
+        <div class="lbl">Compared with ECHL forwards (10+ games)</div>
+        <div class="pct"><span>Points / game</span><div class="track"><div class="fill" style="width:97%;background:#c8102e"></div></div><b>97</b></div>
+        <div class="pct"><span>Goals / game</span><div class="track"><div class="fill" style="width:94%;background:#d2453c"></div></div><b>94</b></div>
+        <div class="pct"><span>Assists / game</span><div class="track"><div class="fill" style="width:88%;background:#dd7a6c"></div></div><b>88</b></div>
+        <div class="pct"><span>Shots / game</span><div class="track"><div class="fill" style="width:71%;background:#e5aca3"></div></div><b>71</b></div>
+        <div class="pct"><span>Plus / minus</span><div class="track"><div class="fill" style="width:52%;background:#b9bec8"></div></div><b>52</b></div>
+        <div class="pct"><span>Penalty min.</span><div class="track"><div class="fill" style="width:24%;background:#7f9bd0"></div></div><b>24</b></div>
+        <div class="note">50 = league average. Red = high, blue = low.</div>
+        <div class="lbl">Career</div><div class="box" style="height:40px">Season-by-season table (unchanged)</div>
+      </div></div>
+      <ul class="pros"><li>Answers "is he good?" at a glance</li><li>Needs a minimum-games rule, and a choice of which 5–6 stats</li><li>Risk: people read only the colours</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t5">
+  <h2>5. Team ratings and playoff odds (the 538 idea)</h2>
+  <p class="q">Research: FiveThirtyEight's NHL page was one rating plus three chances per team, with a plain-language "how this works" page. We can compute this from scores alone — but only worth showing if it beats the standings at predicting past ECHL seasons.</p>
+  <div class="opts">
+    <div class="opt wide"><span class="tag">New idea</span><h3>A. Forecast table</h3>
+      <div class="phone"><div class="pad">
+        <table>
+        <tr><th>Team</th><th>Rating</th><th>Make playoffs</th><th>Win Cup</th></tr>
+        <tr><td>Toledo</td><td>1562</td><td><span class="cell" style="background:#1a9b5f;color:#fff">&gt;99%</span></td><td><span class="cell" style="background:#bfe3cf">14%</span></td></tr>
+        <tr><td>Florida</td><td>1548</td><td><span class="cell" style="background:#2aa66b;color:#fff">96%</span></td><td><span class="cell" style="background:#cdeadb">11%</span></td></tr>
+        <tr><td>Kansas City</td><td>1531</td><td><span class="cell" style="background:#5dbb8d;color:#fff">88%</span></td><td><span class="cell" style="background:#dcf0e5">8%</span></td></tr>
+        <tr><td>Fort Wayne</td><td>1507</td><td><span class="cell" style="background:#a5d9bf">61%</span></td><td><span class="cell" style="background:#eaf6ef">3%</span></td></tr>
+        <tr><td>Wheeling</td><td>1489</td><td><span class="cell" style="background:#d3ecde">34%</span></td><td><span class="cell" style="background:#f4faf6">1%</span></td></tr>
+        <tr><td>Cincinnati</td><td>1455</td><td><span class="cell" style="background:#eef7f2">7%</span></td><td><span class="cell">&lt;1%</span></td></tr>
+        </table>
+        <div class="note">Fan-built estimate from game results. Updated this morning. <u>How this works</u></div>
+      </div></div>
+    </div>
+    <div class="opt wide"><span class="tag">New idea</span><h3>B. Simpler: points pace vs. the cut line</h3>
+      <div class="phone"><div class="pad">
+        <div style="font-weight:700">Toledo — on pace for 98 points</div>
+        <svg viewBox="0 0 300 130" role="img" aria-label="Line chart: Toledo's points pace stays above the playoff cut line" style="width:100%;height:auto;margin-top:6px">
+          <line x1="30" y1="110" x2="290" y2="110" stroke="#c9ced8"/><line x1="30" y1="10" x2="30" y2="110" stroke="#c9ced8"/>
+          <line x1="30" y1="110" x2="290" y2="42" stroke="#5a6474" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <polyline fill="none" stroke="#002d72" stroke-width="2.5" points="30,110 55,100 80,96 105,84 130,80 150,68"/>
+          <polyline fill="none" stroke="#002d72" stroke-width="2" stroke-dasharray="2 4" points="150,68 290,22"/>
+          <circle cx="150" cy="68" r="4" fill="#002d72"/>
+          <text x="286" y="18" font-size="10" text-anchor="end" fill="#002d72" font-weight="700">Toledo pace</text>
+          <text x="286" y="74" font-size="10" text-anchor="end" fill="#5a6474">Playoff cut line</text>
+          <text x="30" y="124" font-size="9" fill="#5a6474">Oct</text><text x="150" y="124" font-size="9" fill="#5a6474" text-anchor="middle">Today</text><text x="290" y="124" font-size="9" fill="#5a6474" text-anchor="end">Apr</text>
+        </svg>
+        <div class="note">No model needed — just arithmetic on the standings.</div>
+      </div></div>
+      <ul class="pros"><li>A is the "wow" feature; needs a back-test and the exact ECHL playoff rules first</li><li>B is cheap, can't be "wrong", and builds on the Playoff race page we already have</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t6">
+  <h2>6. Picking a team should pay off everywhere</h2>
+  <p class="q">Research: "follow my team" is the one personalization every big site has. Ours is saved already — the question is how much it changes.</p>
+  <div class="opts">
+    <div class="opt"><span class="tag rec">Suggested</span><h3>Score strip: your game first</h3>
+      <div class="phone"><div class="pad"><div class="row">
+        <div class="game mine"><div class="st">Final</div><div><span>TOL</span><span>4</span></div><div><span>FW</span><span>2</span></div></div>
+        <div class="game"><div class="st">2nd</div><div><span>FLA</span><span>1</span></div><div><span>SC</span><span>1</span></div></div>
+        <div class="game"><div class="st" style="color:var(--mute)">7:05</div><div><span>KC</span><span>–</span></div><div><span>IDH</span><span>–</span></div></div>
+      </div></div></div>
+    </div>
+    <div class="opt"><span class="tag rec">Suggested</span><h3>Standings: your row marked</h3>
+      <div class="phone"><div class="pad"><table>
+        <tr><th>Central</th><th>GP</th><th>W</th><th>L</th><th>PTS</th></tr>
+        <tr><td>1 &nbsp;Kansas City</td><td>29</td><td>19</td><td>8</td><td><b>40</b></td></tr>
+        <tr class="me"><td>2 &nbsp;Toledo ★</td><td>28</td><td>18</td><td>8</td><td>38</td></tr>
+        <tr><td>3 &nbsp;Fort Wayne</td><td>29</td><td>15</td><td>11</td><td><b>33</b></td></tr>
+        <tr><td>4 &nbsp;Wheeling</td><td>28</td><td>13</td><td>12</td><td><b>29</b></td></tr>
+      </table></div></div>
+    </div>
+    <div class="opt"><span class="tag rec">Suggested</span><h3>Home: last and next game</h3>
+      <div class="phone"><div class="pad"><div class="row">
+        <div class="game mine"><div class="st" style="color:var(--mute)">Last · Tue</div><div><span>TOL</span><span>4</span></div><div><span>FW</span><span>2</span></div></div>
+        <div class="game mine"><div class="st" style="color:var(--mute)">Next · Fri 7:15</div><div><span>TOL</span><span></span></div><div><span>@ CIN</span><span></span></div></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
