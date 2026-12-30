@@ -15,12 +15,13 @@ FiveThirtyEight, the Internet Archive, Nielsen Norman Group and others). So:
 - Before deciding anything, spend 20 minutes each on a phone with NHL.com, ESPN's NHL section,
   SofaScore and FlashScore, and check the claims that matter to the decision.
 
-## The three files
+## The files
 
 | File | Angle | Length |
 |---|---|---|
 | [01-traffic-and-engagement.md](01-traffic-and-engagement.md) | Which sports sites are most visited, and what people come for | ~4,000 words |
 | [02-design-and-organization.md](02-design-and-organization.md) | Homepages, menus, core pages and redesign backlash at the big league and media sites | ~4,800 words |
+| [04-echl-fan-demographics.md](04-echl-fan-demographics.md) | Who ECHL fans are, and what that means for how simple the design should be | ~3,700 words |
 | [03-minimal-stats-and-data-viz.md](03-minimal-stats-and-data-viz.md) | FiveThirtyEight-style clarity: tables, summaries, charts, and which analytics the ECHL data supports | ~6,500 words |
 
 Each has "Key findings" at the top, a "What this means for Hockey Explorer" section, sources and a list of gaps.
