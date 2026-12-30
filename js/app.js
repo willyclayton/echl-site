@@ -413,7 +413,7 @@ const views = {
           ${[['visitor', V], ['home', H]].map(([k, T]) => `<tr><td class="l">${esc(T.code)}</td>${periods.map(p => `<td>${g.goalsByPeriod?.[k]?.[p.id] ?? 0} <span class="mute small">(${g.shotsByPeriod?.[k]?.[p.id] ?? 0})</span></td>`).join('')}${tot(k)}</tr>`).join('')}</tbody></table></div>` : ''}</div>
       <div class="sec">${begun ? tabs(tab, [['summary', 'Summary'], ['box', 'Box score'], ['plays', 'Play-by-play'], ['shots', 'Shot map']]) + body : preview}</div>`);
     after();
-    document.title = `${V.code} ${begun ? g.totalGoals?.visitor ?? 0 : ''} @ ${H.code} ${begun ? g.totalGoals?.home ?? 0 : ''} · Coast Explorer — unofficial ECHL`;
+    document.title = `${V.code} ${begun ? g.totalGoals?.visitor ?? 0 : ''} @ ${H.code} ${begun ? g.totalGoals?.home ?? 0 : ''} · Hockey Explorer — unofficial ECHL`;
     if (begun && !fin) c.every(25, () => route(true));
   },
 
@@ -514,7 +514,7 @@ async function route(silent = false) {
   app.classList.toggle('anim', !silent);
   if (!silent) { app.innerHTML = SKELETON; if (r.path !== lastPath) scrollTo(0, 0); }
   lastPath = r.path;
-  const ctx = { ...r, alive: () => my === token, html: h => { if (my !== token) throw { stale: 1 }; app.innerHTML = h; const t = app.querySelector('h1'); document.title = (t ? t.textContent.trim() + ' · ' : '') + 'Coast Explorer — unofficial ECHL'; }, every: (sec, fn) => my === token && timers.push(setInterval(fn, sec * 1000)) };
+  const ctx = { ...r, alive: () => my === token, html: h => { if (my !== token) throw { stale: 1 }; app.innerHTML = h; const t = app.querySelector('h1'); document.title = (t ? t.textContent.trim() + ' · ' : '') + 'Hockey Explorer — unofficial ECHL'; }, every: (sec, fn) => my === token && timers.push(setInterval(fn, sec * 1000)) };
   try { await view(ctx); } catch (e) { if (e?.stale || my !== token) return; console.error(e); app.innerHTML = `<div class="err">Couldn't load this page: ${esc(e.message || e)}<br><button onclick="location.reload()">Retry</button></div>`; }
 }
 
