@@ -17,6 +17,23 @@
 | 4 | 2 | **Phone bar:** Players takes the fifth slot, and your team's logo moves to the top bar. Right? | Yes · or keep My team in the bar and search up top | [6](mockups.html#m) |
 | 5 | 2 | **Build order** — what goes first? | Suggested: menu and score strip → stats and standings → homepage → player page → playoff chances | — |
 
+## Design review and polish pass
+
+After the first draft, an independent design review (a second Claude acting as a UI designer, shown only the screens) listed 35 changes. Most are now applied across every mock-up:
+
+- Lighter page background, softer cards with a slight shadow, and one consistent set of text sizes.
+- Featured game: deeper navy, bigger logos, the start time in the middle instead of "@", one red rule underneath.
+- Scores row: a continuous strip with finished games first, so scores show without swiping.
+- My-team card: split into "Last game" and "Next game" instead of one run-on line.
+- Tables: taller rows, columns that line up between divisions, a thinner playoff line.
+- Player page: a calmer red → amber → green scale, a caret that no longer hangs off the edge, zeros greyed out in the game log.
+- Playoff chances: the tap arrow moved to the right; the pace chart uses navy for the team and red for the playoff line, matching the table.
+- Red is now used only for the brand accent, the playoff line and the active tab.
+
+Not applied, because they conflict with what we decided: removing the ★ beside your team, and replacing the amber middle of the scale with grey.
+
+**The reviewer's picks** (one outside opinion, not a decision): homepage **H2**, player page **P1**, playoff table **A-1**, and **My team in the phone bar** with search up top.
+
 ## What we decided in round 2
 
 From the notes and recording. Speaker names weren't in the transcript.

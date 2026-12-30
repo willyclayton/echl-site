@@ -273,6 +273,130 @@ td.exp{padding:0!important;text-align:left!important;white-space:normal!importan
 .wire .hero.photo::before{display:none}.wire .hd .me,.wire .cb u i{background:#c9ced8!important}.wire .cb u{background:#eef0f4!important}
 .wire .gb{background:#dfe3ea!important}.wire .gb i{border-top-color:#8b93a1!important}.wire .fact::before{background:#c9ced8!important}
 .wire .lnk2,.wire td.exp,.wire tr.open td{background:#fff!important}
+/* ---------- polish pass ---------- */
+.scr{--bg:#eef1f5;--line:#e6e9ee;--mute:#667085;--good:#0f7a4a}
+.ui{color:#2a3342;font-weight:500}
+.ui .t{font-variant-numeric:normal}.ui .t td:not(.n),.ui .sc,.ui .v,.ui .val{font-variant-numeric:tabular-nums}
+.sec,.lnk2{border:0;border-radius:10px;margin:12px 12px 0;box-shadow:0 0 0 1px rgba(16,24,40,.05),0 1px 2px rgba(16,24,40,.06)}
+.sec>h4{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#141a24;padding:13px 14px 11px;border-bottom:1px solid #e6e9ee}
+.sec>h4>span{display:flex;align-items:center}
+.sec>h4>span::before{content:"";width:3px;height:12px;background:#c8102e;border-radius:1px;margin-right:8px;flex:none}
+.sec>h4 a{font:600 12px Inter,system-ui,sans-serif;color:#002d72;display:inline-flex;align-items:center;gap:2px;letter-spacing:0}
+.cv{width:13px;height:13px;flex:none}
+.ph1{padding:18px 14px 4px;font-size:24px;line-height:1.15;letter-spacing:-.015em;color:#141a24}
+.sub{padding:0 14px 12px;font-size:13px;color:#4a5567}
+.sec .sub{font-size:12px;color:#667085;border-bottom:1px solid #e6e9ee;padding-top:10px}
+/* header + bottom bar */
+.hd{padding:10px 14px;font-size:17px;font-weight:500;letter-spacing:-.01em;gap:9px}
+.hd .puck{width:18px;height:11px;border-radius:50%;background:#fff;box-shadow:0 4px 0 -1px #c8102e}
+.hd .ic,.hd .me{width:34px;height:34px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center}
+.hd .ic svg{width:18px;height:18px}
+.bn{border-top:1px solid #e3e6ec;box-shadow:none}
+.bn span{min-height:56px;font-size:11px;font-weight:500;color:#667085;position:relative}
+.bn .on{color:#002d72;font-weight:700;box-shadow:none}
+.bn .on::before{content:"";position:absolute;top:0;left:50%;width:24px;height:3px;margin-left:-12px;background:#c8102e;border-radius:0 0 3px 3px}
+.bn svg{stroke-width:1.75}.bn .on svg{stroke-width:2.25}
+.bn .lg{width:26px;height:26px;border-radius:50%;background:#f2f4f7;padding:3px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#0d3f94 0%,#002d72 48%,#001a44 100%);padding:16px 14px 14px;border-bottom:3px solid #c8102e}
+.hero .when{font-size:10px;font-weight:700;letter-spacing:.1em;color:#b8c7e6}
+.hero .when::after{content:"";display:block;width:20px;height:2px;background:#c8102e;margin:6px auto 10px}
+.hero .mu{margin-top:0;align-items:start}
+.hero .mu .nm{font-size:16px;font-weight:700;margin-top:6px}.hero .mu small{font-size:11.5px;color:#b8c7e6}
+.hero .mid{align-self:center}.hero .mid b{display:block;font-size:20px;font-weight:800;line-height:1.1}.hero .mid span{font-size:10px;font-weight:600;color:#b8c7e6;white-space:nowrap}
+.lg.h{width:56px;height:56px;filter:drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.hero .dots i{background:rgba(255,255,255,.35)}
+.hero.photo::before{background:linear-gradient(rgba(0,26,68,.78),rgba(0,14,40,.92))}
+/* score strip */
+.chipsr{gap:0;padding:0 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.gchip{width:104px;border:0;border-radius:0;border-right:1px solid #e6e9ee;padding:9px 12px;background:none}
+.gchip .s{font-size:10px;font-weight:700;color:#667085;margin-bottom:4px;letter-spacing:.04em}
+.gchip .r{font-size:13px;font-weight:700;color:#141a24;line-height:1.55}.gchip .r b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.gchip .r.l,.gchip .r.l b{color:#667085;font-weight:600}
+.gchip.mine{background:#f2f6fd;box-shadow:inset 0 2px 0 #002d72;border-color:#e6e9ee}
+/* my team */
+.mybar{padding:12px 14px;gap:12px}
+.mybar .lg.h{width:40px;height:40px;filter:none}
+.mybar .kk{font-size:10px;font-weight:700;letter-spacing:.08em;color:#002d72}
+.mybar .nm{font-size:15px;font-weight:700;color:#141a24}.mybar small{font-size:12px;color:#667085}
+.mybar .go{color:#98a2b3;display:flex}
+.grid2{background:#e6e9ee;border-top:1px solid #e6e9ee}.grid2>div{padding:10px 14px}
+.dl .k{font-size:10px;font-weight:700;color:#667085}.dl .v{font-size:14px;font-weight:700;color:#141a24}
+.dl small{font-size:11.5px;color:#667085}.dl small b{color:#2a3342;font-weight:600}
+.dl .v.sm{font-size:13px;font-weight:600;margin-top:3px}.w{color:#0f7a4a;font-weight:700}
+/* lists */
+.ld{padding:9px 14px;border-top:1px solid #edeff3;gap:10px}.ld:first-of-type{border-top:0}
+.ld .nm{font-size:14px;font-weight:700;color:#141a24}.ld .nm small{font-size:11.5px;color:#667085}
+.ld .v{font-size:20px;font-weight:800;color:#141a24}
+.ld .rk{font-size:11px;font-weight:600;color:#98a2b3;width:12px;text-align:right;flex:none}
+.hs{background:#eef1f5;box-shadow:0 0 0 1px #e6e9ee}
+.th,.hl{padding:10px 14px;border-top:1px solid #edeff3;font-size:14px;font-weight:600;color:#141a24}
+.th small,.hl small{font-size:11px;color:#98a2b3}
+.th .im{border-radius:6px}
+.story{height:186px}.story.sm{height:186px;border-top:0}
+.story .cap{background:linear-gradient(transparent 0,rgba(0,10,30,.9) 70%);font-size:18px;letter-spacing:-.01em;padding:40px 14px 12px}
+.story .cap small{color:rgba(255,255,255,.7)}
+.foot{color:#98a2b3}.tip{padding:10px 14px;border-top:1px solid #edeff3;color:#667085}
+/* tables */
+.t th,.t td{padding:0 6px;height:42px;border-top:1px solid #edeff3;font-size:13px;font-weight:500;color:#2a3342}
+.t th{height:30px;background:#f7f8fa;color:#667085;font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.05em;border-top:0;border-bottom:1px solid #e6e9ee}
+.t th:first-child,.t td:first-child{padding-left:14px}.t th:last-child,.t td:last-child{padding-right:14px}
+.t td.n{font-weight:600;color:#141a24}.t td.n small{font-size:10px;font-weight:600;color:#98a2b3;margin-left:3px}
+.t .k{font-weight:700;color:#141a24}.t td.z{color:#98a2b3}
+.t th.sorted{color:#002d72;box-shadow:inset 0 -2px 0 #002d72}
+.t tr.me td{background:#f2f6fd}.t tr.me td.n{box-shadow:inset 3px 0 0 #002d72;font-weight:700}
+.t tr.cut td{border-top:0;background-image:linear-gradient(90deg,#c8102e 0 6px,transparent 6px 10px);background-size:10px 1.5px;background-repeat:repeat-x;background-position:top}
+.t tr.me.cut td{background-color:#f2f6fd}
+table.fx{table-layout:fixed}
+table.st5 th:nth-child(n+2){width:34px}table.st5 th:last-child{width:52px}
+table.po th:nth-child(2){width:66px}table.po th:nth-child(3){width:36px}table.po th:nth-child(4){width:88px}table.po th:last-child{width:26px;padding:0}
+table.po .cb u{width:30px}table.po .cb{gap:6px}table.po td.n,table.po5 td.n{font-size:12.5px}
+table.sx th:nth-child(n+2){width:33px}table.sx th:last-child{width:46px}table.sx th,table.sx td{padding:0 4px}
+table.po5 th:nth-child(2){width:40px}table.po5 th:nth-child(3){width:44px}table.po5 th:nth-child(4){width:58px}table.po5 th:nth-child(5){width:62px}table.po5 th:last-child{width:30px;padding:0}
+table.fx td.n{overflow:hidden;text-overflow:ellipsis}
+td.cvc{padding:0 8px 0 0!important;color:#98a2b3}td.cvc svg{width:14px;height:14px;display:block;margin-left:auto;transition:transform .15s}
+tr.open td.cvc svg{transform:rotate(180deg)}
+tr.tap td{height:46px}tr.open td{background:#f2f6fd}tr.open td.n{box-shadow:inset 3px 0 0 #002d72}
+td.exp{background:#f7f9fc;box-shadow:inset 3px 0 0 #002d72;height:auto}
+.exp .three{padding:14px 8px 6px}.exp .three>div+div{border-left:1px solid #e6e9ee}
+.exp .three b{font-size:22px;font-weight:800;color:#141a24;font-variant-numeric:tabular-nums}.exp .three span{font-size:10px;font-weight:600;letter-spacing:.06em;color:#667085}
+.pos{color:#0f7a4a!important}.neg{color:#b4232a!important}
+/* chance */
+.cb{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;line-height:1;font-weight:700;color:#141a24}
+.cb u{width:52px;height:4px;border-radius:2px;background:#e6e9ee}.cb u i{background:#002d72}.cb u i.lo{background:#6f8fc9}
+.cb em{font-style:normal;width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.od.navy{min-width:52px;text-align:center;border-radius:6px;padding:5px 6px}
+/* controls */
+.seg{border:1px solid #cfd5df;border-radius:8px}.seg button{height:30px;padding:0 12px;font:600 12px Inter,system-ui,sans-serif;color:#667085}
+.pick{padding:10px 14px}.pick button{height:32px;padding:0 12px;border:1px solid #cfd5df;font:600 12px Inter,system-ui,sans-serif;color:#667085}
+.pick button.on{background:#eef2fa;color:#002d72;border-color:#002d72}
+.bar2{padding:10px 14px}
+.tabs button{font-weight:600;color:#667085;position:relative}.tabs button.on{color:#141a24;font-weight:700;box-shadow:none}
+.tabs button.on::after{content:"";position:absolute;left:28%;right:28%;bottom:0;height:3px;background:#c8102e;border-radius:3px 3px 0 0}
+/* player */
+.pl{padding:16px 14px 14px;gap:14px}.pl .nm{font-size:22px;letter-spacing:-.015em;color:#141a24}.pl .nm span{font-weight:500!important;color:#98a2b3!important}
+.pl .mt{font-size:13px;font-weight:600;color:#2a3342}.bio{font-size:12px;color:#667085}
+.hs.xl{width:72px;height:72px}
+.aff{font-size:11px;font-weight:600;background:#eef2fa;border-radius:4px;padding:3px 8px}
+.sline{padding:14px 8px}.sline>div+div{border-left:1px solid #edeff3}
+.sline b{font-size:22px;color:#141a24}.sline span{display:block;font-size:10px;font-weight:600;letter-spacing:.06em;color:#667085;margin-top:3px}
+.cr{grid-template-columns:1fr 56px 78px;padding:12px 14px 14px;border-top:1px solid #edeff3}
+.cr .l{font-size:13px;font-weight:600;color:#141a24}.cr .val{font-size:15px;font-weight:700;text-align:right;color:#141a24}
+.cr .tp{font-size:13px;font-weight:700;color:#141a24}.cr .tp small{color:#667085}
+.gb{height:7px;border-radius:4px;margin-top:11px;background:linear-gradient(90deg,#a3211f 0%,#cf7a1e 28%,#d9b23c 50%,#6f9e4a 72%,#14633b 100%)}
+.gb::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.85)}
+.gb i{top:-8px;border:5px solid transparent;border-top:7px solid #141a24;border-bottom:0;z-index:1}
+.gb i::after{content:"";position:absolute;left:-1px;top:-1px;width:2px;height:9px;background:#141a24;box-shadow:0 0 0 1px #fff}
+.cr.one{grid-template-columns:100px 1fr 40px 74px;padding:11px 14px}.cr.one .gb{margin-top:8px}.cr.one .tp{white-space:nowrap;font-size:12px}
+.scale{font-size:10px;font-weight:600;color:#667085;padding:8px 14px 12px}
+.fact{padding:10px 14px;border-top:1px solid #edeff3;color:#2a3342}.fact::before{width:5px;height:5px;background:#98a2b3}
+.lnk2{padding:12px 14px;font-size:14px}.lnk2 small{font-size:12px;color:#667085}
+.wire .sec,.wire .lnk2{box-shadow:none;border:1.5px dashed #b4bbc7!important}
+.wire .sec>h4>span::before,.wire .hero .when::after,.wire .bn .on::before,.wire .tabs button.on::after{background:#c9ced8!important}
+.wire .hd .puck{background:#c9ced8!important}.wire .gb::after,.wire .gb i::after{display:none}
+.wire .t tr.cut td{background-image:linear-gradient(90deg,#9aa2af 0 6px,transparent 6px 10px)!important}
+.wire td.exp,.wire tr.open td,.wire .gchip.mine,.wire .t th{background-color:#fff!important}
+.wire .chipsr{-webkit-mask-image:none;mask-image:none}
 </style>
 </head>
 <body>
@@ -347,7 +471,9 @@ td.exp{padding:0!important;text-align:left!important;white-space:normal!importan
 const D = window.DATA, T = D.teams, FAV = T[D.fav], G = 72;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const logo = (id, c = '') => `<img class="lg ${c}" src="https://assets.leaguestat.com/echl/logos/${id}.png" alt="">`;
-const face = (id, c = '') => `<img class="hs ${c}" src="https://assets.leaguestat.com/echl/120x160/${id}.jpg" alt="">`;
+const face = (id, c = '') => `<img class="hs ${c}" src="https://assets.leaguestat.com/echl/120x160/${id}.jpg" alt="" onerror="this.onerror=null;this.src=SIL">`;
+const CV = `<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`, CVD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+const SIL = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#eef1f5"/><circle cx="20" cy="15" r="7" fill="#c5ccd8"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z" fill="#c5ccd8"/></svg>');
 const rec = t => `${t.w}-${t.l}-${t.otl}`;
 const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const DIVS = ['North', 'South', 'Central', 'Mountain'], all = Object.values(T);
@@ -363,14 +489,14 @@ const IC = {
   more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${IC[k]}</svg>`;
-const head = () => `<div class="hd"><span class="puck"></span><span>Hockey<b>Explorer</b></span><span class="sp"></span><span class="me">${logo(D.fav)}</span><span class="ic">☰</span></div>`;
+const head = () => `<div class="hd"><span class="puck"></span><span>Hockey<b>Explorer</b></span><span class="sp"></span><span class="me">${logo(D.fav)}</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>`;
 const bar = (items, on) => `<div class="bn five">${items.map(([k, l]) => `<span class="${k === on ? 'on' : ''}">${k === 'team' ? logo(FAV.id) : svg(k)}${l}</span>`).join('')}</div>`;
 const B5 = [['home', 'Home'], ['scores', 'Scores'], ['standings', 'Standings'], ['stats', 'Stats'], ['search', 'Players']];
 const bar5 = on => bar(B5, on);
 function heat(p) { const a = [179, 38, 30], b = [232, 185, 35], c = [26, 127, 75], m = (x, y, t) => x.map((v, i) => Math.round(v + (y[i] - v) * t)); return `rgb(${p < 50 ? m(a, b, p / 50) : m(b, c, (p - 50) / 50)})`; }
 const ink = p => p > 28 && p < 68 ? '#3a2c00' : '#fff';
 const pctTxt = v => v > .99 ? '&gt;99%' : v < .01 ? '&lt;1%' : Math.round(v * 100) + '%';
-const od = (v, s = 'bar') => s === 'bar' ? `<span class="cb"><u><i style="width:${Math.max(2, v * 100)}%"></i></u>${pctTxt(v)}</span>` : s === 'tint' ? `<span class="od navy" style="background:rgba(0,45,114,${(.06 + v * .86).toFixed(2)});color:${v > .5 ? '#fff' : 'inherit'}">${pctTxt(v)}</span>` : `<b style="color:${v < .1 ? 'var(--mute)' : 'inherit'}">${pctTxt(v)}</b>`;
+const od = (v, s = 'bar') => s === 'bar' ? `<span class="cb"><u><i class="${v < .5 ? 'lo' : ''}" style="width:${Math.max(3, v * 100)}%"></i></u><em>${pctTxt(v)}</em></span>` : s === 'tint' ? `<span class="od navy" style="background:rgba(0,45,114,${(.06 + v * .86).toFixed(2)});color:${v > .5 ? '#fff' : 'inherit'}">${pctTxt(v)}</span>` : `<b style="color:${v < .1 ? 'var(--mute)' : 'inherit'}">${pctTxt(v)}</b>`;
 const fmtD = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
 const byDate = d => D.games.filter(g => g.date === d);
@@ -385,16 +511,18 @@ function game(g, chance) {
   const p = Math.round(wp(g) * 100);
   return `<div class="gm ${isFav(g) ? 'mine' : ''}"><div class="st ${g.fin ? '' : 'up'}">${g.fin ? esc(g.long) : tm(g)}</div>${row(g.v, g.vg, !vw)}${row(g.h, g.hg, vw)}${chance && !g.fin ? `<div class="wp"><i style="width:${100 - p}%"></i></div><div class="wpt"><span>${T[g.v].code} ${100 - p}% to win</span><span>${T[g.h].code} ${p}%</span></div>` : ''}</div>`;
 }
-const chip = g => `<div class="gchip ${isFav(g) ? 'mine' : ''}"><div class="s">${g.fin ? esc(g.long) : tm(g)}</div>${[[g.v, g.vg], [g.h, g.hg]].map(([id, s]) => `<div class="r">${logo(id, 's')}${T[id].code}<b>${g.fin ? s : ''}</b></div>`).join('')}</div>`;
-const sec = (title, link, body, extra = '') => `<div class="sec" ${extra}><h4>${title}${link ? ` <a>${link} ›</a>` : ''}</h4>${body}</div>`;
+const chip = g => `<div class="gchip ${isFav(g) ? 'mine' : ''}"><div class="s">${g.fin ? esc(g.long) : tm(g)}</div>${[[g.v, g.vg, g.hg], [g.h, g.hg, g.vg]].map(([id, s, o]) => `<div class="r ${g.fin && s < o ? 'l' : ''}">${logo(id, 's')}${T[id].code}<b>${g.fin ? s : ''}</b></div>`).join('')}</div>`;
+const sec = (title, link, body, extra = '') => `<div class="sec" ${extra}><h4><span>${title}</span>${link ? `<a>${link}${CV}</a>` : ''}</h4>${body}</div>`;
 const lastTxt = () => { const won = (favLast.h === D.fav) === (favLast.hg > favLast.vg), o = T[favLast.h === D.fav ? favLast.v : favLast.h]; return `${won ? 'Won' : 'Lost'} ${Math.max(favLast.hg, favLast.vg)}–${Math.min(favLast.hg, favLast.vg)} (SO) vs ${o.city}`; };
 const nextTxt = () => { const o = T[favNext.h === D.fav ? favNext.v : favNext.h]; return `${favNext.v === D.fav ? 'at' : 'vs'} ${o.city}, Thu ${tm(favNext)}`; };
-const myBar = () => `<div class="sec"><div class="mybar">${logo(FAV.id, 'h')}<div><div class="nm">${esc(FAV.name)} ★</div><small>${rec(FAV)} · ${ord(place(FAV))} in the ${FAV.div}</small><small>${lastTxt()} · Next: ${nextTxt()}</small></div><span class="go">›</span></div></div>`;
+const myBar = () => { const won = (favLast.h === D.fav) === (favLast.hg > favLast.vg), o = T[favLast.h === D.fav ? favLast.v : favLast.h], nx = T[favNext.h === D.fav ? favNext.v : favNext.h];
+  return `<div class="sec"><div class="mybar">${logo(FAV.id, 'h')}<div><div class="kk">MY TEAM</div><div class="nm">${esc(FAV.name)}</div><small>${rec(FAV)} · ${ord(place(FAV))} in the ${FAV.div}</small></div><span class="go">${CV}</span></div>
+  <div class="grid2 dl"><div><div class="k">Last game</div><div class="v sm"><span class="w">${won ? 'W' : 'L'}</span> ${Math.max(favLast.hg, favLast.vg)}–${Math.min(favLast.hg, favLast.vg)} (SO) vs ${o.code}</div></div><div><div class="k">Next game</div><div class="v sm">${favNext.v === D.fav ? 'at' : 'vs'} ${nx.code} · Thu ${favNext.time.replace(' pm', ' PM')}</div></div></div></div>`; };
 const myHero = () => `<div class="sec"><div class="my">${logo(FAV.id, 'xl')}<div><div class="nm">${esc(FAV.name)}</div><div class="rec">${rec(FAV)} · ${ord(place(FAV))} in the ${FAV.div} · ${FAV.strk} streak · ${pctTxt(FAV.odds)} to make playoffs</div></div></div>
   <div class="my2"><div><div class="k">Last night</div><div class="v">${lastTxt().replace(/ vs.*/, '')} ${logo(favLast.h === D.fav ? favLast.v : favLast.h, 's')}</div></div><div><div class="k">Next · Thu ${tm(favNext)}</div><div class="v">${favNext.v === D.fav ? 'at' : 'vs'} ${logo(favNext.h === D.fav ? favNext.v : favNext.h, 's')} ${esc(T[favNext.h === D.fav ? favNext.v : favNext.h].city)}</div></div></div></div>`;
-const race = (d, odds) => `<table class="t"><tr><th>Team</th><th>GP</th><th>PTS</th><th>${odds ? 'Playoffs' : 'Last 10'}</th></tr>${divTeams(d).map((t, i) => `<tr class="${t.id === D.fav ? 'me' : ''} ${i === 4 ? 'cut' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${t.gp}</td><td class="k">${t.pts}</td><td>${odds ? od(t.odds) : t.l10}</td></tr>`).join('')}</table>`;
-const leaders = (n, list = D.skaters, bars) => list.slice(0, n).map(p => `<div class="ld">${face(p.id)}<div class="nm">${esc(p.name)}<small>${esc(T[p.team].city)} · ${p.g} G, ${p.a} A</small>${bars ? `<div class="wp" style="margin-top:5px"><i style="width:${100 * p.pts / list[0].pts}%"></i></div>` : ''}</div><div class="v">${p.pts}</div></div>`).join('');
-const divLeaders = () => `<div class="grid2 dl">${DIVS.map(d => { const [a, b] = divTeams(d); return `<div><div class="k">${d}</div><div class="v">${logo(a.id, 's')}${esc(a.city)}</div><small>${rec(a)} · ${a.pts - b.pts > 0 ? `${a.pts - b.pts} pts clear` : 'tied on points'}</small></div>`; }).join('')}</div>`;
+const race = (d, odds) => `<table class="t"><tr><th>Team</th><th>GP</th><th>PTS</th><th>${odds ? 'Chance' : 'Last 10'}</th></tr>${divTeams(d).map((t, i) => `<tr class="${t.id === D.fav ? 'me' : ''} ${i === 4 ? 'cut' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${t.gp}</td><td class="k">${t.pts}</td><td>${odds ? od(t.odds) : t.l10}</td></tr>`).join('')}</table>`;
+const leaders = (n, list = D.skaters, bars) => list.slice(0, n).map((p, i) => `<div class="ld"><span class="rk">${i + 1}</span>${face(p.id)}<div class="nm">${esc(p.name)}<small>${esc(T[p.team].city)} · ${p.g} G, ${p.a} A</small>${bars ? `<div class="wp" style="margin-top:5px"><i style="width:${100 * p.pts / list[0].pts}%"></i></div>` : ''}</div><div class="v">${p.pts}</div></div>`).join('');
+const divLeaders = () => `<div class="grid2 dl">${DIVS.map(d => { const [a, b] = divTeams(d); return `<div><div class="k">${d}</div><div class="v">${logo(a.id, 's')}${esc(a.city)}</div><small>${rec(a)} · <b>${a.pts - b.pts > 0 ? `${a.pts - b.pts} pts clear` : 'tied on points'}</b></small></div>`; }).join('')}</div>`;
 const thumbs = (from, n) => D.news.slice(from, from + n).map(x => `<div class="th"><span class="im" style="background-image:url('${x.img}')"></span><div>${esc(x.title)}<small>echl.com</small></div></div>`).join('');
 const links = (from, n) => D.news.slice(from, from + n).map(x => `<a class="hl">${esc(x.title)}<small>echl.com</small></a>`).join('');
 const hot = () => all.filter(t => /W$/.test(t.strk)).sort((a, b) => parseInt(b.strk) - parseInt(a.strk)).slice(0, 3).map(t => `<div class="ld">${logo(t.id)}<div class="nm">${esc(t.name)}${t.id === D.fav ? ' ★' : ''}<small>${rec(t)} · ${ord(place(t))} in the ${t.div}</small></div><div class="v">${parseInt(t.strk)}<small style="font-size:11px;font-weight:700;color:var(--mute)"> wins in a row</small></div></div>`).join('');
@@ -404,8 +532,8 @@ const hero = () => `<div class="hero"><div class="when">Featured game · tonight
 const gtile = g => `<div class="gt ${isFav(g) ? 'mine' : ''}"><div class="lgs">${logo(g.v, 'h')}@${logo(g.h, 'h')}</div><div class="nm">${T[g.v].code} at ${T[g.h].code}</div>${g.fin ? `<div class="sc">${g.vg} – ${g.hg}</div><small>${esc(g.long)}</small>` : `<div class="sc">${g.time.replace(' pm', '')}<small style="display:inline;font-size:11px"> PM ${g.tz}</small></div><small>${rec(T[g.v])} · ${rec(T[g.h])}</small>`}</div>`;
 const top3 = () => { const s = D.skaters[0], g = D.skaters.slice().sort((a, b) => b.g - a.g)[0], k = D.goalies[0]; return [['Points', s.name, s.pts, s], ['Goals', g.name, g.g, g], ['Goals against avg', k.name, k.gaa, k]].map(([c, n, v, p]) => `<div class="ld">${face(p.id)}<div class="nm">${esc(n)}<small>${c} · ${esc(T[p.team].city)}</small></div><div class="v">${v}</div></div>`).join(''); };
 
-const photo = D.news[1], heroP = bg => `<div class="hero ${bg ? 'photo' : ''}" ${bg ? `style="background-image:url('${photo.img}')"` : ''}><div class="when">Featured game · tonight ${tm(feat)}</div><div class="mu">${[feat.v, 0, feat.h].map(id => id ? `<div>${logo(id, 'h')}<div class="nm">${esc(T[id].city)}</div><small>${rec(T[id])}</small></div>` : '<div class="at">@</div>').join('')}</div><div class="dots"><i class="on"></i><i></i><i></i></div></div>`;
-const scoreChips = () => `<div class="chipsr">${[...today.slice(1), favLast, ...yday.filter(g => !isFav(g)).slice(0, 3)].map(chip).join('')}</div>`;
+const photo = D.news[1], heroP = bg => `<div class="hero ${bg ? 'photo' : ''}" ${bg ? `style="background-image:url('${photo.img}')"` : ''}><div class="when">Featured game · tonight</div><div class="mu">${[feat.v, 0, feat.h].map(id => id ? `<div>${logo(id, 'h')}<div class="nm">${esc(T[id].city)}</div><small>${rec(T[id])}</small></div>` : `<div class="mid"><b>${feat.time.replace(' pm', ' PM')}</b><span>${feat.tz} · at ${esc(T[feat.h].city)}</span></div>`).join('')}</div><div class="dots"><i class="on"></i><i></i><i></i></div></div>`;
+const scoreChips = () => `<div class="chipsr">${[favLast, ...yday.filter(g => !isFav(g)).slice(0, 3), ...today.slice(1)].map(chip).join('')}</div>`;
 const storyCard = (cls = '') => `<div class="story ${cls}" style="background-image:url('${photo.img}')"><div class="cap"><small>Top story</small>${esc(photo.title)}</div></div>`;
 const HOMES = [
   ['H1', 'A1, tightened', 'The pick from round 2 with spacing trimmed. The baseline.', () => head() + heroP() + sec('Scores', 'All scores', scoreChips()) + myBar() + sec('Top stories', 'More', thumbs(0, 3)) + sec('Points leaders', 'All stats', leaders(3)) + sec('Division leaders', 'Standings', divLeaders()) + foot],
@@ -418,53 +546,54 @@ const AFF = { TOL: 'NHL Detroit · AHL Grand Rapids', SC: 'NHL Washington · AHL
 const NOTES = { 9297: ['ECHL Player of the Month for November 2026', 'Played four seasons at Ohio State'], 11143: ['Drafted by Washington in the 3rd round (85th overall) of the 2022 NHL Draft', 'Named Best Forward in Finland\'s second division in 2023-24'], 11250: ['Younger brother of former Kansas City forward Damien Giroux', 'Played college hockey at the University of Ottawa'] };
 const age = b => Math.floor((new Date(D.asOf) - new Date(b)) / 31557600000);
 function paceChart(t) {
-  const pts = D.pace[t.id], n = pts.length - 1, cut = divTeams(t.div)[3], cutEnd = cut.pct * 2 * G, proj = pts[n] / n * G, above = proj >= cutEnd, col = above ? '#14633b' : '#8f1d16';
+  const pts = D.pace[t.id], n = pts.length - 1, cut = divTeams(t.div)[3], cutEnd = cut.pct * 2 * G, proj = pts[n] / n * G, above = proj >= cutEnd, col = '#002d72', halo = 'paint-order="stroke" stroke="#f7f9fc" stroke-width="3"';
   const W = 340, H = 170, L = 30, R = 12, Tp = 12, B = 24, max = 130, x = g => L + (W - L - R) * g / G, y = p => H - B - (H - Tp - B) * p / max;
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by game against the playoff line">
     ${[0, 40, 80, 120].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ec"/><text x="${L - 5}" y="${y(v) + 3}" font-size="9" text-anchor="end" fill="#5a6474">${v}</text>`).join('')}
-    <line x1="${x(0)}" y1="${y(0)}" x2="${x(G)}" y2="${y(cutEnd)}" stroke="#141a24" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <line x1="${x(n)}" y1="${y(pts[n])}" x2="${x(G)}" y2="${y(proj)}" stroke="${col}" stroke-width="2" stroke-dasharray="2 4"/>
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(G)}" y2="${y(cutEnd)}" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <line x1="${x(n)}" y1="${y(pts[n])}" x2="${x(G)}" y2="${y(proj)}" stroke="${col}" stroke-width="2" stroke-dasharray="2 4" opacity=".7"/>
     <polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ')}"/>
     <circle class="dotc" cx="${x(n)}" cy="${y(pts[n])}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/>
-    <text x="${x(G)}" y="${y(proj) + (above ? -6 : 14)}" font-size="10" font-weight="700" text-anchor="end" fill="${col}">${t.code} pace</text>
-    <text x="${x(above ? 44 : 40)}" y="${y(cut.pct * 2 * (above ? 44 : 40)) + (above ? 22 : -12)}" font-size="10" font-weight="700" text-anchor="${above ? 'start' : 'end'}" fill="#141a24">Playoff line</text>
+    <text x="${x(G)}" y="${y(proj) + (above ? -6 : 14)}" font-size="10" font-weight="700" text-anchor="end" fill="${col}" ${halo}>${t.code} pace</text>
+    <text x="${x(above ? 44 : 40)}" y="${y(cut.pct * 2 * (above ? 44 : 40)) + (above ? 22 : -12)}" font-size="10" font-weight="700" text-anchor="${above ? 'start' : 'end'}" fill="#c8102e" ${halo}>Playoff line</text>
     <text x="${x(0)}" y="${H - 6}" font-size="9" fill="#5a6474">Game 1</text><text x="${x(n)}" y="${H - 6}" font-size="9" text-anchor="middle" fill="#5a6474">Now</text><text x="${x(G)}" y="${H - 6}" font-size="9" text-anchor="end" fill="#5a6474">Game 72</text></svg></div>`;
 }
-const vsLine = t => Math.round(t.pts - divTeams(t.div)[3].pct * 2 * t.gp), paceOf = t => Math.round(t.pct * 2 * G), sgn = d => (d > 0 ? '+' : '') + d;
+const sgn = d => d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '0', cls = d => d > 0 ? 'pos' : d < 0 ? 'neg' : '';
+const vsLine = t => Math.round(t.pts - divTeams(t.div)[3].pct * 2 * t.gp), paceOf = t => Math.round(t.pct * 2 * G);
 const S = {
   player(st, v) {
     const c = D.cards[st.i || 0], p = c.p, t = T[p.team], b = c.bio, n = D.poolSize;
     const top = x => x >= 50 ? `Top ${Math.max(1, 100 - x)}%` : `Bottom ${Math.max(1, x)}%`, rk = x => `${ord(Math.round((100 - x) / 100 * (n - 1)) + 1)} of ${n}`;
-    const car = x => `<div class="gb"><i style="left:${Math.min(98, Math.max(2, x))}%"></i></div>`;
+    const car = x => `<div class="gb"><i style="left:clamp(6px, ${x}%, calc(100% - 6px))"></i></div>`;
     const row = m => v === 'line' ? `<div class="cr one"><div class="l">${m.label}</div>${car(m.pct)}<div class="val">${m.val}</div><div class="tp">${top(m.pct)}</div></div>`
       : `<div class="cr"><div class="l">${m.label}</div><div class="val">${m.val}</div><div class="tp">${top(m.pct)}${v === 'both' ? `<small>${rk(m.pct)}</small>` : ''}</div>${car(m.pct)}</div>`;
     return `<div class="ui">${head()}<div class="pick">${D.cards.map((x, i) => `<button data-a="i:${i}" class="${i === (st.i || 0) ? 'on' : ''}">${['Star', 'Average', 'Depth'][i]}: ${esc(x.p.name.split(' ').pop())}</button>`).join('')}</div>
     <div class="pl" style="align-items:flex-start;border-bottom:0">${face(p.id, 'xl')}<div><div class="nm">${esc(p.name)} <span style="color:var(--mute);font-weight:600">#${b.num}</span></div><div class="mt">${logo(t.id, 's')} ${esc(t.name)} · Forward</div>
-      <div class="bio">${b.ht} · ${b.wt} lb · Shoots ${b.shoots}<br>Born ${new Date(b.born + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} (${age(b.born)}) · ${esc(b.from)}</div>${AFF[t.code] ? `<span class="aff">${AFF[t.code]}</span>` : ''}</div></div>
+      <div class="bio">${b.ht} · ${b.wt} lb · Shoots ${b.shoots} · Age ${age(b.born)}<br>${esc(b.from)}</div>${AFF[t.code] ? `<span class="aff">${AFF[t.code]}</span>` : ''}</div></div>
     <div class="sline" style="background:#fff;border-bottom:1px solid var(--line)">${[['GP', p.gp], ['G', p.g], ['A', p.a], ['PTS', p.pts], ['+/-', sgn(p.pm)], ['PIM', p.pim]].map(([k, x]) => `<div><b>${x}</b><span>${k}</span></div>`).join('')}</div>
-    <div class="sec"><h4>How good is he?</h4><div class="sub">Against ${n} ECHL forwards with 10+ games.</div>${c.pct.map(row).join('')}<div class="scale"><span>Worst</span><span>Average</span><span>Best</span></div></div>
-    <div class="sec"><h4>Fun facts</h4>${[...c.facts, ...(NOTES[p.id] || [])].map(f => `<div class="fact">${esc(f)}</div>`).join('')}</div>
-    <div class="sec"><h4>Last five games <a>Full game log ›</a></h4><table class="t"><tr><th>Date</th><th>Opp</th><th>G</th><th>A</th><th>PTS</th></tr>${c.recent.map(g => `<tr><td>${new Date(g.d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</td><td>${g.at ? '@ ' : ''}${g.opp}</td><td>${g.g}</td><td>${g.a}</td><td class="k">${g.p}</td></tr>`).join('')}</table></div>
+    <div class="sec"><h4><span>How good is he?</span></h4><div class="sub">Against ${n} ECHL forwards with 10+ games.</div>${c.pct.map(row).join('')}<div class="scale"><span>Worst</span><span>Average</span><span>Best</span></div></div>
+    <div class="sec"><h4><span>Fun facts</span></h4>${[...c.facts, ...(NOTES[p.id] || [])].map(f => `<div class="fact">${esc(f)}</div>`).join('')}</div>
+    <div class="sec"><h4><span>Last five games</span><a>Full game log${CV}</a></h4><table class="t"><tr><th>Date</th><th>Opp</th><th>G</th><th>A</th><th>PTS</th></tr>${c.recent.map(g => `<tr><td>${new Date(g.d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</td><td>${g.at ? '@ ' : ''}${g.opp}</td><td class="${g.g ? '' : 'z'}">${g.g}</td><td class="${g.a ? '' : 'z'}">${g.a}</td><td class="${g.p ? 'k' : 'z'}">${g.p}</td></tr>`).join('')}</table></div>
     <div class="foot">Career table and (later) the journey map continue below</div></div>`;
   },
   odds(st, v) {
     const sc = st.sc || 'div', d = st.d || FAV.div, cf = st.cf || FAV.conf, cols = v === 'cols';
     const list = sc === 'div' ? divTeams(d) : (sc === 'conf' ? all.filter(t => t.conf === cf) : all).slice().sort((a, b) => b.odds - a.odds || b.pts - a.pts);
     const sub = sc === 'div' ? `<div class="pick" style="padding-top:0">${DIVS.map(x => `<button data-a="d:${x}" class="${x === d ? 'on' : ''}">${x}</button>`).join('')}</div>` : sc === 'conf' ? `<div class="pick" style="padding-top:0">${['Eastern', 'Western'].map(x => `<button data-a="cf:${x}" class="${x === cf ? 'on' : ''}">${x}</button>`).join('')}</div>` : '';
-    const nc = cols ? 5 : 4;
-    const row = (t, i) => { const o = st.open === t.id, dl = vsLine(t); return `<tr class="tap ${t.id === D.fav ? 'me' : ''} ${o ? 'open' : ''} ${sc === 'div' && i === 4 ? 'cut' : ''}" data-a="open:${t.id}"><td class="n"><span class="chev">${o ? '▾' : '▸'}</span>${logo(t.id, 's')}${esc(cols ? t.code : t.city)}${t.id === D.fav ? ' ★' : ''}</td>${cols ? `<td class="k">${t.pts}</td><td>${paceOf(t)}</td><td style="font-weight:700;color:${dl > 0 ? '#14633b' : dl < 0 ? '#8f1d16' : 'inherit'}">${sgn(dl)}</td><td>${od(t.odds, 'plain')}</td>` : `<td>${rec(t)}</td><td class="k">${t.pts}</td><td>${od(t.odds, v)}</td>`}</tr>${o ? `<tr><td class="exp" colspan="${nc}"><div class="three"><div><b>${t.pts}</b><span>Points</span></div><div><b>${paceOf(t)}</b><span>On pace for</span></div><div><b style="color:${dl > 0 ? '#14633b' : dl < 0 ? '#8f1d16' : 'inherit'}">${sgn(dl)}</b><span>vs. playoff line</span></div></div>${paceChart(t)}</td></tr>` : ''}`; };
+    const nc = cols ? 6 : 5;
+    const row = (t, i) => { const o = st.open === t.id, dl = vsLine(t); return `<tr class="tap ${t.id === D.fav ? 'me' : ''} ${o ? 'open' : ''} ${sc === 'div' && i === 4 ? 'cut' : ''}" data-a="open:${t.id}"><td class="n">${logo(t.id, 's')}${esc(cols ? t.code : t.city)}${t.id === D.fav ? ' ★' : ''}</td>${cols ? `<td class="k">${t.pts}</td><td>${paceOf(t)}</td><td class="${cls(dl)}" style="font-weight:700">${sgn(dl)}</td><td>${od(t.odds, 'plain')}</td>` : `<td>${rec(t)}</td><td class="k">${t.pts}</td><td>${od(t.odds, v)}</td>`}<td class="cvc">${CVD}</td></tr>${o ? `<tr><td class="exp" colspan="${nc}"><div class="three"><div><b>${t.pts}</b><span>Points</span></div><div><b>${paceOf(t)}</b><span>On pace for</span></div><div><b class="${cls(dl)}">${sgn(dl)}</b><span>vs. playoff line</span></div></div>${paceChart(t)}</td></tr>` : ''}`; };
     return `<div class="ui">${head()}<div class="ph1">Playoff chances</div><div class="sub">How likely each team is to make the Kelly Cup Playoffs. Tap a team for its pace.</div>
     <div class="bar2"><div class="seg">${[['div', 'Division'], ['conf', 'Conference'], ['lg', 'League']].map(([k, n]) => `<button data-a="sc:${k}" class="${k === sc ? 'on' : ''}">${n}</button>`).join('')}</div></div>${sub}
-    <div class="sec" style="margin-top:0"><table class="t"><tr><th>Team</th>${cols ? '<th>PTS</th><th>Pace</th><th>vs. line</th>' : '<th>Record</th><th>PTS</th>'}<th>Chance</th></tr>${list.map(row).join('')}</table>
-    <div class="tip">${sc === 'div' ? 'Dashed line: top four qualify. ' : ''}A fan-built estimate. <a>How this works</a> · <a>Standings ›</a></div></div><div class="foot"></div></div>`;
+    <div class="sec" style="margin-top:0"><table class="t fx ${cols ? 'po5' : 'po'}"><tr><th>Team</th>${cols ? '<th>PTS</th><th>Pace</th><th>vs. line</th>' : '<th>Record</th><th>PTS</th>'}<th>Chance</th><th></th></tr>${list.map(row).join('')}</table>
+    <div class="tip">${sc === 'div' ? 'Dashed line: top four qualify. ' : ''}A fan-built estimate. <a>How this works</a> · <a>Standings</a></div></div><div class="foot"></div></div>`;
   },
   standings(st) {
     const v = st.v || 'div', hdr = `<tr><th>Team</th><th>GP</th><th>W</th><th>L</th><th>OTL</th><th>PTS</th></tr>`;
     const row = (t, i, cut) => `<tr class="${t.id === D.fav ? 'me' : ''} ${cut ? 'cut' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${t.gp}</td><td>${t.w}</td><td>${t.l}</td><td>${t.otl}</td><td class="k">${t.pts}</td></tr>`;
-    const tbl = (title, l, cutAt) => `<div class="sec"><h4>${title}</h4><table class="t">${hdr}${l.map((t, i) => row(t, i, i === cutAt)).join('')}</table></div>`;
+    const tbl = (title, l, cutAt) => `<div class="sec"><h4><span>${title}</span></h4><table class="t fx st5">${hdr}${l.map((t, i) => row(t, i, i === cutAt)).join('')}</table></div>`;
     const body = v === 'div' ? [FAV.div, ...DIVS.filter(d => d !== FAV.div)].map(d => tbl(d + ' Division', divTeams(d), 4)).join('') : v === 'conf' ? [FAV.conf, FAV.conf === 'Western' ? 'Eastern' : 'Western'].map(c => tbl(c + ' Conference', byPct(all.filter(t => t.conf === c)))).join('') : tbl('ECHL · all 30 teams', byPct(all));
     return `<div class="ui">${head()}<div class="ph1">Standings</div><div class="bar2" style="padding-top:4px"><div class="seg">${[['div', 'Division'], ['conf', 'Conference'], ['lg', 'League']].map(([k, n]) => `<button data-a="v:${k}" class="${k === v ? 'on' : ''}">${n}</button>`).join('')}</div></div>
-    <div class="lnk2" style="margin-top:0"><div>Playoff chances<small>${esc(FAV.city)}: ${pctTxt(FAV.odds)} to make it</small></div><span>›</span></div>${body}<div class="tip" style="border:0">${v === 'div' ? 'Dashed line = playoff cut. ' : ''}★ = your team.</div><div class="foot"></div></div>`;
+    <div class="lnk2" style="margin-top:0"><div>Playoff chances<small>${esc(FAV.city)}: ${pctTxt(FAV.odds)} to make it</small></div><span style="display:flex;color:#98a2b3">${CV}</span></div>${body}<div class="tip" style="border:0">${v === 'div' ? 'Dashed line = playoff cut. ' : ''}★ = your team.</div><div class="foot"></div></div>`;
   },
   stats(st) {
     const tab = st.tab || 'sk', pg = st.mode === 'pg', adv = st.adv, f = (v, p) => pg ? (v / p.gp).toFixed(2) : v, nm = (p, i) => `<td class="n"><i>${i + 1}</i>${logo(p.team, 's')}<span>${esc(short(p.name))}${p.pos ? ` <small>${p.pos}</small>` : ''}</span></td>`;
@@ -474,7 +603,7 @@ const S = {
     else { h = adv ? '<th>Team</th><th>PP%</th><th>PK%</th><th>PTS</th>' : '<th>Team</th><th>GP</th><th>GF</th><th>GA</th><th class="sorted">Diff ▾</th>'; rows = all.slice().sort((a, b) => (b.gf - b.ga) - (a.gf - a.ga)).map((t, i) => `<tr class="${t.id === D.fav ? 'me' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td>${adv ? `<td>${t.pp}</td><td>${t.pk}</td><td>${t.pts}</td>` : `<td>${t.gp}</td><td>${pg ? (t.gf / t.gp).toFixed(2) : t.gf}</td><td>${pg ? (t.ga / t.gp).toFixed(2) : t.ga}</td><td class="k">${pg ? ((t.gf - t.ga) / t.gp).toFixed(2) : sgn(t.gf - t.ga)}</td>`}</tr>`); note = 'All 30 teams, by goal difference'; }
     return `<div class="ui">${head()}<div class="ph1">Stats</div><div class="tabs" style="margin-top:6px">${[['sk', 'Skaters'], ['go', 'Goalies'], ['tm', 'Teams']].map(([k, n]) => `<button data-a="tab:${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div class="bar2">${tab === 'go' ? '<span></span>' : `<div class="seg"><button data-a="mode:tot" class="${pg ? '' : 'on'}">Totals</button><button data-a="mode:pg" class="${pg ? 'on' : ''}">Per game</button></div>`}<div class="seg"><button data-a="adv:" class="${adv ? '' : 'on'}">Basic</button><button data-a="adv:1" class="${adv ? 'on' : ''}">Advanced</button></div></div>
-    <div class="sec" style="margin-top:0"><table class="t"><tr>${h}</tr>${rows.join('')}</table><div class="tip">Tap a name for the player's page. Tap a column heading to sort.</div></div><div class="foot">${note}</div></div>`;
+    <div class="sec" style="margin-top:0"><table class="t fx sx"><tr>${h}</tr>${rows.join('')}</table><div class="tip">Tap a name for the player's page. Tap a column heading to sort.</div></div><div class="foot">${note}</div></div>`;
   }
 };
 /* mount: real layer + auto-made wireframe copy, wiped by a slider */
@@ -507,7 +636,7 @@ document.getElementById('homes').innerHTML = HOMES.map(([id, n, why]) => `<div c
 HOMES.forEach(([id, , , fn]) => mount(document.querySelector(`[data-h="${id}"]`), st => `<div class="ui">${fn(st)}</div>`, bar5('home')));
 document.getElementById('gx').addEventListener('input', e => stacks.forEach(s => s(e.target.value)));
 document.getElementById('barB').innerHTML = head() + bar5('home');
-document.getElementById('barC').innerHTML = `<div class="hd"><span class="puck"></span><span>Hockey<b>Explorer</b></span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>` + bar([['home', 'Home'], ['scores', 'Scores'], ['standings', 'Standings'], ['stats', 'Stats'], ['team', 'My team']], 'home');
+document.getElementById('barC').innerHTML = `<div class="hd"><span class="puck"></span><span>Hockey<b>Explorer</b></span><span class="sp"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>` + bar([['home', 'Home'], ['scores', 'Scores'], ['standings', 'Standings'], ['stats', 'Stats'], ['team', 'My team']], 'home');
 </script>
 </body>
 </html>
