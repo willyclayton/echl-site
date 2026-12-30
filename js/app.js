@@ -1,3 +1,4 @@
+import { home } from './home.js?v=1';
 import { api } from './api.js?v=7';
 import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart, cmpRow } from './ui.js?v=7';
 
@@ -61,48 +62,7 @@ async function enrich(c, games) {
 
 /* ---------- views ---------- */
 const views = {
-  async home(c) {
-    const s = state.season;
-    const [bar, st, sk, gl, tr, strk, nw] = await Promise.all([api.scorebar(), api.standings(s), api.skaters(s), api.goalies(s), api.transactions(s).catch(() => []), api.streaks(s).catch(() => []), api.news()]);
-    const games = (bar || []).map(G), dates = [...new Set(games.map(g => g.date))].sort(), t = today();
-    const focus = dates.includes(t) ? t : dates.find(d => d > t) || dates.at(-1);
-    const prev = dates.filter(d => d < focus).at(-1);
-    const top = (rows, key, dir = -1) => rows.slice().sort((a, b) => dir * (num(a[key]) - num(b[key]))).slice(0, 5);
-    const lead = (title, rows, key, sort, tab = 'skaters') => `<div class="card"><h3><a href="${link('/stats', { tab, sort })}">${title} →</a></h3>${rows.map((r, i) => `<div class="leader"><i>${i + 1}</i>${photo(r.player_id)}<div>${pl(r.player_id, r.name)}<div class="mute small">${esc(state.tmap[r.team_id]?.name || r.team_name || r.team_code || '')}</div></div><b class="num">${esc(r[key])}</b></div>`).join('') || '<div class="mute">No stats yet.</div>'}</div>`;
-    const q = qualified(gl);
-    const divs = [...new Set(st.map(r => r.divisname))];
-    const news = nw?.items || [], fv = fav(), fr = fv && st.find(r => r.team_id == fv);
-    let mine = '';
-    if (fr) {
-      const fg = ((await api.schedule(s).catch(() => [])) || []).map(G).filter(g => g.h == fv || g.v == fv), done = fg.filter(isFinal), nxt = fg.filter(g => !isFinal(g));
-      const pos = st.filter(r => r.divisname === fr.divisname).sort((a, b) => num(b.points) - num(a.points) || num(b.percentage) - num(a.percentage)).findIndex(r => r.team_id == fv) + 1;
-      mine = `<div class="card" style="margin-bottom:22px"><div class="mini-head"><img class="logo" style="width:56px;height:56px" src="${logo(fv)}" alt=""><div><h2 style="margin:0"><a href="#/team/${fv}">${esc(fr.name)}</a> <span class="mute small">★ your team</span></h2><div class="mute">${rec(fr)} · ${fr.points} pts · ${pos}${['th', 'st', 'nd', 'rd'][pos > 3 ? 0 : pos]} in the ${esc(fr.divisname)} · streak ${esc(fr.streak_wl || '—')}</div></div>
-        <span class="form sp">${done.slice(-8).map(g => `<a class="${result(g, fv)}" href="#/game/${g.id}">${result(g, fv)}</a>`).join('')}</span></div><div class="games">${[...done.slice(-1), ...nxt.slice(0, 3)].map(gameCard).join('')}</div></div>`;
-    }
-    c.html(`
-      ${news.length ? `<div class="hero"><a class="big" href="${esc(news[0].url)}" target="_blank" rel="noopener">${news[0].image ? `<img src="${esc(news[0].image.replace('w=600', 'w=1200'))}" alt="">` : ''}<span class="cap"><small>${dstr(news[0].date, { weekday: 'long', month: 'long', day: 'numeric' })}</small><div>${esc(news[0].title)}</div></span></a><div class="list"> ${news.slice(1, 6).map((n, i) => `<a class="" href="${esc(n.url)}" target="_blank" rel="noopener"><small>${dstr(n.date)}</small>${esc(n.title)}</a>`).join('')}<a class="btn" style="border:0;font-size:15px;padding:10px;color:#fff" href="#/news">More news →</a></div></div>` : ''}
-      <div class="head"><div><h1>${esc(seasonObj(s)?.season_name || 'ECHL')}</h1><div class="mute">Scores, standings and stats — click anything to drill in.${fr ? '' : ' Follow a team from its page to pin it here.'}</div></div></div>${mine}
-      ${focus ? `<h2>${focus === t ? 'Today' : dstr(focus)} <a class="lnk small" href="${link('/scores', { date: focus })}">all scores →</a></h2><div class="games">${games.filter(g => g.date === focus).map(gameCard).join('')}</div>` : ''}
-      ${prev ? `<div class="sec"><h2>${dstr(prev)}</h2><div class="games">${games.filter(g => g.date === prev).map(gameCard).join('')}</div></div>` : ''}
-      <div id="stars"></div>
-      <div class="sec"><h2>League leaders</h2><div class="grid g4">${lead('Points', top(sk, 'points'), 'points', 'points')}${lead('Goals', top(sk, 'goals'), 'goals', 'goals')}${lead('Assists', top(sk, 'assists'), 'assists', 'assists')}${lead('Plus / minus', top(sk, 'plus_minus'), 'plus_minus', 'plus_minus')}
-        ${lead('Goalie wins', top(gl, 'wins'), 'wins', 'wins', 'goalies')}${lead('Goals-against avg', top(q, 'goals_against_average', 1), 'goals_against_average', 'goals_against_average', 'goalies')}${lead('Save %', top(q, 'save_percentage'), 'save_percentage', 'save_percentage', 'goalies')}${lead('Shutouts', top(gl, 'shutouts'), 'shutouts', 'shutouts', 'goalies')}</div></div>
-      <div class="sec"><h2>Standings <a class="lnk small" href="#/standings">full table →</a></h2><div class="grid g4">${divs.map(d => `<div class="card pad0"><h3>${esc(d)}</h3><table><thead><tr><th class="l">Team</th><th>GP</th><th>PTS</th><th>Strk</th></tr></thead><tbody>${st.filter(r => r.divisname === d).sort((a, b) => num(b.points) - num(a.points) || num(b.percentage) - num(a.percentage)).map((r, i) => `<tr class="${i === 3 ? 'cut' : ''}"><td class="l">${tm(r.team_id, r.team_code)}</td><td>${r.games_played}</td><td><b>${r.points}</b></td><td>${esc(r.streak_wl || '')}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div></div>
-      <div class="sec grid g2">
-        <div class="card pad0"><h3>Hot streaks (points)</h3><table><thead><tr><th class="l">Player</th><th class="l">Team</th><th>GP</th><th>G</th><th>A</th><th>PTS</th></tr></thead><tbody>${(strk || []).slice(0, 10).map(r => `<tr><td class="l">${pl(r.player_id, r.name)}${r.ongoing === '1' ? ' 🔥' : ''}</td><td class="l">${esc(r.team_code)}</td><td>${r.length}</td><td>${r.goals}</td><td>${r.assists}</td><td><b>${r.points}</b></td></tr>`).join('')}</tbody></table></div>
-        <div class="card pad0"><h3><a href="#/transactions">Latest transactions →</a></h3><table><tbody>${tr.slice(0, 10).map(x => `<tr><td class="l mute">${dstr(x.transaction_date, { month: 'short', day: 'numeric' })}</td><td class="l">${tm(x.team_id, x.team_code)}</td><td class="l">${pl(x.player_id, x.player_name)}</td><td class="l mute">${esc(x.title)}</td></tr>`).join('')}</tbody></table></div>
-      </div>`);
-    if (games.some(isLive)) c.every(30, () => route(true));
-    enrich(c, games.filter(g => g.date === focus || g.date === prev)).then(det => {
-      const day = det.some(x => x.g.date === focus && isFinal(x.g)) ? focus : prev, sk2 = [], gl2 = [];
-      for (const { g, s } of det.filter(x => x.g.date === day && isFinal(x.g))) for (const [T, L] of [[s.home, s.home_team_lineup], [s.visitor, s.visitor_team_lineup]]) {
-        for (const p of L?.players || []) if (num(p.goals) + num(p.assists) >= 2) sk2.push({ p, T, g, pts: num(p.goals) + num(p.assists), line: `${p.goals}G ${p.assists}A` });
-        for (const p of L?.goalies || []) if (num(p.saves) >= 20 && num(p.seconds) > 3000) gl2.push({ p, T, g, pts: num(p.saves) / 100 + (num(p.goals_against) === 0 ? 5 : 0) - num(p.goals_against) / 3, line: `${p.saves} SV` });
-      }
-      const top = [...sk2.sort((a, b) => b.pts - a.pts || num(b.p.goals) - num(a.p.goals)).slice(0, 6), ...gl2.sort((a, b) => b.pts - a.pts).slice(0, 2)];
-      if (top.length && $('#stars')) $('#stars').innerHTML = `<div class="sec"><h2>Top performers · ${dstr(day)}</h2><div class="perf">${top.map(x => `<a href="#/player/${x.p.player_id}">${photo(x.p.player_id)}<div><b>${esc(x.p.first_name)} ${esc(x.p.last_name)}</b><span class="mute small">${esc(x.T.code)} · ${esc(x.g.vc)} ${x.g.vg} @ ${esc(x.g.hc)} ${x.g.hg}</span></div><span class="ln2">${x.line}</span></a>`).join('')}</div></div>`;
-    });
-  },
+  home: c => home(c, { season: state.season, onPick: () => { favLink(); scorebar(); } }),
 
   async news(c) {
     const d = await api.news(), items = d.items || [];
@@ -509,7 +469,7 @@ async function route(silent = false) {
   const my = ++token; timers.forEach(clearInterval); timers = []; hideTip();
   const r = parse(), name = r.parts[0] || 'home', view = views[name];
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (a.dataset.nav === 'teams' && name === 'team') || (a.dataset.nav === 'more' && ['playoffs', 'league', 'compare', 'transactions', 'news', 'schedule', 'teams', 'team'].includes(name) && (a.id === 'moreBtn' || ['playoffs', 'league', 'compare', 'transactions'].includes(name)))));
-  $('#nav').classList.remove('open');
+  $('#nav').classList.remove('open'); document.body.classList.toggle('home', name === 'home');
   if (!view) { app.innerHTML = '<div class="empty">Page not found. <a class="lnk" href="#/">Go home</a></div>'; return; }
   app.classList.toggle('anim', !silent);
   if (!silent) { app.innerHTML = SKELETON; if (r.path !== lastPath) scrollTo(0, 0); }
@@ -522,7 +482,7 @@ async function scorebar() {
   try {
     const box = $('#scorebar'), keep = box.scrollLeft, games = ((await api.scorebar()) || []).map(G); let last = '';
     const set = games.map(g => { const hd = g.date !== last ? `<div class="sb-day">${dstr(g.date, { weekday: 'short', day: 'numeric' })}</div>` : ''; last = g.date; const s = started(g);
-      return `${hd}<a class="sb-game ${isLive(g) ? 'live' : ''} ${g.date === today() ? 'today' : ''}" href="#/game/${g.id}"><div class="st">${esc(statusText(g))}</div><div class="sb-row ${isFinal(g) && g.vg < g.hg ? 'lose' : ''}"><img src="${logo(g.v)}" alt="">${esc(g.vc)}<b>${s ? g.vg : ''}</b></div><div class="sb-row ${isFinal(g) && g.hg < g.vg ? 'lose' : ''}"><img src="${logo(g.h)}" alt="">${esc(g.hc)}<b>${s ? g.hg : ''}</b></div></a>`; }).join('');
+      return `${hd}<a class="sb-game ${isLive(g) ? 'live' : ''} ${g.date === today() ? 'today' : ''} ${fav() && (g.h == fav() || g.v == fav()) ? 'fav' : ''}" href="#/game/${g.id}"><div class="st">${esc(statusText(g))}</div><div class="sb-row ${isFinal(g) && g.vg < g.hg ? 'lose' : ''}"><img src="${logo(g.v)}" alt="">${esc(g.vc)}<b>${s ? g.vg : ''}</b></div><div class="sb-row ${isFinal(g) && g.hg < g.vg ? 'lose' : ''}"><img src="${logo(g.h)}" alt="">${esc(g.hc)}<b>${s ? g.hg : ''}</b></div></a>`; }).join('');
     if (!set) { box.innerHTML = '<span class="mute small" style="align-self:center;padding:0 14px">No games this week.</span>'; return; }
     // repeat the strip so it can loop endlessly as a ticker
     box.innerHTML = `<div class="sb-set">${set}</div>`;
