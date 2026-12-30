@@ -45,6 +45,10 @@ Waiting on [round 4](meetings/12-30-v4-meeting/README.md) ([mock-ups](meetings/1
 - [ ] Player page — the right-hand side (Top % and rank) still feels heavy
 - [ ] Phone feedback on the rebuilt site
 
+Waiting on [V5](meetings/12-30-v5-meeting/README.md) ([mock-ups](meetings/12-30-v5-meeting/mockups.html)):
+
+- [ ] Theme — Jake is comparing 26 new looks (A to Z) with the live "League, modernised". The live site has not changed.
+
 Later:
 
 - [ ] Show NHL / AHL affiliation
