@@ -3,6 +3,9 @@
 **Who:** Will and Jake · **Length:** about 45 minutes · **Goal:** leave with a yes/no on each item below.
 
 - Mock-ups to point at: [mockups.html](mockups.html) — live at https://willyclayton.github.io/echl-site/meetings/12-30-meeting/mockups.html
+  - Grey "Today" phones are the real site running in a frame. Green "Suggested" phones are mock-ups using real ECHL data from Dec 30 (`data.js`).
+  - Drag the Real ↔ Wireframe slider to strip any mock-up back to its bare layout.
+  - The ratings and playoff chances in mock-up 5 are a rough first draft: not tested against past seasons, and they assume the top four per division qualify.
 - Background: [research overview](../../research/README.md). Its evidence is second-hand (the sites couldn't be opened), so treat it as a guide, not proof.
 
 ## Before the meeting (10 minutes each, on a phone)
