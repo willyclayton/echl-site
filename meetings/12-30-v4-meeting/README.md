@@ -11,7 +11,7 @@
 
 | # | Min | Decide | Options | Mock-up |
 |---|---|---|---|---|
-| 1 | 6 | **Which look?** | Today · A Broadcast (dark) · B Press Box (light, serif) · C Heritage (navy and red, jersey lettering) — or a mix, e.g. B's toggles with C's lettering | [1–4](mockups.html#h) |
+| 1 | 6 | **Which look?** | Today · A Broadcast (dark) · B Press Box (light, serif) · C Heritage (navy and red, jersey lettering) · D League (echl.com's style) · E League, modernised — or a mix, e.g. B's toggles with C's lettering | [1–4](mockups.html#h) |
 | 2 | 3 | **Menu: how do you reach players with five icons?** | M1 search button up top (live now) · M2 "Stats" becomes "Players" · M3 search box under the top bar | [5](mockups.html#m) |
 | 3 | 3 | **Where do playoff chances live?** Now a second tab on the Standings page. | Keep · or something else | live site |
 | 4 | 3 | **Phone feedback** on the rebuilt site | Anything that felt wrong in the hand | live site |
@@ -23,11 +23,11 @@ You asked. My recommendation: **pick the theme now, then go back to content.**
 - The layout decisions are built, so a theme has something real to sit on.
 - A theme is one layer of colours, fonts and control styles applied everywhere at once. Doing it once now is cheap. Polishing page by page as content arrives is slow and never looks consistent.
 - What I would *not* do now is fine-tune individual pages (spacing on one table, one card's wording). That is wasted if the content on that page changes.
-- So: choose one of the three looks this round → I apply it site-wide → then content (affiliations, journey map, team pages).
+- So: choose one of the five looks this round → I apply it site-wide → then content (affiliations, journey map, team pages).
 
-## The three looks
+## The five looks
 
-Each was designed by a separate Claude acting as a visual designer with its own brief. All three keep the same layout, the red → amber → green player scale, the ★ on your team, text no smaller than 11px and controls at least 44px tall.
+A, B and C were each designed by a separate Claude acting as a visual designer with its own brief. D and E were added afterwards at Will's request and are based on echl.com (details below the table). All five keep the same layout, the red → amber → green player scale, the ★ on your team, text no smaller than 11px and controls at least 44px tall.
 
 | | A · Broadcast | B · Press Box | C · Heritage |
 |---|---|---|---|
@@ -40,7 +40,13 @@ Each was designed by a separate Claude acting as a visual designer with its own 
 | Bottom bar | Black, blue light on the current page | White, soft pill behind the icon | Navy, red-and-white stripe on top |
 | Watch out for | Dark only; long tables in dark can tire older eyes | Quietest of the three | Most personality; capitals everywhere |
 
-Known rough edges in all three: story photos could not be tested (blocked where I work), two-word cities wrap in the featured game, and the dark theme's shaded-cell variant would need proper colours.
+**D · League** follows the ECHL's own site, read from its live pages and stylesheet: white top bar, grey page, square white cards, Open Sans, flat grey tabs with a navy underline, solid navy buttons and tables with grid lines. It borrows the style only — no league logo or wordmark — and the site still says "unofficial".
+
+**E · League, modernised** keeps the same white, grey, navy and red but rounds the cards, softens the shadows, turns the toggle into a pill with a navy thumb, drops the table grid and makes the featured game a bold navy card with a red corner. Titles and numbers use Manrope; text stays in Open Sans.
+
+Worth weighing for the pitch: D and E look like they belong to the league, which could help when showing it to the ECHL, but D on its own is the least distinctive of the five.
+
+Known rough edges in A, B and C: story photos could not be tested (blocked where I work), two-word cities wrap in the featured game, and the dark theme's shaded-cell variant would need proper colours.
 
 ## What we decided in round 3
 

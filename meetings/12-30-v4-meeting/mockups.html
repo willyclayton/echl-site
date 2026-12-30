@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>12/30 meeting, round 4 — pick the look</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400..700&family=Open+Sans:wght@300;500;700;800&family=Manrope:wght@600;700;800&display=swap">
 <style>
 :root{--bg:#d0d5df;--panel:#fff;--panel2:#eef0f4;--line:#d5d9e1;--text:#141a24;--mute:#5a6474;--acc:#002d72;--acc2:#c8102e;--good:#1a9b5f}
 *{box-sizing:border-box}
@@ -475,7 +475,7 @@ table.po td.n{white-space:nowrap;text-overflow:ellipsis}
 table.po th:nth-child(2){width:62px}table.po th:nth-child(4){width:76px}table.po td.cvc{padding-right:6px!important}table.po th:last-child{width:24px}
 
 /* ---------- round 4 ---------- */
-main,.ctl .in{max-width:1600px}.opts.four{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
+main,.ctl .in{max-width:2400px}.opts.four{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
 .mini,.wipe{display:none!important}
 .opts.four{gap:20px}.opts.four .opt{width:376px}.opts.four .phone{height:680px}
 .opt h3 small{font-weight:500;color:#5a6474}
@@ -1176,28 +1176,194 @@ main,.ctl .in{max-width:1600px}.opts.four{flex-wrap:nowrap;overflow-x:auto;paddi
 .theme-c .lnk2 small{font:500 13px/17px var(--hx-b);letter-spacing:0;text-transform:none;color:var(--hx-mute)}
 .theme-c .lnk2>span{color:var(--hx-navy)!important}
 .theme-c .how{background:#fff;border:1px solid var(--hx-line);border-left:4px solid var(--hx-navy);border-radius:4px;font-size:13.5px}
+
+/* THEME D — "League": in the style of echl.com. White top bar, grey page, square white cards, Open Sans, solid navy buttons, gridded tables. */
+.theme-d .scr{--bg:#d9dce1;--line:#d1d5db;--mute:#4b5563}
+.theme-d .ui,.theme-d .bn,.theme-d .hd{font-family:'Open Sans',system-ui,sans-serif}
+.theme-d .ui{color:#111827;font-size:14px;line-height:20px}
+/* top bar: white with a soft shadow, like the league's */
+.theme-d .hd{background:#fff;color:#111827;box-shadow:0 2px 8px rgba(0,0,0,.18);position:relative;z-index:2;font-weight:300;font-size:18px}
+.theme-d .hd b{font-weight:800;color:#002d72}
+.theme-d .hd .puck{background:#002d72;box-shadow:0 4px 0 -1px #e03a3e}
+.theme-d .hd .ic,.theme-d .hd .me{background:#fff;border:1px solid #111827;border-radius:2px;color:#111827}
+/* bottom bar */
+.theme-d .bn{background:#fff;border-top:1px solid #9ca3af}
+.theme-d .bn span{color:#4b5563;font-weight:500}
+.theme-d .bn .on{color:#002d72;font-weight:700;background:#f3f4f6;box-shadow:inset 0 -3px 0 #002d72}
+.theme-d .bn .on::before{display:none}
+/* cards: square, flat */
+.theme-d .sec,.theme-d .lnk2{border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:12px 8px 0}
+.theme-d .sec>h4{font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:#111827;border-bottom:1px solid #d1d5db;border-left:3px solid #002d72;padding-left:13px}
+.theme-d .sec>h4>span::before{display:none}
+.theme-d .sec>h4 a{color:#004785;font-weight:500;font-size:13px}
+.theme-d .ph1{font-size:22px;font-weight:800;letter-spacing:0;color:#111827}
+.theme-d .sub{color:#374151;font-size:14px;line-height:20px}
+.theme-d .sec .sub,.theme-d .tip,.theme-d .foot{color:#4b5563}
+/* scoreboard strip with dark day dividers */
+.theme-d .strip{background:#fff;border-bottom:2px solid #424242}
+.theme-d .chipsr{-webkit-mask-image:none;mask-image:none;padding:0}
+.theme-d .gchip{border-right:2px solid #424242;width:108px;border-radius:0}
+.theme-d .gchip .s{color:#111827;font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}
+.theme-d .gchip .r{font-weight:700;font-size:14px}
+.theme-d .gchip.mine{background:#f3f4f6;box-shadow:inset 0 3px 0 #002d72}
+/* featured game: a white story card with a navy button, not a banner */
+.theme-d .hero{background:#fff;color:#111827;border:0;border-radius:2px;margin:12px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:14px 16px 0}
+.theme-d .hero .when{color:#111827;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;text-align:left}
+.theme-d .hero .when::after{width:100%;height:1px;background:#d1d5db;margin:10px 0 12px}
+.theme-d .hero .lg.h{filter:none}
+.theme-d .hero .mu .nm{color:#111827;font-weight:700}
+.theme-d .hero .mu small,.theme-d .hero .mid span{color:#4b5563}
+.theme-d .hero .mid b{color:#111827;font-weight:800}
+.theme-d .hero::after{content:"Game centre";display:block;margin:12px -16px 0;padding:12px;background:#002d72;color:#fff;font-weight:700;font-size:14px;text-align:center}
+.theme-d .hero .dots{display:none}
+/* my team, lists */
+.theme-d .mybar .kk{color:#004785;letter-spacing:0;text-transform:none;font-size:12px;font-weight:500}
+.theme-d .mybar .nm,.theme-d .ld .nm{font-weight:700;color:#111827}
+.theme-d .grid2{background:#d1d5db;border-top:1px solid #d1d5db}
+.theme-d .dl .k{letter-spacing:0;text-transform:none;font-size:12px;font-weight:500;color:#4b5563}
+.theme-d .ld{border-top:1px solid #e5e7eb}.theme-d .ld .v{font-weight:800;color:#111827}
+.theme-d .hs{box-shadow:none;border-radius:2px}
+.theme-d .story{margin:0;border-left:3px solid #002d72}
+.theme-d .story .cap{font-weight:800;font-size:18px;letter-spacing:0}
+.theme-d .story .cap small{letter-spacing:0;text-transform:none;font-weight:500}
+.theme-d .th,.theme-d .hl{font-weight:700;color:#111827;border-top:0;border-left:3px solid #d1d5db;background:#fff;margin-top:4px;box-shadow:0 -4px 0 #eef0f2}
+/* controls: flat grey bars with a navy underline, as on the league's standings page */
+.theme-d .tabs{background:#fff;border-bottom:2px solid #d1d5db;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.theme-d .tabs button{font-family:inherit;font-size:16px;font-weight:500;color:#111827}
+.theme-d .tabs button.on{font-weight:700;background:#f3f4f6;color:#111827;box-shadow:inset 0 -3px 0 #002d72}
+.theme-d .tabs button.on::after{display:none}
+.theme-d .seg{border:0;border-radius:0;background:#fff;border-bottom:2px solid #d1d5db;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.theme-d .seg button{font-family:inherit;height:44px;font-size:14px;padding:0 6px;white-space:nowrap;font-weight:500;color:#111827;border:0!important;background:none}
+.theme-d .seg button.on{background:#f3f4f6;color:#111827;font-weight:700;box-shadow:inset 0 -3px 0 #002d72}
+.theme-d .pick button{font-family:inherit;height:40px;border-radius:2px;border:1px solid #002d72;background:#fff;color:#002d72;font-size:13px;font-weight:700}
+.theme-d .pick button.on{background:#002d72;color:#fff;box-shadow:none}
+/* tables: gridded, roomy, like the league's */
+.theme-d .t th,.theme-d .t td{font-size:14px;color:#111827;border-top:1px solid #d1d5db;height:46px}
+.theme-d .t th{background:#fff;color:#111827;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;border-bottom:1px solid #9ca3af;height:40px}
+.theme-d .t td+td,.theme-d .t th+th{border-left:1px solid #e5e7eb}
+.theme-d .t td.n{font-weight:700}.theme-d .t td.n i{font-weight:700;color:#111827}
+.theme-d .t .k{font-weight:800}
+.theme-d .t tr:nth-child(odd) td{background-color:#f9fafb}
+.theme-d .t tr.me td{background-color:#e8eef8}.theme-d .t tr.me td.n{box-shadow:inset 4px 0 0 #002d72}
+.theme-d .t tr.cut td{background-image:linear-gradient(90deg,#e03a3e 0 6px,transparent 6px 10px)}
+.theme-d .t th.sorted{color:#002d72;box-shadow:inset 0 -3px 0 #002d72}
+.theme-d tr.open td{background-color:#e8eef8}.theme-d td.exp{background:#fff;box-shadow:inset 4px 0 0 #002d72}
+.theme-d .od.out{border-radius:2px;border-color:#9ca3af;background:#fff}
+.theme-d .exp .three b{font-weight:800}.theme-d .exp .three span{letter-spacing:0;text-transform:none;font-size:12px;font-weight:500;color:#4b5563}
+/* player */
+.theme-d .pl .nm{font-weight:800;letter-spacing:0}.theme-d .hs.xl{border-radius:2px}
+.theme-d .aff{border-radius:2px;background:#fff;border:1px solid #002d72;color:#002d72}
+.theme-d .sline b{font-weight:800}.theme-d .sline span{letter-spacing:0;color:#4b5563}
+.theme-d .sline>div+div{border-left:1px solid #d1d5db}
+.theme-d .cr{border-top:1px solid #e5e7eb}.theme-d .cr.v4 .l b,.theme-d .cr .tp{font-weight:800;color:#111827}
+.theme-d .cr .tp small{color:#4b5563}
+.theme-d .gb{border-radius:0;height:8px}
+.theme-d .scale{letter-spacing:0;text-transform:none;font-size:12px;font-weight:500;color:#4b5563}
+.theme-d .fact{border-top:1px solid #e5e7eb}.theme-d .fact::before{background:#002d72;border-radius:0}
+.theme-d .w{color:#15803d}.theme-d .pos{color:#15803d!important}.theme-d .neg{color:#b91c1c!important}
+
+/* THEME E — "League, modernised": echl.com's white, grey, navy and red, with rounder cards, softer depth, a pill toggle and a bolder featured game. Manrope for titles and numbers, Open Sans for text. */
+.theme-e .scr{--bg:#f1f3f6;--line:#e4e7ec;--mute:#525b6b}
+.theme-e .ui,.theme-e .bn,.theme-e .hd{font-family:'Open Sans',system-ui,sans-serif}
+.theme-e .ui{color:#0f1728;font-size:14px;line-height:20px}
+.theme-e .ph1,.theme-e .sec>h4,.theme-e .hero .mid b,.theme-e .hero .mu .nm,.theme-e .ld .v,.theme-e .sline b,.theme-e .cr.v4 .l b,.theme-e .exp .three b,.theme-e .pl .nm,.theme-e .hd,.theme-e .story .cap,.theme-e .t .k,.theme-e .gchip .r b{font-family:Manrope,'Open Sans',sans-serif}
+/* top bar: white, hairline, navy wordmark */
+.theme-e .hd{background:rgba(255,255,255,.96);color:#0f1728;border-bottom:1px solid #e4e7ec;font-weight:500;font-size:18px;letter-spacing:-.02em}
+.theme-e .hd b{font-weight:800;color:#002d72}
+.theme-e .hd .puck{background:#002d72;box-shadow:0 4px 0 -1px #e03a3e}
+.theme-e .hd .ic,.theme-e .hd .me{background:#f1f3f6;border:0;border-radius:12px;color:#0f1728}
+/* bottom bar: white, navy pill behind the current icon */
+.theme-e .bn{background:#fff;border-top:1px solid #e4e7ec}
+.theme-e .bn span{color:#525b6b;font-weight:500}
+.theme-e .bn .on{color:#002d72;font-weight:700}
+.theme-e .bn .on::before{top:6px;left:50%;width:52px;height:30px;margin-left:-26px;border-radius:999px;background:#e6edf9;z-index:0}
+.theme-e .bn .on svg,.theme-e .bn .on img{position:relative;z-index:1}
+/* cards */
+.theme-e .sec,.theme-e .lnk2{border-radius:16px;box-shadow:0 1px 2px rgba(15,23,40,.05),0 6px 16px -8px rgba(15,23,40,.12)}
+.theme-e .sec>h4{font-size:16px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:#0f1728;border-bottom:0;min-height:48px}
+.theme-e .sec>h4>span::before{width:4px;height:16px;border-radius:2px;background:#e03a3e}
+.theme-e .sec>h4 a{color:#002d72;font-family:'Open Sans',sans-serif;font-weight:700;font-size:13px}
+.theme-e .ph1{font-size:26px;font-weight:800;letter-spacing:-.02em;color:#0f1728}
+.theme-e .sub{color:#3b4454;font-size:14px;line-height:20px}
+.theme-e .sec .sub{border-bottom:0;padding-top:0}
+/* score strip: rounded tiles */
+.theme-e .strip{padding:10px 0 8px}
+.theme-e .chipsr{gap:8px;padding:0 12px;-webkit-mask-image:none;mask-image:none}
+.theme-e .gchip{border:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,40,.08);width:108px}
+.theme-e .gchip .s{letter-spacing:.04em;font-size:11px;color:#525b6b}
+.theme-e .gchip.mine{background:#fff;box-shadow:inset 0 0 0 2px #002d72}
+/* featured game: rounded navy card with a red corner flash */
+.theme-e .hero{margin:4px 12px 0;border-radius:20px;border:0;background:linear-gradient(135deg,#002d72 0%,#003a8f 55%,#00214f 100%);position:relative;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,45,114,.6)}
+.theme-e .hero::before{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;background:#e03a3e;transform:rotate(45deg);opacity:.9}
+.theme-e .hero>*{position:relative}
+.theme-e .hero .when{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;color:#fff;letter-spacing:.04em}
+.theme-e .hero .when::after{display:none}
+.theme-e .hero .mu{margin-top:12px}
+.theme-e .hero .lg.h{background:#fff;border-radius:50%;padding:7px;filter:none;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.theme-e .hero .mid b{font-weight:800;letter-spacing:-.02em}
+.theme-e .hero .dots{display:none}
+/* my team, lists */
+.theme-e .mybar .kk{color:#e03a3e}
+.theme-e .grid2{background:#e4e7ec;border-top:1px solid #e4e7ec}
+.theme-e .dl .k{color:#525b6b}
+.theme-e .ld{border-top:1px solid #eef0f3}.theme-e .ld .v{font-weight:800;color:#002d72}
+.theme-e .story{margin:0 12px;border-radius:14px;overflow:hidden}
+.theme-e .story .cap{font-weight:800;letter-spacing:-.01em}
+.theme-e .th,.theme-e .hl{border-top:1px solid #eef0f3;font-weight:700}
+/* controls */
+.theme-e .tabs{background:none;border-bottom:1px solid #e4e7ec;padding:0 12px}
+.theme-e .tabs button{font-family:inherit;font-size:15px;font-weight:500;color:#525b6b}
+.theme-e .tabs button.on{font-weight:800;color:#002d72}
+.theme-e .tabs button.on::after{left:20%;right:20%;height:3px;background:#002d72;border-radius:3px 3px 0 0}
+.theme-e .seg{border:0;border-radius:999px;background:#e2e6ec;padding:3px;overflow:visible}
+.theme-e .seg button{font-family:inherit;height:38px;border:0!important;border-radius:999px;background:none;font-size:13px;font-weight:700;color:#3b4454;padding:0 6px;white-space:nowrap}
+.theme-e .seg button.on{background:#002d72;color:#fff;box-shadow:0 2px 6px rgba(0,45,114,.35)}
+.theme-e .pick button{font-family:inherit;height:36px;border:1px solid #c5ccd8;background:#fff;color:#3b4454;font-weight:700}
+.theme-e .pick button.on{background:#e6edf9;border-color:#002d72;color:#002d72;box-shadow:none}
+/* tables: no grid, roomy rows */
+.theme-e .t th,.theme-e .t td{font-size:14px;color:#1c2535;border-top:1px solid #eef0f3;height:48px}
+.theme-e .t th{background:none;color:#525b6b;font-size:11px;font-weight:700;border-bottom:1px solid #e4e7ec;height:36px}
+.theme-e .t td.n{font-weight:700;color:#0f1728}.theme-e .t .k{font-weight:800;color:#0f1728}
+.theme-e .t tr.me td{background-color:#eef3fb}.theme-e .t tr.me td.n{box-shadow:inset 4px 0 0 #002d72}
+.theme-e .t tr.cut td{background-image:linear-gradient(90deg,#e03a3e 0 6px,transparent 6px 10px)}
+.theme-e .t th.sorted{color:#002d72;box-shadow:inset 0 -2px 0 #002d72}
+.theme-e tr.open td{background-color:#eef3fb}.theme-e td.exp{background:#f7f9fc;box-shadow:inset 4px 0 0 #002d72}
+.theme-e .od.out{border-radius:999px;border-color:#c5ccd8;background:#fff}
+.theme-e .t tr.me .od.out{border-color:#002d72;color:#002d72}
+/* player */
+.theme-e .pl .nm{font-weight:800;letter-spacing:-.02em}
+.theme-e .hs.xl{box-shadow:0 0 0 3px #fff,0 0 0 5px #002d72}
+.theme-e .aff{border-radius:999px;background:#e6edf9;color:#002d72;padding:4px 10px}
+.theme-e .sline b{font-weight:800;color:#002d72}
+.theme-e .cr{border-top:1px solid #eef0f3}.theme-e .cr.v4 .l b{font-weight:800}
+.theme-e .cr .tp{color:#002d72;font-weight:800}.theme-e .cr .tp small{color:#525b6b}
+.theme-e .gb{height:8px;border-radius:999px}
+.theme-e .fact{border-top:1px solid #eef0f3}.theme-e .fact::before{background:#e03a3e}
+.theme-e .w{color:#15803d}.theme-e .pos{color:#15803d!important}.theme-e .neg{color:#b91c1c!important}
 </style>
 </head>
 <body>
 <header class="pg">
   <h1>12/30 meeting, round 4 — pick the look</h1>
-  <p>The layout questions are settled and the site is rebuilt from them. This round is about the theme: three complete looks, shown on the same four screens beside today's. Real ECHL data from December 30.</p>
+  <p>The layout questions are settled and the site is rebuilt from them. This round is about the theme: five complete looks, shown on the same four screens beside today's. Real ECHL data from December 30.</p>
 </header>
 <div class="ctl"><div class="in">
   <nav class="toc" aria-label="Topics"><a href="#h">1 Homepage</a><a href="#t">2 Toggles and tables</a><a href="#f">3 Playoff chances</a><a href="#p">4 Player page</a><a href="#m">5 Menu ×3</a></nav>
 </div></div>
 <main>
-<div class="intro"><b>How to read this.</b> Each row is one screen in four looks: today's, then Broadcast, Press Box and Heritage. Every phone scrolls and the switches work, so try the toggles in each. Layouts are the ones you chose in round 3: scores on top, a smaller featured game with no photo, the playoff race, one big photo story; "1.34 points per game" with the number first; playoff chance as an outlined number with no bar. "My team" is Toledo.
+<div class="intro"><b>How to read this.</b> Each row is one screen in six looks: today's, then Broadcast, Press Box, Heritage, League and League modernised. Scroll each row sideways to see them all. Every phone scrolls and the switches work, so try the toggles in each. Layouts are the ones you chose in round 3: scores on top, a smaller featured game with no photo, the playoff race, one big photo story; "1.34 points per game" with the number first; playoff chance as an outlined number with no bar. "My team" is Toledo.
 <div class="themebar">
 <div class="sw"><i><b style="background:#000"></b><b style="background:#002d72"></b><b style="background:#c8102e"></b><b style="background:#eef1f5"></b></i><span><b>Today</b> — what the live site looks like now.</span></div>
 <div class="sw"><i><b style="background:#060a12"></b><b style="background:#162033"></b><b style="background:#4cc2ff"></b><b style="background:#ff5c6c"></b></i><span><b>A · Broadcast</b> — dark, like a TV score graphic at night. Tall condensed lettering, one ice-blue accent.</span></div>
 <div class="sw"><i><b style="background:#f4f2ed"></b><b style="background:#fff"></b><b style="background:#0f2242"></b><b style="background:#b8232b"></b></i><span><b>B · Press Box</b> — light and editorial, like a good sports page. Serif headlines and big serif numbers.</span></div>
 <div class="sw"><i><b style="background:#0b1f3f"></b><b style="background:#c8102e"></b><b style="background:#eef3f8"></b><b style="background:#1d4e9e"></b></i><span><b>C · Heritage</b> — classic club. Navy, ice white and sweater red, jersey lettering, rink lines.</span></div>
+<div class="sw"><i><b style="background:#fff;box-shadow:inset 0 0 0 1px #cfd5df"></b><b style="background:#d9dce1"></b><b style="background:#002d72"></b><b style="background:#e03a3e"></b></i><span><b>D · League</b> — in the style of echl.com. White top bar, grey page, square cards, Open Sans, gridded tables.</span></div>
+<div class="sw"><i><b style="background:#f1f3f6;box-shadow:inset 0 0 0 1px #cfd5df"></b><b style="background:#002d72"></b><b style="background:#e03a3e"></b><b style="background:#e6edf9"></b></i><span><b>E · League, modernised</b> — echl.com's colours with a modern twist: rounder cards, a pill toggle, a bolder featured game.</span></div>
 </div></div>
-<section class="topic" id="h"><h2>1. Homepage — hero banner, cards and the bottom bar</h2><p class="q">Look at the featured-game banner, the score strip, the section headings and the bar at the bottom.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-h="V4"></div></div></div></section>
-<section class="topic" id="t"><h2>2. Stats — tabs, toggles and tables</h2><p class="q">Tap Skaters / Goalies / Teams, Totals / Per game and Basic / Advanced in each look. This is where "classy toggles" gets decided.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-m="stats"></div></div></div></section>
-<section class="topic" id="f"><h2>3. Playoff chances — toggle, pills and the pace chart</h2><p class="q">Division / Conference / League on top, division pills under it; tap a team to open its pace. The chance is now an outlined number, no bar.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-m="odds" data-v="out"></div></div></div></section>
-<section class="topic" id="p"><h2>4. Player page — number first</h2><p class="q">"1.34 points per game" with the number in front, Top % and rank on the right, the red-to-green scale underneath, then fun facts and recent games.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-m="player" data-v="v4"></div></div></div></section>
+<section class="topic" id="h"><h2>1. Homepage — hero banner, cards and the bottom bar</h2><p class="q">Look at the featured-game banner, the score strip, the section headings and the bar at the bottom.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-d"><h3>D · League</h3><div class="phone" data-h="V4"></div></div><div class="opt theme-e"><h3>E · League, modernised</h3><div class="phone" data-h="V4"></div></div></div></section>
+<section class="topic" id="t"><h2>2. Stats — tabs, toggles and tables</h2><p class="q">Tap Skaters / Goalies / Teams, Totals / Per game and Basic / Advanced in each look. This is where "classy toggles" gets decided.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-d"><h3>D · League</h3><div class="phone" data-m="stats"></div></div><div class="opt theme-e"><h3>E · League, modernised</h3><div class="phone" data-m="stats"></div></div></div></section>
+<section class="topic" id="f"><h2>3. Playoff chances — toggle, pills and the pace chart</h2><p class="q">Division / Conference / League on top, division pills under it; tap a team to open its pace. The chance is now an outlined number, no bar.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-d"><h3>D · League</h3><div class="phone" data-m="odds" data-v="out"></div></div><div class="opt theme-e"><h3>E · League, modernised</h3><div class="phone" data-m="odds" data-v="out"></div></div></div></section>
+<section class="topic" id="p"><h2>4. Player page — number first</h2><p class="q">"1.34 points per game" with the number in front, Top % and rank on the right, the red-to-green scale underneath, then fun facts and recent games.</p><div class="opts four"><div class="opt "><h3>Today</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-a"><h3>A · Broadcast</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-b"><h3>B · Press Box</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-c"><h3>C · Heritage</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-d"><h3>D · League</h3><div class="phone" data-m="player" data-v="v4"></div></div><div class="opt theme-e"><h3>E · League, modernised</h3><div class="phone" data-m="player" data-v="v4"></div></div></div></section>
 
 <section class="topic" id="m">
   <h2>5. Menu — three ways to reach players with five icons</h2>

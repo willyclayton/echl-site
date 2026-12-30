@@ -39,7 +39,7 @@ The top six rows are from round 3 (notes in [meetings/12-30-v4-meeting](meetings
 
 Waiting on [round 4](meetings/12-30-v4-meeting/README.md) ([mock-ups](meetings/12-30-v4-meeting/mockups.html)):
 
-- [ ] Theme — Today, Broadcast, Press Box or Heritage (or a mix)
+- [ ] Theme — Today, Broadcast, Press Box, Heritage, League (echl.com's style) or League modernised (or a mix)
 - [ ] Menu — how to reach players with five icons (M1, M2 or M3)
 - [ ] Where playoff chances live (now a tab on Standings — Claude's choice, to confirm)
 - [ ] Player page — the right-hand side (Top % and rank) still feels heavy
