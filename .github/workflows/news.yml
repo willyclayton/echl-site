@@ -1,7 +1,6 @@
 name: Refresh news headlines
+# Manual only: echl.com refuses requests from GitHub's servers, so the hourly schedule was removed.
 on:
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

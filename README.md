@@ -7,4 +7,4 @@ Run locally: `python3 -m http.server` and open http://localhost:8000. Deployed w
 
 Not affiliated with or endorsed by the ECHL or its teams.
 
-News: `scripts/fetch-news.mjs` collects headlines (title, date, link, thumbnail) from echl.com/news into `data/news.json`; a scheduled GitHub Action refreshes it hourly. Stories open on echl.com.
+News: `scripts/fetch-news.mjs` collects headlines (title, date, link, thumbnail) from echl.com/news into `data/news.json`; run it by hand to refresh (echl.com refuses requests from GitHub's servers, so there is no schedule). Stories open on echl.com.
