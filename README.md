@@ -12,3 +12,5 @@ Not affiliated with or endorsed by the ECHL or its teams.
 News: `scripts/fetch-news.mjs` collects headlines (title, date, link, thumbnail) from echl.com/news into `data/news.json`; run it by hand to refresh (echl.com refuses requests from GitHub's servers, so there is no schedule). Stories open on echl.com.
 
 Changelog: `CHANGELOG.csv` lists what Will and Jake have each pushed to `main` — one row per feature (date and time, who, feature).
+
+Project tracking: `DECISIONS.md` (what we agreed and why), `BACKLOG.md` (what's next), `CHANGELOG.csv` (what shipped), `research/` and `meetings/` (background and agendas).

@@ -11,3 +11,10 @@ Skip merges, tests, data refreshes and tiny fixes. Quote the feature text if it 
 ## Pushing
 
 Always push finished work to `main` (it deploys the live site) — don't leave it on a side branch or ask first.
+
+## How we track work
+
+- `research/` — background reading. `meetings/<date>-meeting/` — agenda and mock-ups for each one-on-one.
+- `DECISIONS.md` — what Will and Jake have agreed, and why. Add a row when the user makes or reports a decision; never record a suggestion of yours as a decision.
+- `BACKLOG.md` — what is decided but not built ("Ready") and ideas awaiting a decision ("Proposed"). Don't build "Proposed" items without a decision.
+- `CHANGELOG.csv` — only what has shipped to `main`. When a backlog item ships, remove it from the backlog and add the changelog row.

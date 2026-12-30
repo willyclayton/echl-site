@@ -39,6 +39,8 @@ Suggested answers are Claude's read of the research, there to react to — not d
 
 ## Decisions (fill in during the meeting)
 
+Afterwards these get copied into [DECISIONS.md](../../DECISIONS.md), and the approved work into [BACKLOG.md](../../BACKLOG.md). Easiest way: record the meeting, paste the transcript to Claude and ask it to update both.
+
 | # | Decision | Owner | Notes |
 |---|---|---|---|
 | 1 | | | |
