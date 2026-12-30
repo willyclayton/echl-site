@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Option 1: Game night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#101418;color:#f3f5f6;font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,.brand,.n,.code{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1}
+header{display:flex;align-items:center;gap:28px;padding:14px max(4vw,16px)}
+.brand{font-size:28px}nav{gap:22px;font-weight:600}nav a{padding:10px 0;color:#c9d0d5}nav a:hover{color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:clamp(26px,4vw,56px) max(4vw,16px);background:var(--c);min-height:clamp(330px,46vw,560px);position:relative;overflow:hidden}
+.side.h{text-align:right;align-items:flex-end}
+.side>.lg{--s:clamp(84px,14vw,190px)}
+.side h1{font-size:clamp(30px,5.6vw,78px)}.side p{font-weight:500;font-size:clamp(14px,1.5vw,18px)}
+.n{font-size:clamp(110px,21vw,300px);line-height:.76;font-weight:900}
+.mid{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#101418;padding:12px 26px 14px;text-align:center;font-weight:600;white-space:nowrap;border-radius:0 0 10px 10px;z-index:2}
+.cta{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#101418;font-weight:700;padding:13px 24px;border-radius:6px;white-space:nowrap}
+section{padding:clamp(30px,4vw,60px) max(4vw,16px)}h2{font-size:clamp(32px,4vw,48px);margin-bottom:20px}
+.days{display:flex;gap:8px;margin-bottom:20px}.days button{background:#232a31;border:0;border-radius:6px;padding:11px 18px;font-weight:600}.days [aria-pressed=true]{background:#fff;color:#101418}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.g{display:grid;border-radius:8px;overflow:hidden;background:#1b2127}
+.g div{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--c);font-weight:600;font-size:17px;--s:36px}
+.g .n{margin-left:auto;font-size:44px;line-height:.9}.g .lose{filter:saturate(.35) brightness(.62)}
+.g p{padding:9px 14px;font-size:14px;color:#c9d0d5;display:flex;justify-content:space-between}.g .live{color:#ff8d84;font-weight:700}
+.stars{background:#f3f5f6;color:#101418}.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.star{display:grid;gap:10px;--s:92px}.star .n{font-size:92px;line-height:.8}.star small{font-size:15px;color:#46515a}
+.dv{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}.dv h3{font-size:19px;margin-bottom:8px}
+.dv a{display:flex;align-items:center;gap:10px;padding:7px 0;--s:26px}.dv b{margin-left:auto;font-size:19px}.dv .cut{border-bottom:2px dashed #6f7b85}
+.nw{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;font-weight:600}.nw .im{border-radius:8px;margin-bottom:10px}
+@media(min-width:700px){.side .n{position:absolute;bottom:clamp(90px,11vw,150px)}.side.v .n{right:7vw}.side.h .n{left:7vw}.side{justify-content:space-around}}
+@media(max-width:900px){.sg,.dv,.nw{grid-template-columns:1fr 1fr}header{flex-wrap:wrap;gap:4px 20px}nav{width:100%}}
+@media(max-width:560px){.star{--s:72px}.star .n{font-size:60px}.dv{grid-template-columns:1fr}.side{padding-top:70px;padding-bottom:90px}.mid{font-size:14px;padding-inline:16px}}
+</style>
+</head>
+<body class="wait">
+<header id="hd"></header>
+<main id="m"></main>
+<script type="module">
+import { load, mark, head, href, color, nick, city, rec, esc, num, tstr, dstr, isLive, isFinal, started, newsImg, brand, links, NAV } from './shared.js';
+const d = await load(), $ = s => document.querySelector(s), f = d.feature;
+$('#hd').innerHTML = brand + `<nav class="scroll">${links(NAV)}</nav>`;
+const side = (g, k) => { const id = g[k], r = d.team[id], n = g[k + 'n']; return `<div class="side ${k}" style="--c:${color(n)}">${mark(id, g[k + 'c'], n)}<div><p>${esc(city(n))}</p><h1>${esc(nick(n))}</h1><p>${r ? `${rec(r)}, ${r.points} points` : ''}</p></div><span class="n">${started(g) ? g[k + 'g'] : r ? r.points : ''}</span>${started(g) ? '' : '<p>season points</p>'}</div>`; };
+const when = g => isLive(g) ? `Live, ${esc(g.clock || g.text)}` : started(g) ? esc(g.text) : tstr(g.iso);
+const row = (g, k) => { const o = k === 'h' ? 'v' : 'h'; return `<div class="${isFinal(g) && g[k + 'g'] < g[o + 'g'] ? 'lose' : ''}" style="--c:${color(g[k + 'n'])}">${mark(g[k], g[k + 'c'], g[k + 'n'])}${esc(nick(g[k + 'n']))}<span class="n">${started(g) ? g[k + 'g'] : ''}</span></div>`; };
+const card = g => `<a class="g" href="${href.game(g)}">${row(g, 'v')}${row(g, 'h')}<p><span class="${isLive(g) ? 'live' : ''}">${when(g)}</span><span>${esc(g.venue || '')}</span></p></a>`;
+$('#m').innerHTML = `${f ? `<div class="hero">${side(f, 'v')}${side(f, 'h')}<div class="mid">${d.dayName(f.date)}, ${when(f)}</div><a class="cta" href="${href.game(f)}">Open game</a></div>` : ''}
+<section><h2>The scoreboard</h2><div class="days"></div><div class="board"></div></section>
+<section class="stars"><h2>League leaders</h2><div class="sg">${[['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'], ['save_percentage', 'Save percentage']].map(([k, l]) => { const p = d.top(k, 1)[0]; return p ? `<a class="star" href="${href.player(p.player_id)}">${head(p)}<span class="n">${esc(String(p[k]).replace(/^0\./, '.'))}</span><span><b>${esc(p.name)}</b><br><small>${l}, ${esc(p.team_code)}</small></span></a>` : ''; }).join('')}</div></section>
+<section><h2>Who's in right now</h2><div class="dv">${d.divs.map(v => `<div><h3>${esc(v.short)}</h3>${v.rows.map((r, i) => `<a class="${i === 3 ? 'cut' : ''}" href="${href.team(r.team_id)}">${mark(r.team_id, r.team_code, r.name)}${esc(nick(r.name))}<b>${r.points}</b></a>`).join('')}</div>`).join('')}</div></section>
+<section style="padding-top:0"><h2>Around the league</h2><div class="nw">${d.stories.slice(0, 4).map(n => `<a href="${esc(n.url)}">${newsImg(n)}${esc(n.title)}</a>`).join('')}</div></section>`;
+let day = d.focus;
+const near = d.dates.slice(Math.max(0, d.dates.indexOf(day) - 1)).slice(0, 3);
+const draw = () => { $('.days').innerHTML = near.map(x => `<button data-d="${x}" aria-pressed="${x === day}">${d.dayName(x)}</button>`).join(''); $('.board').innerHTML = d.on(day).map(card).join(''); };
+$('.days').onclick = e => { const b = e.target.closest('button'); if (b) { day = b.dataset.d; draw(); } };
+draw();
+</script>
+</body></html>

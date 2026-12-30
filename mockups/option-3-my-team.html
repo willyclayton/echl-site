@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Option 3: My team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{--c:#1b3f7f;background:#fff;color:#14181d;font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.brand,.big{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05}
+.hero{background:var(--c);color:#fff;transition:background .25s}
+header{display:flex;align-items:center;gap:28px;padding:14px max(4vw,16px)}.brand{font-size:23px}nav{gap:22px;font-weight:500}nav a{padding:10px 0}
+.pick{gap:6px;padding:8px max(4vw,16px);background:#fff;--s:36px}.pick button{background:none;border:0;border-bottom:4px solid transparent;padding:6px 6px 4px}.pick [aria-pressed=true]{border-color:var(--c)}
+.id{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,54px) max(4vw,16px) 34px;--s:clamp(96px,19vw,250px)}
+.id .lg.bdg{background:#fff!important;color:var(--c)}
+h1{font-size:clamp(34px,6.2vw,82px)}.id p{font-size:clamp(16px,1.7vw,21px);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);padding:0 max(4vw,16px) 34px;gap:20px}.big{font-size:clamp(32px,4.4vw,56px);display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px);padding:clamp(28px,4vw,54px) max(4vw,16px)}
+h2{font-size:clamp(26px,2.8vw,36px);margin-bottom:18px}
+.race a{display:grid;grid-template-columns:32px 136px 1fr 34px;align-items:center;gap:10px;padding:6px 0;--s:30px}.race i{display:block;height:20px;background:#c9d0d8;border-radius:3px}.race .me{font-weight:700}.race .me i{background:var(--c)}.race b{text-align:right}.race .cut{border-bottom:2px dashed #14181d;padding-bottom:11px;margin-bottom:5px}.note{font-size:14px;color:#4b5560;margin-top:8px}
+.gm{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #d5dae0;--s:42px}.gm>span:nth-child(2){flex:1}.gm small{display:block;font-size:14px;color:#4b5560}.gm b{font-size:21px;font-family:Outfit}
+.tint{background:#eceff2}.lt{gap:6px;margin-bottom:18px}.lt button{border:0;border-radius:99px;background:#fff;padding:11px 18px;font-weight:600}.lt [aria-pressed=true]{background:var(--c);color:#fff}
+.lead a{display:grid;grid-template-columns:44px 170px 1fr 60px;gap:14px;align-items:center;padding:7px 0}.lead i{height:12px;border-radius:3px;background:#aab4bf;display:block}.lead .me i{background:var(--c)}.lead b{text-align:right;font-size:20px;font-family:Outfit}.lead small{display:block;color:#4b5560;font-size:14px}
+.band{padding:clamp(28px,4vw,54px) max(4vw,16px)}
+.st{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #d5dae0;font-weight:600;align-items:center}
+@media(max-width:800px){.two{grid-template-columns:1fr}header{flex-wrap:wrap;gap:0 20px}nav{width:100%}.facts{grid-template-columns:1fr 1fr}.lead a{grid-template-columns:44px 1fr 56px}.lead i{display:none}}
+@media(max-width:480px){.race a{grid-template-columns:30px 126px 1fr 30px}.st{grid-template-columns:104px 1fr}}
+@media(prefers-reduced-motion:reduce){.hero{transition:none}}
+</style>
+</head>
+<body class="wait">
+<div class="hero"><header id="hd"></header><div class="pick scroll" id="pick" aria-label="Choose your team"></div><div id="top"></div></div>
+<main id="m"></main>
+<script type="module">
+import { load, mark, head, href, color, nick, city, rec, esc, num, dstr, tstr, isLive, isFinal, started, newsImg, brand, links, NAV } from './shared.js';
+const d = await load(), $ = s => document.querySelector(s);
+let store = {}; try { store = { m: localStorage.getItem('mockTeam'), f: localStorage.getItem('fav') }; } catch {}
+let me = [store.m, store.f, d.st.find(r => /South Carolina/.test(r.name))?.team_id].find(x => x && d.team[x]) || d.st[0].team_id, stat = 'points';
+const STATS = [['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'], ['save_percentage', 'Save %'], ['wins', 'Goalie wins']];
+const ORD = ['', '1st', '2nd', '3rd'];
+$('#hd').innerHTML = brand + `<nav class="scroll">${links(NAV)}</nav>`;
+const pick = () => $('#pick').innerHTML = d.st.slice().sort((a, b) => a.name.localeCompare(b.name)).map(r => `<button data-t="${esc(r.team_id)}" aria-pressed="${r.team_id == me}" aria-label="${esc(r.name)}" title="${esc(r.name)}">${mark(r.team_id, r.team_code, r.name)}</button>`).join('');
+const fact = (v, l) => `<div><span class="big">${v}</span>${l}</div>`;
+const gm = g => { const home = g.h == me, k = home ? 'v' : 'h', a = home ? g.hg : g.vg, b = home ? g.vg : g.hg; return `<a class="gm" href="${href.game(g)}">${mark(g[k], g[k + 'c'], g[k + 'n'])}<span>${home ? 'vs' : 'at'} ${esc(g[k + 'n'])}<small>${dstr(g.date)}${g.venue ? ', ' + esc(g.venue) : ''}</small></span><b>${isLive(g) ? `Live ${a}-${b}` : started(g) ? `${a > b ? 'Won' : 'Lost'} ${a}-${b}` : tstr(g.iso)}</b></a>`; };
+const leaders = () => { const l = d.top(stat, 6), mx = Math.max(...l.map(p => num(p[stat]))); $('.lt').innerHTML = STATS.map(([k, t]) => `<button data-k="${k}" aria-pressed="${k === stat}">${t}</button>`).join(''); $('.lead').innerHTML = l.map(p => `<a class="${p.team_id == me ? 'me' : ''}" href="${href.player(p.player_id)}">${head(p)}<span><b style="font:600 16px Inter,sans-serif">${esc(p.name)}</b><small>${esc(nick(p.tn))}</small></span><i style="width:${num(p[stat]) / mx * 100}%"></i><b>${esc(p[stat])}</b></a>`).join(''); };
+function draw() {
+  const r = d.team[me], v = d.divs.find(x => x.n === r.divisname), pos = v.rows.indexOf(r) + 1, edge = v.rows[pos <= 4 ? 4 : 3], gap = edge ? Math.abs(num(r.points) - num(edge.points)) : 0, mx = num(v.rows[0].points) || 1;
+  document.body.style.setProperty('--c', color(r.name));
+  $('#top').innerHTML = `<div class="id">${mark(r.team_id, r.team_code, r.name)}<div><h1>${esc(r.name)}</h1><p>${ORD[pos] || pos + 'th'} in the ${esc(v.short)}, ${gap} point${gap === 1 ? '' : 's'} ${pos <= 4 ? 'clear of' : 'behind'} the playoff line</p></div></div><div class="facts">${fact(rec(r), 'record')}${fact(r.points, 'points')}${fact(esc(r.streak_wl || '-'), 'streak')}${fact(r.games_played, 'games played')}</div>`;
+  const mine = d.games.filter(g => g.h == me || g.v == me), news = d.news.filter(n => n.title.includes(city(r.name)) || n.title.includes(nick(r.name))), show = (news.length ? news : d.stories).slice(0, 4);
+  $('#m').innerHTML = `<div class="two"><section class="race"><h2>The ${esc(v.short)} race</h2>${v.rows.map((x, i) => `<a class="${x === r ? 'me' : ''} ${i === 3 ? 'cut' : ''}" href="${href.team(x.team_id)}">${mark(x.team_id, x.team_code, x.name)}${esc(nick(x.name))}<i style="width:${num(x.points) / mx * 100}%"></i><b>${x.points}</b></a>`).join('')}<p class="note">Points. The top four, above the dashed line, make the playoffs.</p></section>
+  <section><h2>${mine.length ? 'This week' : 'Around the league'}</h2>${mine.length ? mine.map(gm).join('') : '<p>No games for this team in the next few days. Here is the rest of the league.</p>'}<h3 style="margin:24px 0 4px;font-size:20px">Elsewhere, ${d.dayName(d.focus).toLowerCase() === 'today' ? 'today' : dstr(d.focus)}</h3>${d.on(d.focus).filter(g => !mine.includes(g)).slice(0, 4).map(g => `<a class="gm" href="${href.game(g)}">${mark(g.v, g.vc, g.vn)}<span>${esc(nick(g.vn))} at ${esc(nick(g.hn))}<small>${isLive(g) ? 'Live, ' + esc(g.clock) : started(g) ? esc(g.text) : tstr(g.iso)}</small></span><b>${started(g) ? g.vg + '-' + g.hg : ''}</b></a>`).join('')}</section></div>
+  <section class="band tint"><h2>League leaders</h2><div class="lt scroll"></div><div class="lead"></div><p class="note">Coloured bars are ${esc(nick(r.name))} players.</p></section>
+  <section class="band"><h2>${news.length ? esc(nick(r.name)) + ' news' : 'League news'}</h2>${show.map(n => `<a class="st" href="${esc(n.url)}">${newsImg(n)}<span>${esc(n.title)}<br><small class="note">${dstr(n.date)}</small></span></a>`).join('')}</section>`;
+  leaders();
+}
+$('#pick').onclick = e => { const b = e.target.closest('button'); if (!b) return; me = b.dataset.t; try { localStorage.setItem('mockTeam', me); } catch {} document.querySelectorAll('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+$('#m').onclick = e => { const b = e.target.closest('.lt button'); if (b) { stat = b.dataset.k; leaders(); } };
+pick(); draw();
+const on = $('#pick [aria-pressed=true]'); $('#pick').scrollLeft = on.offsetLeft - innerWidth / 2;
+</script>
+</body></html>

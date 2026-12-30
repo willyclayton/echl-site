@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Homepage options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:28px max(3vw,16px) 60px;background:#fff;color:#14181d;font:16px/1.5 Inter,system-ui,sans-serif}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}p{margin:0}.in{max-width:62ch;margin-bottom:26px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:36px 28px}h2{font-size:21px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}.top a{font-weight:600;color:#0b4fb3}
+.v{height:min(62vw,620px);overflow:hidden;border:1px solid #aab;border-radius:8px;position:relative;background:#eee}
+iframe{border:0;width:1280px;transform-origin:0 0;position:absolute;left:0;top:0}
+label{display:flex;gap:10px;padding:8px 0;cursor:pointer}input{width:20px;height:20px;margin:2px 0 0;flex:none}
+fieldset{border:0;padding:0;margin:10px 0 0}
+.out{margin-top:36px;background:#14181d;color:#fff;border-radius:8px;padding:22px}.out p{margin:8px 0 14px;white-space:pre-line}
+button{font:600 16px Inter,sans-serif;padding:12px 20px;border:0;border-radius:6px;background:#fff;color:#14181d;cursor:pointer}
+@media(max-width:800px){main{grid-template-columns:1fr}.v{height:86vw}}
+</style>
+</head>
+<body>
+<h1>Four homepage options</h1>
+<p class="in">Scroll inside each preview, or open it full size. Tick the parts you like, then copy your picks and send them back to be blended into one homepage.</p>
+<main id="m"></main>
+<section class="out"><h2>Your picks</h2><p id="o"></p><button id="c">Copy my picks</button></section>
+<script>
+{
+const O = [
+  ['Option 1: Game night', 'option-1-game-night.html', ['Giant featured game in team colours', 'Score cards in team colours', 'Day buttons above the scoreboard', 'One big number per stat leader', 'Dark arena look']],
+  ['Option 2: Front page', 'option-2-front-page.html', ['Newspaper look and big headline', 'Lead story beside a box of scores', 'All standings in one compact row', 'Scoring race table', 'In-brief news list']],
+  ['Option 3: My team', 'option-3-my-team.html', ['Team picker that recolours the page', 'Record, points and streak up top', 'Playoff race shown as bars', 'My team\'s week', 'Stat leader buttons with bars']],
+  ['Option 4: NHL.com style', 'option-4-nhl-style.html', ['Row of team logos at the very top', 'Score strip under the menu', 'Big photo story with headlines beside it', 'Swipeable highlights row', 'Dark stat leaders band with photos']],
+];
+const m = document.getElementById('m'), o = document.getElementById('o'), c = document.getElementById('c');
+m.innerHTML = O.map(([t, f, l], i) => `<section><div class="top"><h2>${t}</h2><a href="${f}" target="_blank">Open full size</a></div><div class="v"><iframe src="${f}${location.search}" title="${t}"></iframe></div><fieldset aria-label="Features of ${t}">${l.map((x, j) => `<label><input type="checkbox" id="f${i}${j}" data-i="${i}" value="${x.replace(/"/g, '&quot;')}">${x}</label>`).join('')}</fieldset></section>`).join('');
+const fit = () => document.querySelectorAll('.v').forEach(v => { const k = v.clientWidth / 1280, f = v.firstChild; f.style.transform = `scale(${k})`; f.style.height = v.clientHeight / k + 'px'; });
+const text = () => O.map(([t], i) => [t, [...m.querySelectorAll(`[data-i="${i}"]:checked`)].map(x => x.value)]).filter(x => x[1].length).map(([t, l]) => `${t}: ${l.join('; ')}`).join('\n');
+const show = () => { o.textContent = text() || 'Nothing ticked yet.'; c.textContent = 'Copy my picks'; };
+m.onchange = show; addEventListener('resize', fit); fit(); show();
+c.onclick = async () => { try { await navigator.clipboard.writeText(text()); c.textContent = 'Copied'; } catch { getSelection().selectAllChildren(o); c.textContent = 'Press copy on the selected text'; } };
+}
+</script>
+</body></html>

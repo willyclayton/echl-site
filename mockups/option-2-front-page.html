@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Option 2: Front page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#fff;color:#111;font:17px/1.5 Newsreader,Georgia,serif}
+h1,h2,h3,.brand,nav,table,.sc,.k,.btn{font-family:"Libre Franklin",Arial,sans-serif}
+header{padding:20px max(4vw,16px) 0;text-align:center}.brand{font-size:clamp(38px,6.4vw,84px);font-weight:900;letter-spacing:-.045em;line-height:1}.brand b{font-weight:900}
+header p{margin:8px 0 12px;font-size:16px}
+nav{border-block:3px solid #111;border-bottom-width:1px;gap:26px;font-weight:700;font-size:15px;justify-content:safe center}nav a{padding:11px 0}
+main{max-width:1320px;margin:auto;padding:26px max(4vw,16px) 50px}
+.top{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:36px}
+.lead h1{font-size:clamp(34px,5vw,68px);line-height:1;font-weight:900;letter-spacing:-.035em;margin:18px 0 10px;text-wrap:balance}
+.lead .im{aspect-ratio:16/8.4}
+aside{border-left:1px solid #bbb;padding-left:28px}
+h2{font-size:22px;font-weight:900;letter-spacing:-.02em;border-top:3px solid #111;padding-top:9px;margin-bottom:12px}
+.sc{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid #ccc;font-size:15px;font-weight:500}.sc .w{font-weight:800}.sc span:nth-child(even){text-align:right}.sc em{grid-column:1/-1;font-style:normal;font-size:14px;color:#555}.sc .lv{color:#b3121f;font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}.three h3{font-size:22px;line-height:1.15;font-weight:800;margin:12px 0 4px;letter-spacing:-.015em}
+.k{font-size:14px;color:#555}
+.agate{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.wide{margin-top:44px}.agate h3{font-size:16px;margin-bottom:4px}
+td,th{padding:4px 0 4px 6px;text-align:right;font-size:14px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:500;color:#555}.cut td{border-bottom:2px solid #111}td b{font-weight:800}
+.low{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:44px}
+.brief a{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #ddd}.brief .k{padding-top:3px}
+.ld td{font-size:16px;padding-block:8px}.btn{display:inline-block;margin-top:14px;font-weight:800;font-size:15px;border-bottom:3px solid #b3121f}
+@media(max-width:900px){.top,.low{grid-template-columns:1fr}aside{border:0;padding:0}.agate{grid-template-columns:1fr 1fr}.box{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}nav{justify-content:flex-start}}
+@media(max-width:560px){.three,.agate{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="wait">
+<header id="hd"></header>
+<main id="m"></main>
+<script type="module">
+import { load, href, nick, rec, esc, dstr, tstr, isLive, isFinal, started, newsImg, brand, links, NAV } from './shared.js';
+const d = await load(), $ = s => document.querySelector(s), [a, ...rest] = d.stories;
+const used = new Set(d.stories.slice(0, 4));
+$('#hd').innerHTML = brand + `<p>${dstr(d.today, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}. ${d.on(d.focus).length} games ${d.focus === d.today ? 'today' : 'on ' + dstr(d.focus)}.</p><nav class="scroll">${links(NAV)}</nav>`;
+const box = g => { const s = started(g), c = (x, y) => isFinal(g) && x > y ? 'w' : ''; return `<a class="sc" href="${href.game(g)}"><span class="${c(g.vg, g.hg)}">${esc(nick(g.vn))}</span><span class="${c(g.vg, g.hg)}">${s ? g.vg : ''}</span><span class="${c(g.hg, g.vg)}">${esc(nick(g.hn))}</span><span class="${c(g.hg, g.vg)}">${s ? g.hg : ''}</span><em class="${isLive(g) ? 'lv' : ''}">${isLive(g) ? 'Live, ' + esc(g.clock) : s ? esc(g.text) : tstr(g.iso)}</em></a>`; };
+$('#m').innerHTML = `<div class="top"><div class="lead">${a ? `<a href="${esc(a.url)}">${newsImg(a)}<h1>${esc(a.title)}</h1><span class="k">${dstr(a.date)}, from echl.com</span></a>` : ''}</div>
+<aside><h2>${d.dayName(d.focus)}</h2><div class="box">${d.on(d.focus).slice(0, 6).map(box).join('')}</div><a class="btn" href="../index.html#/scores">Every score</a></aside></div>
+<div class="three">${rest.slice(0, 3).map(n => `<a href="${esc(n.url)}">${newsImg(n)}<h3>${esc(n.title)}</h3><span class="k">${dstr(n.date)}</span></a>`).join('')}</div>
+<div class="wide"><h2>Standings</h2><div class="agate">${d.divs.map(v => `<div><h3>${esc(v.short)}</h3><table><thead><tr><th>Team</th><th>Record</th><th>Pts</th><th>Strk</th></tr></thead><tbody>${v.rows.map((r, i) => `<tr class="${i === 3 ? 'cut' : ''}"><td><a href="${href.team(r.team_id)}">${esc(nick(r.name))}</a></td><td>${rec(r)}</td><td><b>${r.points}</b></td><td>${esc(r.streak_wl || '')}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div><p class="k" style="margin-top:8px">The heavy rule marks the top four, the playoff places in each division.</p></div>
+<div class="low"><div class="ld"><h2>Scoring race</h2><table><thead><tr><th>Player</th><th>Team</th><th>G</th><th>A</th><th>Pts</th></tr></thead><tbody>${d.top('points', 8).map(p => `<tr><td><a href="${href.player(p.player_id)}">${esc(p.name)}</a></td><td>${esc(p.team_code)}</td><td>${p.goals}</td><td>${p.assists}</td><td><b>${p.points}</b></td></tr>`).join('')}</tbody></table></div>
+<div class="brief"><h2>In brief</h2>${d.news.filter(n => !used.has(n)).slice(0, 8).map(n => `<a href="${esc(n.url)}"><span class="k">${dstr(n.date, { month: 'short', day: 'numeric' })}</span>${esc(n.title)}</a>`).join('')}</div></div>`;
+</script>
+</body></html>

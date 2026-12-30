@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Option 4: NHL.com style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#fff;color:#111;font:16px/1.45 Inter,Arial,sans-serif}
+h1,h2,h3,.brand{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.1}
+.util{background:#000;color:#ddd;display:flex;justify-content:space-between;gap:20px;font-size:13px;padding:0 max(2vw,16px)}.util .scroll{gap:18px}.util a{padding:8px 0}
+.clubs{background:#fff;border-bottom:1px solid #d5d5d5;padding:6px max(2vw,16px);gap:9px;justify-content:safe center;--s:27px}
+header{position:sticky;top:0;z-index:5;background:#111;color:#fff;display:flex;align-items:center;gap:26px;padding:0 max(2vw,16px);min-height:62px}.brand{font-size:25px}nav{gap:22px;font-weight:600;font-size:15px;flex:1}nav a{padding:20px 0;border-bottom:3px solid transparent}nav a:hover{border-color:#fff}
+.srch{border:1px solid #777;border-radius:99px;padding:8px 18px;font-size:14px}
+.strip{background:#f1f1f1;border-bottom:1px solid #d0d0d0;display:flex}.strip>a{flex:none;align-self:stretch;display:grid;place-items:center;padding:0 18px;font-weight:700;font-size:14px;background:#fff;border-left:1px solid #d0d0d0}.strip .scroll{flex:1}
+.day{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;font-size:13px;padding:6px 5px;background:#111;color:#fff}
+.sg{width:158px;padding:9px 12px;background:#fff;border-right:1px solid #d0d0d0;font-size:14px;font-weight:600;--s:22px}.sg div{display:flex;align-items:center;gap:8px;padding:2px 0}.sg b{margin-left:auto}.sg small{font-size:13px;color:#555;display:block;margin-bottom:2px}.sg .lv{color:#c4001a;font-weight:700}.sg .lose{color:#6b6b6b}
+main{max-width:1360px;margin:auto;padding:24px max(2vw,16px) 50px}
+.hero{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:24px}
+.big{position:relative;display:block;color:#fff;background:#111;border-radius:8px;overflow:hidden}.big .im{aspect-ratio:16/9}.big .cap{position:absolute;inset:auto 0 0;padding:110px 28px 24px;background:linear-gradient(transparent,rgba(0,0,0,.9))}.big h1{font-size:clamp(28px,3.5vw,48px);text-wrap:balance}.big p{margin-top:6px;font-size:15px}
+.hl h2{font-size:24px;padding-bottom:10px;border-bottom:3px solid #111}.hl a{display:block;padding:12px 0;border-bottom:1px solid #d9d9d9;font-weight:600;line-height:1.3}.hl a:hover{text-decoration:underline}
+.sec{margin-top:42px}.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}.sh h2{font-size:30px}.sh a{font-weight:600;font-size:15px;text-decoration:underline}
+.car{gap:18px;padding-bottom:10px}.car a{width:290px;font-weight:600;line-height:1.3}.car .im{border-radius:8px;margin-bottom:10px;position:relative}.car small{display:block;color:#555;font-weight:400;font-size:14px;margin-top:4px}
+.play .im:after{content:"";position:absolute;left:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/26px}
+.dark{background:#111;color:#fff;margin:42px calc(50% - 50vw) 0;padding:36px max(2vw,16px) 40px}.dark>div{max-width:1320px;margin:auto}
+.tabs{gap:22px;margin-bottom:18px;border-bottom:1px solid #555}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 0;font-weight:600}.tabs [aria-pressed=true]{border-color:currentColor}
+.ldr{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}.ldr .one{display:flex;align-items:center;gap:16px;margin-bottom:12px;--s:96px}.ldr .one b{font:800 50px/1 "Roboto Condensed",sans-serif;display:block}.ldr .r{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #444;font-size:15px}
+.dvs{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 36px}.dvs h3{font-size:20px;margin-bottom:6px}
+td,th{padding:7px 6px;text-align:right;font-size:14px;border-bottom:1px solid #e0e0e0}th{background:#f1f1f1;font-weight:600}td:first-child,th:first-child{text-align:left}td a{display:flex;align-items:center;gap:9px;font-weight:600;--s:23px}.cut td{border-bottom:2px solid #111}
+footer{background:#000;color:#ddd;padding:36px max(2vw,16px)}footer>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}footer a:not(.brand){display:block;padding:5px 0}footer .cl{columns:2}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.clubs{justify-content:flex-start}}
+@media(max-width:760px){.dvs,.ldr,footer>div{grid-template-columns:1fr}.srch{display:none}header{flex-wrap:wrap;gap:0 20px;padding-top:12px}nav{flex-basis:100%}nav a{padding:12px 0}.big .cap{padding:70px 18px 18px}.strip>a{display:none}}
+</style>
+</head>
+<body class="wait">
+<div id="t"></div>
+<header id="hd"></header>
+<div class="strip" id="s"></div>
+<main id="m"></main>
+<footer id="ft"></footer>
+<script type="module">
+import { load, mark, head, href, nick, rec, esc, num, dstr, tstr, isLive, isFinal, started, newsImg, brand, links, NAV } from './shared.js';
+const d = await load(), $ = s => document.querySelector(s), [a, ...rest] = d.stories, clubs = d.st.slice().sort((x, y) => x.name.localeCompare(y.name));
+const clip = /goals of|saves of|plays/i, vids = d.news.filter(n => clip.test(n.title)), more = rest.slice(6).filter(n => !clip.test(n.title));
+$('#t').innerHTML = `<div class="util"><div class="scroll">${links([['Playoffs', 'playoffs'], ['Transactions', 'transactions'], ['League records', 'league'], ['Playoff race', 'standings?view=race']])}</div><a href="https://echl.com">Official site: echl.com</a></div><div class="clubs scroll">${clubs.map(r => `<a href="${href.team(r.team_id)}" title="${esc(r.name)}" aria-label="${esc(r.name)}">${mark(r.team_id, r.team_code, r.name)}</a>`).join('')}</div>`;
+$('#hd').innerHTML = brand + `<nav class="scroll">${links(NAV)}</nav><a class="srch" href="../index.html">Search</a>`;
+const row = (g, k, o) => `<div class="${isFinal(g) && g[k + 'g'] < g[o + 'g'] ? 'lose' : ''}">${mark(g[k], g[k + 'c'], g[k + 'n'])}${esc(g[k + 'c'])}<b>${started(g) ? g[k + 'g'] : ''}</b></div>`;
+$('#s').innerHTML = `<div class="scroll" id="sx">${d.dates.map(x => `<span class="day" data-d="${x}">${d.dayName(x)}</span>` + d.on(x).map(g => `<a class="sg" href="${href.game(g)}"><small class="${isLive(g) ? 'lv' : ''}">${isLive(g) ? esc(g.clock) : started(g) ? esc(g.text) : tstr(g.iso)}</small>${row(g, 'v', 'h')}${row(g, 'h', 'v')}</a>`).join('')).join('')}</div><a href="../index.html#/scores">All scores</a>`;
+const cards = (l, c = '') => `<div class="car scroll ${c}">${l.map(n => `<a href="${esc(n.url)}">${newsImg(n)}${esc(n.title)}<small>${dstr(n.date)}</small></a>`).join('')}</div>`;
+const sh = (t, l, h) => `<div class="sh"><h2>${t}</h2><a href="../index.html#/${h}">${l}</a></div>`;
+$('#m').innerHTML = `<div class="hero">${a ? `<a class="big" href="${esc(a.url)}">${newsImg(a)}<div class="cap"><h1>${esc(a.title)}</h1><p>${dstr(a.date)}</p></div></a>` : ''}<div class="hl"><h2>Headlines</h2>${rest.slice(0, 6).map(n => `<a href="${esc(n.url)}">${esc(n.title)}</a>`).join('')}</div></div>
+${vids.length ? `<section class="sec">${sh('Highlights', 'All highlights', 'news')}${cards(vids.slice(0, 8), 'play')}</section>` : ''}
+<section class="dark"><div>${sh('Stat leaders', 'All stats', 'stats')}<div class="tabs scroll" id="tb"></div><div class="ldr" id="ld"></div></div></section>
+<section class="sec">${sh('Latest news', 'All news', 'news')}${cards(more.slice(0, 8))}</section>
+<section class="sec">${sh('Standings', 'Full standings', 'standings')}<div class="dvs">${d.divs.map(v => `<div><h3>${esc(v.short)}</h3><table><thead><tr><th>Team</th><th>GP</th><th>W</th><th>L</th><th>OT</th><th>PTS</th></tr></thead><tbody>${v.rows.map((r, i) => `<tr class="${i === 3 ? 'cut' : ''}"><td><a href="${href.team(r.team_id)}">${mark(r.team_id, r.team_code, r.name)}${esc(nick(r.name))}</a></td><td>${r.games_played}</td><td>${r.wins}</td><td>${r.losses}</td><td>${num(r.ot_losses) + num(r.shootout_losses)}</td><td><b>${r.points}</b></td></tr>`).join('')}</tbody></table></div>`).join('')}</div></section>`;
+$('#ft').innerHTML = `<div><div>${brand}<p style="margin-top:10px;max-width:36ch">A fan-made way to follow the ECHL. Not affiliated with the ECHL or the NHL.</p></div><div>${links(NAV)}</div><div class="cl">${clubs.map(r => `<a href="${href.team(r.team_id)}">${esc(nick(r.name))}</a>`).join('')}</div></div>`;
+const SETS = { Skaters: [['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists']], Goalies: [['save_percentage', 'Save percentage'], ['goals_against_average', 'Goals against average'], ['wins', 'Wins']] };
+let tab = 'Skaters';
+const draw = () => { $('#tb').innerHTML = Object.keys(SETS).map(k => `<button data-k="${k}" aria-pressed="${k === tab}">${k}</button>`).join(''); $('#ld').innerHTML = SETS[tab].map(([k, l]) => { const [p, ...r] = d.top(k, 5); return p ? `<div><h3 style="font-size:20px;margin-bottom:12px">${l}</h3><a class="one" href="${href.player(p.player_id)}">${head(p)}<span><b>${esc(p[k])}</b>${esc(p.name)}, ${esc(p.team_code)}</span></a>${r.map(x => `<a class="r" href="${href.player(x.player_id)}"><span>${esc(x.name)}, ${esc(x.team_code)}</span><strong>${esc(x[k])}</strong></a>`).join('')}</div>` : ''; }).join(''); };
+$('#tb').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; draw(); } };
+draw();
+const f = $(`[data-d="${d.focus}"]`); if (f) $('#sx').scrollLeft = f.offsetLeft - $('#sx').offsetLeft;
+</script>
+</body></html>
