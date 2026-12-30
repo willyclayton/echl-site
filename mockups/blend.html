@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blended homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{--c:#1b3f7f;background:#fff;color:#111;font:16px/1.4 Inter,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#000;color:#fff;display:flex;align-items:center;gap:32px;padding:0 24px;min-height:64px}.brand{font-size:20px;font-weight:500}.brand b{font-weight:700}
+nav{gap:18px;flex:1}nav a{padding:21px 0;text-transform:uppercase;font-size:14px}nav a:hover{box-shadow:inset 0 -3px #fff}
+.strip{background:#1a1a1a;color:#fff;padding:14px 24px;gap:8px;align-items:stretch}
+.day{display:grid;place-items:center;text-align:center;font-weight:600;font-size:13px;width:62px;color:#d0d0d0}
+.sg{width:166px;padding:10px 12px;background:#2b2b2b;border-radius:6px;font-size:14px;font-weight:600;--s:26px}.sg:hover{background:#3a3a3a}.sg div{display:flex;align-items:center;gap:8px;padding:2px 0}.sg b{margin-left:auto;font-size:16px}.sg small{font-size:13px;font-weight:400;color:#d0d0d0;display:block;margin-bottom:3px}.sg .lv{color:#ff8d84;font-weight:600}.sg .lose{color:#b5b5b5}
+main{max-width:1320px;margin:auto;padding:32px 24px 48px}
+.two{display:grid;grid-template-columns:minmax(0,2.06fr) minmax(0,1fr);gap:24px}
+h2{font-size:24px;line-height:1.2;font-weight:600}h2 a:after{content:"";display:inline-block;width:9px;height:9px;border:solid var(--c);border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:9px;vertical-align:2px}
+.big{position:relative;display:block;color:#fff}.big .im{aspect-ratio:16/9}.cap{position:absolute;inset:auto 0 0;padding:120px 24px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}.big h2{font-size:clamp(25px,2.8vw,36px);line-height:1.12;font-weight:700;text-wrap:balance}.cap p{margin-top:6px}
+.ts a{display:block;font-size:15px;padding:9px 0;border-bottom:1px solid #d9d9d9}.ts a:hover,.card:hover b,.li:hover b{text-decoration:underline}.ts h2{margin-bottom:8px}
+.r3,.r4{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.r4{grid-template-columns:repeat(4,1fr)}.r3.u{margin-top:24px}
+.card b{display:block;font-weight:600;font-size:17px;line-height:1.35;margin:12px 0 8px}.card small,.li small{font-size:13px;font-weight:600}.card .im{position:relative}
+.play .im:after{content:"";position:absolute;left:8px;bottom:8px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/24px}
+section{border-top:1px solid #d9d9d9;margin-top:34px;padding-top:32px}section h2{margin-bottom:22px}
+.spot{gap:2px}.spot a{position:relative;width:285px;color:#fff}.spot .im{aspect-ratio:3/4}.spot .cap{padding:110px 16px 16px;font-weight:600;line-height:1.3}.spot small{display:block;margin-top:8px;font-size:13px}
+.li{display:grid;grid-template-columns:80px 1fr;gap:16px;padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid #d9d9d9}.li .im{aspect-ratio:1}.li b{display:block;font-weight:600;font-size:15px;line-height:1.4;margin-bottom:8px}
+.ph2{background:#1a1a1a;color:#fff;padding:24px;--s:104px}.ph2 button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;margin-right:18px;font-weight:600}.ph2 [aria-pressed=true]{border-color:#fff}.one{display:flex;gap:18px;align-items:center;margin:16px 0}.one b{display:block;font-size:48px;line-height:1}.row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #4a4a4a;font-size:15px}
+.all{display:block;text-align:center;border:1px solid #fff;border-radius:6px;padding:11px;margin-top:14px;font-weight:600}
+footer{background:#1a1a1a;color:#ddd;padding:34px 24px;text-align:center;font-size:14px}footer div{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center;margin-bottom:22px}
+.sg.mine{box-shadow:inset 0 0 0 2px #fff}
+.game{position:relative;display:grid;grid-template-columns:1fr 1fr;color:#fff;overflow:hidden}
+.side{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);background:var(--t);padding:44px max(24px,calc(50vw - 636px)) 76px;min-height:330px;--s:clamp(76px,12vw,160px)}
+.side.h{flex-direction:row-reverse;text-align:right;border-left:2px solid rgba(255,255,255,.55)}
+.game h1,.game .n,.ko{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1}
+.game h1{font-size:clamp(30px,4.6vw,62px)}.game p{font-weight:500}.game .n{font-size:clamp(84px,12vw,168px);line-height:.8;margin-left:auto}.side.h .n{margin:0 auto 0 0}
+.mid{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#1a1a1a;padding:10px 24px 12px;text-align:center;font-weight:600;white-space:nowrap;border-radius:0 0 10px 10px}.ko{display:block;font-size:clamp(28px,4vw,50px);margin-top:3px}
+.cta{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#111;font-weight:700;padding:12px 24px;border-radius:6px;white-space:nowrap}
+.team{padding:0;margin:40px calc(50% - 50vw) 0}
+.pl{max-width:1320px;margin:auto!important;padding:24px 24px 6px}.team{border-top:1px solid #d9d9d9}
+.pick{gap:4px;padding:8px 24px;background:#fff;--s:38px;justify-content:safe center}.pick button{background:none;border:0;border-bottom:4px solid transparent;padding:6px 3px 4px}.pick [aria-pressed=true]{border-color:var(--c)}
+.tb{background:var(--c);color:#fff;transition:background .25s}.in{max-width:1320px;margin:auto;padding:36px 24px 40px;display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
+.tb h2{margin:0 0 14px}.id{display:flex;align-items:center;gap:24px;--s:clamp(84px,10vw,132px)}.id h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:700;margin:0 0 8px}.id .bdg{background:#fff!important;color:var(--c)}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin:26px 0;font-size:15px}.facts b{display:block;font-size:34px;line-height:1.15}
+.gm{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.4);--s:32px}.gm span:nth-child(2){flex:1}.gm small{display:block;font-size:14px}
+.race{background:#fff;color:#111;border-radius:8px;padding:22px 24px;align-self:start}.race a{display:grid;grid-template-columns:32px 128px 1fr 30px;align-items:center;gap:10px;padding:6px 0;--s:30px}.race i{display:block;height:18px;background:#c9ced4;border-radius:3px}.race .me{font-weight:700}.race .me i{background:var(--c)}.race b{text-align:right}.race .cut{border-bottom:2px dashed #111;padding-bottom:11px;margin-bottom:5px}.race p{font-size:14px;color:#4b5560;margin-top:8px}
+.team+section{border:0;margin-top:0}
+@media(prefers-reduced-motion:reduce){.tb{transition:none}}
+@media(max-width:900px){.in{grid-template-columns:1fr}.pick{justify-content:flex-start}}
+@media(max-width:700px){.side,.side.h{flex-direction:column;align-items:flex-start;padding:84px 16px 84px;gap:12px}.side.h{align-items:flex-end}.game .n,.side.h .n{margin:0}.in,.pl{padding-inline:16px}.pick{padding-inline:16px}.race{padding:18px 14px}}
+@media(max-width:900px){.two{grid-template-columns:1fr}.r4{grid-template-columns:1fr 1fr}.wide{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:20px 16px 36px}header{flex-wrap:wrap;gap:0;padding:12px 16px 0}nav{flex-basis:100%}nav a{padding:13px 0}.strip{padding-inline:16px}.r3.u{grid-template-columns:1fr}.r3.u .card{display:grid;grid-template-columns:120px 1fr;gap:0 14px}.r3.u .card .im{grid-row:1/3}.r3.u b{margin:0}.r4{gap:20px 14px}.card b{font-size:15px}.big{margin:0 -16px}}
+</style>
+</head>
+<body class="wait">
+<header id="hd"></header>
+<div class="strip scroll" id="s"></div>
+<div id="g"></div>
+<main id="m"></main>
+<footer id="ft"></footer>
+<script type="module">
+import { load, mark, head, href, color, nick, city, rec, num, esc, dstr, tstr, isLive, isFinal, started, newsImg, brand, links, NAV } from './shared.js';
+const d = await load(), $ = s => document.querySelector(s);
+// Award and debut graphics already have big lettering, so lead with a story that has a plain photo when there is one.
+const a = d.stories.find(n => !/named|debut|transactions|today|notebook|fine|of the week/i.test(n.title)) || d.stories[0], rest = d.stories.filter(n => n !== a);
+// The visitor's team: picked here, else the one followed on the main site, else the league leader.
+let me; try { me = [localStorage.getItem('mockTeam'), localStorage.getItem('fav')].find(x => x && d.team[x]); } catch {}
+let chosen = !!me; me ||= d.st.slice().sort((x, y) => num(y.points) - num(x.points))[0].team_id;
+const is = re => d.news.filter(n => re.test(n.title));
+$('#hd').innerHTML = brand + `<nav class="scroll">${links(NAV)}</nav>`;
+const row = (g, k, o) => `<div class="${isFinal(g) && g[k + 'g'] < g[o + 'g'] ? 'lose' : ''}">${mark(g[k], g[k + 'c'], g[k + 'n'])}${esc(g[k + 'c'])}<b>${started(g) ? g[k + 'g'] : ''}</b></div>`;
+$('#s').innerHTML = d.dates.map(x => `<span class="day" data-d="${x}">${d.dayName(x)}</span>` + d.on(x).map(g => `<a class="sg" data-t="${esc(g.v)} ${esc(g.h)}" href="${href.game(g)}"><small class="${isLive(g) ? 'lv' : ''}">${isLive(g) ? esc(g.clock) : started(g) ? esc(g.text) : tstr(g.iso)}</small>${row(g, 'v', 'h')}${row(g, 'h', 'v')}</a>`).join('')).join('');
+const card = n => `<a class="card" href="${esc(n.url)}">${newsImg(n)}<b>${esc(n.title)}</b><small>${dstr(n.date)}</small></a>`;
+const li = n => `<a class="li" href="${esc(n.url)}">${newsImg(n)}<span><b>${esc(n.title)}</b><small>${dstr(n.date)}</small></span></a>`;
+const h = (t, u = 'news') => `<h2><a href="../index.html#/${u}">${t}</a></h2>`;
+const col = (t, re) => `<div>${h(t)}${is(re).slice(0, 4).map(li).join('')}</div>`;
+$('#m').innerHTML = `<div class="two"><div>${a ? `<a class="big" href="${esc(a.url)}">${newsImg(a)}<div class="cap"><h2>${esc(a.title)}</h2><p>${dstr(a.date)}</p></div></a>` : ''}<div class="r3 u">${rest.slice(0, 3).map(card).join('')}</div></div><div class="ts"><h2>Top Stories</h2>${rest.slice(3, 13).map(n => `<a href="${esc(n.url)}">${esc(n.title)}</a>`).join('')}</div></div>
+<section class="team"><h2 class="pl">Pick your team</h2><div class="pick scroll" id="pick" role="group" aria-label="Pick your team">${d.st.slice().sort((x, y) => x.name.localeCompare(y.name)).map(r => `<button data-t="${esc(r.team_id)}" aria-label="${esc(r.name)}" title="${esc(r.name)}">${mark(r.team_id, r.team_code, r.name)}</button>`).join('')}</div><div class="tb"><div class="in" id="team"></div></div></section>
+<section>${h('Must Watch')}<div class="r4 play">${is(/goals of the week|saves of the week|plays/i).slice(0, 4).map(card).join('')}</div></section>
+<section><h2>Spotlight</h2><div class="spot scroll">${is(/named|debut|persistence/i).slice(0, 7).map(n => `<a href="${esc(n.url)}">${newsImg(n)}<span class="cap">${esc(n.title)}<small>${dstr(n.date)}</small></span></a>`).join('')}</div></section>
+<section class="two"><div class="r3 wide" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${col('Division Notebooks', /notebook/i)}${col('Transactions', /transactions/i)}</div><div class="ph2"><h2 style="margin-bottom:10px">Stat Leaders</h2><div id="tb"></div><div id="ld"></div><a class="all" href="../index.html#/stats">See all stats</a></div></section>`;
+$('#ft').innerHTML = `<div>${links(NAV)}</div>Fan-made. Not affiliated with the NHL, the ECHL or their teams.`;
+const has = (g, t) => g.h == t || g.v == t;
+const when = g => isLive(g) ? 'Live, ' + esc(g.clock || g.text) : started(g) ? esc(g.text) : tstr(g.iso);
+const side = (g, k) => { const n = g[k + 'n'], r = d.team[g[k]]; return `<div class="side ${k}" style="--t:${color(n)}">${mark(g[k], g[k + 'c'], n)}<div><p>${esc(city(n))}</p><h1>${esc(nick(n))}</h1><p>${r ? `${rec(r)}, ${r.points} points` : ''}</p></div>${started(g) ? `<span class="n">${g[k + 'g']}</span>` : ''}</div>`; };
+// Feature the visitor's own team when it plays that day, otherwise the biggest game.
+const game = () => { const f = (chosen && d.on(d.focus).find(g => has(g, me))) || d.feature; $('#g').innerHTML = f ? `<div class="game">${side(f, 'v')}${side(f, 'h')}<div class="mid">${started(f) ? `${d.dayName(f.date)}, ${when(f)}` : `${d.dayName(f.date)}<b class="ko">${tstr(f.iso)}</b>`}</div><a class="cta" href="${href.game(f)}">Open game</a></div>` : ''; };
+const team = () => {
+  const r = d.team[me], v = d.divs.find(x => x.n === r.divisname), pos = v.rows.indexOf(r) + 1, edge = v.rows[pos <= 4 ? 4 : 3], gap = edge ? Math.abs(num(r.points) - num(edge.points)) : 0, mx = num(v.rows[0].points) || 1;
+  const all = d.games.filter(g => has(g, me)), mine = [...all.filter(isFinal).slice(-1), ...all.filter(g => !isFinal(g)).slice(0, 2)];
+  document.body.style.setProperty('--c', color(r.name));
+  document.querySelectorAll('#pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t == me));
+  document.querySelectorAll('.sg').forEach(x => x.classList.toggle('mine', chosen && x.dataset.t.split(' ').includes(String(me))));
+  $('#team').innerHTML = `<div><a class="id" href="${href.team(me)}">${mark(r.team_id, r.team_code, r.name)}<div><h2>${esc(r.name)}</h2>${['', '1st', '2nd', '3rd'][pos] || pos + 'th'} in the ${esc(v.short)}, ${gap} point${gap === 1 ? '' : 's'} ${pos <= 4 ? 'clear of' : 'behind'} the playoff line</div></a>
+  <div class="facts"><span><b>${rec(r)}</b>record</span><span><b>${r.points}</b>points</span><span><b>${esc(r.streak_wl || '-')}</b>streak</span></div>
+  ${mine.map(g => { const home = g.h == me, k = home ? 'v' : 'h', a = home ? g.hg : g.vg, b = home ? g.vg : g.hg; return `<a class="gm" href="${href.game(g)}">${mark(g[k], g[k + 'c'], g[k + 'n'])}<span>${home ? 'vs' : 'at'} ${esc(g[k + 'n'])}<small>${dstr(g.date)}</small></span><b>${isLive(g) ? `Live ${a}-${b}` : started(g) ? `${a > b ? 'Won' : 'Lost'} ${a}-${b}` : tstr(g.iso)}</b></a>`; }).join('') || '<p class="gm">No games in the next few days.</p>'}</div>
+  <div class="race"><h2>The ${esc(v.short)} playoff race</h2>${v.rows.map((x, i) => `<a class="${x === r ? 'me' : ''} ${i === 3 ? 'cut' : ''}" href="${href.team(x.team_id)}">${mark(x.team_id, x.team_code, x.name)}${esc(nick(x.name))}<i style="width:${num(x.points) / mx * 100}%"></i><b>${x.points}</b></a>`).join('')}<p>Points. The top four, above the dashed line, make the playoffs.</p></div>`;
+};
+$('#pick').onclick = e => { const b = e.target.closest('button'); if (!b) return; me = b.dataset.t; chosen = true; try { localStorage.setItem('mockTeam', me); } catch {} game(); team(); };
+game(); team();
+const on = $('#pick [aria-pressed=true]'); $('#pick').scrollLeft = on.offsetLeft - innerWidth / 2;
+const SETS = [['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'], ['save_percentage', 'Save %']];
+let tab = 'points';
+const draw = () => { const [p, ...r] = d.top(tab, 5); $('#tb').innerHTML = SETS.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === tab}">${l}</button>`).join(''); $('#ld').innerHTML = p ? `<a class="one" href="${href.player(p.player_id)}">${head(p)}<span><b>${esc(p[tab])}</b>${esc(p.name)}, ${esc(p.team_code)}</span></a>${r.map(x => `<a class="row" href="${href.player(x.player_id)}"><span>${esc(x.name)}, ${esc(x.team_code)}</span><strong>${esc(x[tab])}</strong></a>`).join('')}` : ''; };
+$('#tb').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; draw(); } };
+draw();
+const f = $(`[data-d="${d.focus}"]`); if (f) $('#s').scrollLeft = f.offsetLeft - 24;
+</script>
+</body></html>
