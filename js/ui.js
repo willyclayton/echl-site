@@ -34,7 +34,7 @@ export function gameCard(g) {
     <div class="st"><span>${esc(statusText(g))}</span><span>${dstr(g.date)}</span></div>
     <div class="row ${isFinal(g) && !vw ? 'lose' : ''}"><img src="${logo(g.v)}" alt=""><span>${esc(g.vn)}</span><b>${s ? g.vg : ''}</b></div>
     <div class="row ${isFinal(g) && !hw ? 'lose' : ''}"><img src="${logo(g.h)}" alt=""><span>${esc(g.hn)}</span><b>${s ? g.hg : ''}</b></div>
-    <div class="ft">${esc(g.venue || '')}${g.att ? ` · ${g.att.toLocaleString()} fans` : ''}</div></a>`;
+    <div class="ft"><div data-sc="${g.id}"></div>${esc(g.venue || '')}${g.att ? ` · ${g.att.toLocaleString()} fans` : ''}</div></a>`;
 }
 
 /* Sortable, paged table. cols: {k,label,title,l,fmt(row,i),val(row),asc} */
@@ -134,3 +134,6 @@ export function flowChart(events, { H, V, name }) {
   return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto">${per.join('')}<line x1="${pl}" x2="${W - pr}" y1="${h - pb}" y2="${h - pb}" stroke="var(--mute)"/>
     ${[[true, 'var(--acc)', H], [false, 'var(--acc2)', V]].map(([k, col, T2]) => `<path d="M${X(0)},${Y(0)}${path[k]}H${X(T)}" fill="none" stroke="${col}" stroke-width="2.5"/><text x="${W - pr + 5}" y="${Y(cnt[k]) + 3}" style="fill:${col};font-weight:700">${esc(T2.code)} ${cnt[k]}</text>`).join('')}${dots.join('')}</svg>`;
 }
+
+export const cmpRow = (l, a, b, low) => { const x = num(a), y = num(b), mx = Math.max(Math.abs(x), Math.abs(y), .0001), w = x === y ? '' : (low ? x < y : x > y) ? 'a' : 'b';
+  return `<div class="cmp-row"><div class="a"><b style="${w === 'a' ? 'color:var(--acc)' : ''}">${esc(a)}</b><span class="bar"><i style="width:${Math.abs(x) / mx * 100}%"></i></span></div><div class="lab">${l}</div><div class="b"><b style="${w === 'b' ? 'color:var(--acc2)' : ''}">${esc(b)}</b><span class="bar"><i style="width:${Math.abs(y) / mx * 100}%"></i></span></div></div>`; };
