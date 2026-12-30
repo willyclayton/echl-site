@@ -1,4 +1,4 @@
-# Coast Explorer
+# Hockey Explorer
 
 Unofficial, fan-built explorer for ECHL scores, schedules, standings, stats, teams, players and game detail.
 Static site (no build step) — plain HTML, CSS and ES modules, data loaded live in the browser from the league's public HockeyTech stats feed via JSONP.

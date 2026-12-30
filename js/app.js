@@ -413,7 +413,7 @@ const views = {
           ${[['visitor', V], ['home', H]].map(([k, T]) => `<tr><td class="l">${esc(T.code)}</td>${periods.map(p => `<td>${g.goalsByPeriod?.[k]?.[p.id] ?? 0} <span class="mute small">(${g.shotsByPeriod?.[k]?.[p.id] ?? 0})</span></td>`).join('')}${tot(k)}</tr>`).join('')}</tbody></table></div>` : ''}</div>
       <div class="sec">${begun ? tabs(tab, [['summary', 'Summary'], ['box', 'Box score'], ['plays', 'Play-by-play'], ['shots', 'Shot map']]) + body : preview}</div>`);
     after();
-    document.title = `${V.code} ${begun ? g.totalGoals?.visitor ?? 0 : ''} @ ${H.code} ${begun ? g.totalGoals?.home ?? 0 : ''} · Coast Explorer — unofficial ECHL`;
+    document.title = `${V.code} ${begun ? g.totalGoals?.visitor ?? 0 : ''} @ ${H.code} ${begun ? g.totalGoals?.home ?? 0 : ''} · Hockey Explorer — unofficial ECHL`;
     if (begun && !fin) c.every(25, () => route(true));
   },
 
@@ -514,18 +514,47 @@ async function route(silent = false) {
   app.classList.toggle('anim', !silent);
   if (!silent) { app.innerHTML = SKELETON; if (r.path !== lastPath) scrollTo(0, 0); }
   lastPath = r.path;
-  const ctx = { ...r, alive: () => my === token, html: h => { if (my !== token) throw { stale: 1 }; app.innerHTML = h; const t = app.querySelector('h1'); document.title = (t ? t.textContent.trim() + ' · ' : '') + 'Coast Explorer — unofficial ECHL'; }, every: (sec, fn) => my === token && timers.push(setInterval(fn, sec * 1000)) };
+  const ctx = { ...r, alive: () => my === token, html: h => { if (my !== token) throw { stale: 1 }; app.innerHTML = h; const t = app.querySelector('h1'); document.title = (t ? t.textContent.trim() + ' · ' : '') + 'Hockey Explorer — unofficial ECHL'; }, every: (sec, fn) => my === token && timers.push(setInterval(fn, sec * 1000)) };
   try { await view(ctx); } catch (e) { if (e?.stale || my !== token) return; console.error(e); app.innerHTML = `<div class="err">Couldn't load this page: ${esc(e.message || e)}<br><button onclick="location.reload()">Retry</button></div>`; }
 }
 
 async function scorebar() {
   try {
-    const games = ((await api.scorebar()) || []).map(G); let last = '';
-    $('#scorebar').innerHTML = games.map(g => { const hd = g.date !== last ? `<div class="sb-day">${dstr(g.date, { weekday: 'short', day: 'numeric' })}</div>` : ''; last = g.date; const s = started(g);
-      return `${hd}<a class="sb-game ${isLive(g) ? 'live' : ''} ${g.date === today() ? 'today' : ''}" href="#/game/${g.id}"><div class="st">${esc(statusText(g))}</div><div class="sb-row ${isFinal(g) && g.vg < g.hg ? 'lose' : ''}"><img src="${logo(g.v)}" alt="">${esc(g.vc)}<b>${s ? g.vg : ''}</b></div><div class="sb-row ${isFinal(g) && g.hg < g.vg ? 'lose' : ''}"><img src="${logo(g.h)}" alt="">${esc(g.hc)}<b>${s ? g.hg : ''}</b></div></a>`; }).join('') || '<span class="mute small" style="align-self:center">No games this week.</span>';
-    const el = $('#scorebar .today') || $$('#scorebar .sb-game').find((x, i) => !isFinal(games[i]));
-    if (el && !scorebar.done) { scorebar.done = 1; const t = el.previousElementSibling?.classList.contains('sb-day') ? el.previousElementSibling : el; $('#scorebar').scrollLeft = t.offsetLeft - $('#scorebar').offsetLeft; }
+    const box = $('#scorebar'), keep = box.scrollLeft, games = ((await api.scorebar()) || []).map(G); let last = '';
+    const set = games.map(g => { const hd = g.date !== last ? `<div class="sb-day">${dstr(g.date, { weekday: 'short', day: 'numeric' })}</div>` : ''; last = g.date; const s = started(g);
+      return `${hd}<a class="sb-game ${isLive(g) ? 'live' : ''} ${g.date === today() ? 'today' : ''}" href="#/game/${g.id}"><div class="st">${esc(statusText(g))}</div><div class="sb-row ${isFinal(g) && g.vg < g.hg ? 'lose' : ''}"><img src="${logo(g.v)}" alt="">${esc(g.vc)}<b>${s ? g.vg : ''}</b></div><div class="sb-row ${isFinal(g) && g.hg < g.vg ? 'lose' : ''}"><img src="${logo(g.h)}" alt="">${esc(g.hc)}<b>${s ? g.hg : ''}</b></div></a>`; }).join('');
+    if (!set) { box.innerHTML = '<span class="mute small" style="align-self:center;padding:0 14px">No games this week.</span>'; return; }
+    // repeat the strip so it can loop endlessly as a ticker
+    box.innerHTML = `<div class="sb-set">${set}</div>`;
+    const copies = Math.ceil(box.clientWidth / Math.max(1, box.firstElementChild.offsetWidth)) + 1;
+    box.insertAdjacentHTML('beforeend', `<div class="sb-set" aria-hidden="true">${set}</div>`.repeat(copies));
+    $$('.sb-set[aria-hidden] a', box).forEach(a => a.tabIndex = -1);
+    if (scorebar.done) { box.scrollLeft = keep; return; }
+    scorebar.done = 1;
+    const el = $('.sb-set .today', box) || $$('.sb-set:first-child .sb-game', box).find((x, i) => !isFinal(games[i]));
+    if (el) { const t = el.previousElementSibling?.classList.contains('sb-day') ? el.previousElementSibling : el; box.scrollLeft = t.offsetLeft - box.offsetLeft; }
   } catch (e) { console.warn(e); }
+}
+
+/* Slow automatic scroll for the score strip; pauses on hover, touch and keyboard focus. */
+function ticker() {
+  const el = $('#scorebar'); let pos = 0, last = 0, paused = false, hold = 0;
+  ticker.hold = ms => { hold = performance.now() + ms; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pause = () => { paused = true; }, resume = () => { paused = false; };
+  el.addEventListener('mouseenter', pause); el.addEventListener('mouseleave', resume); el.addEventListener('focusin', pause); el.addEventListener('focusout', resume);
+  el.addEventListener('touchstart', pause, { passive: true }); el.addEventListener('touchend', () => { paused = false; ticker.hold(2500); }, { passive: true });
+  el.addEventListener('wheel', () => ticker.hold(2500), { passive: true });
+  const step = t => {
+    const dt = Math.min(100, t - last); last = t; const first = el.firstElementChild;
+    if (!paused && t > hold && first?.classList.contains('sb-set') && !document.hidden) {
+      if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+      pos += dt * 0.035; const loop = first.offsetWidth; if (loop && pos >= loop) pos -= loop;
+      el.scrollLeft = pos;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function favLink() { const f = fav(), el = $('#favLink'); el.hidden = !f; if (f) { el.href = `#/team/${f}`; el.title = tname(f) || 'Your team'; el.innerHTML = `<img src="${logo(f)}" alt="">`; } }
@@ -575,9 +604,10 @@ async function init() {
   favLink();
   $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.add('shut'); document.activeElement?.blur(); } });
   $$('#nav .dd').forEach(d => d.addEventListener('mouseleave', () => $('#nav').classList.remove('shut')));
-  $('#sbL').onclick = () => $('#scorebar').scrollBy({ left: -innerWidth * .6, behavior: 'smooth' }); $('#sbR').onclick = () => $('#scorebar').scrollBy({ left: innerWidth * .6, behavior: 'smooth' });
+  $('#sbL').onclick = () => { ticker.hold(4000); $('#scorebar').scrollBy({ left: -innerWidth * .6, behavior: 'smooth' }); };
+  $('#sbR').onclick = () => { ticker.hold(4000); $('#scorebar').scrollBy({ left: innerWidth * .6, behavior: 'smooth' }); };
   app.innerHTML = SKELETON;
   palette(); addEventListener('hashchange', () => route()); route();
-  scorebar(); setInterval(scorebar, 30000);
+  ticker(); scorebar(); setInterval(scorebar, 30000);
 }
 init();
