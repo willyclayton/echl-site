@@ -211,3 +211,4 @@ td.stk,th.stk{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--line)}td
   .bnav a,.bnav button{font:600 11px/1.2 inherit;font-family:inherit;justify-content:center;min-height:54px;cursor:pointer}.bnav svg{width:24px;height:24px;flex:none}
   td.stk{max-width:172px;padding-right:10px}.stk .ph{width:24px;height:24px}
 }
+.sb-set{display:flex;flex:none}
