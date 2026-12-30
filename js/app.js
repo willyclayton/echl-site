@@ -1,5 +1,5 @@
-import { api } from './api.js?v=6';
-import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart, cmpRow } from './ui.js?v=6';
+import { api } from './api.js?v=7';
+import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart, cmpRow } from './ui.js?v=7';
 
 const app = document.getElementById('app'), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const state = { season: null, seasons: [], teams: [], tmap: {} };
@@ -170,12 +170,12 @@ const views = {
       ${groups.map((g, i) => `<div class="card pad0 sec"><h2>${esc(g)}${key === 'divisname' ? ` <span class="mute small">${esc(st.find(r => r.divisname === g)?.conference_name || '')} Conference</span>` : ''}</h2><div data-g="${i}"></div></div>`).join('')}
       ${view === 'division' ? '<p class="mute small">Dashed line: top four in each division hold playoff position.</p>' : ''}`);
     const cols = [{ k: 'name', label: 'Team', l: 1, fmt: r => tm(r.team_id, r.name) + (r.clinched ? ` <span class="mute small">${esc(r.clinched)}</span>` : '') },
-      { k: 'games_played', label: 'GP' }, { k: 'wins', label: 'W' }, { k: 'losses', label: 'L' }, { k: 'ot_losses', label: 'OTL' }, { k: 'shootout_losses', label: 'SOL' }, { k: 'points', label: 'PTS', fmt: r => `<b>${r.points}</b>` },
-      { k: 'percentage', label: 'PTS%' }, { k: 'pace', label: 'Pace', title: 'Projected points over the full season at the current rate', val: r => num(r.points) / Math.max(1, num(r.games_played)) * (num(r.games_played) + num(r.games_remaining)), fmt: r => Math.round(num(r.points) / Math.max(1, num(r.games_played)) * (num(r.games_played) + num(r.games_remaining))) }, { k: 'regulation_wins', label: 'RW', title: 'Regulation wins' }, { k: 'row', label: 'ROW', title: 'Regulation + overtime wins' },
+      { k: 'games_played', label: 'GP', title: 'Games played' }, { k: 'wins', label: 'W', title: 'Wins' }, { k: 'losses', label: 'L', title: 'Regulation losses' }, { k: 'ot_losses', label: 'OTL', title: 'Overtime losses' }, { k: 'shootout_losses', label: 'SOL', title: 'Shootout losses' }, { k: 'points', label: 'PTS', title: 'Points (2 for a win, 1 for an OT or shootout loss)', fmt: r => `<b>${r.points}</b>` },
+      { k: 'percentage', label: 'PTS%', title: 'Share of available points won' }, { k: 'pace', label: 'Pace', title: 'Projected points over the full season at the current rate', val: r => num(r.points) / Math.max(1, num(r.games_played)) * (num(r.games_played) + num(r.games_remaining)), fmt: r => Math.round(num(r.points) / Math.max(1, num(r.games_played)) * (num(r.games_played) + num(r.games_remaining))) }, { k: 'regulation_wins', label: 'RW', title: 'Regulation wins' }, { k: 'row', label: 'ROW', title: 'Regulation + overtime wins' },
       { k: 'goals_for', label: 'GF' }, { k: 'goals_against', label: 'GA' }, { k: 'goals_diff', label: 'DIFF', fmt: r => (num(r.goals_diff) > 0 ? '+' : '') + r.goals_diff },
-      { k: 'power_play_pct', label: 'PP%' }, { k: 'penalty_kill_pct', label: 'PK%' }, { k: 'pim_pg', label: 'PIM/G' },
+      { k: 'power_play_pct', label: 'PP%', title: 'Power-play success rate' }, { k: 'penalty_kill_pct', label: 'PK%', title: 'Penalty-kill success rate' }, { k: 'pim_pg', label: 'PIM/G', title: 'Penalty minutes per game' },
       { k: 'home_record', label: 'Home', l: 1 }, { k: 'visiting_record', label: 'Away', l: 1 }, { k: 'past_10', label: 'L10', l: 1 }, { k: 'streak_wl', label: 'Strk', l: 1 }];
-    groups.forEach((g, i) => mountTable($(`[data-g="${i}"]`), { cols, rank: true, rows: st.filter(r => !key || r[key] === g), sort: 'points', dir: 'desc', href: r => `/team/${r.team_id}`, rowCls: (r, j, s) => (view === 'division' && s === 'points' && j === 3 ? 'cut' : '') + (r.team_id == fav() ? ' fav' : '') }));
+    groups.forEach((g, i) => mountTable($(`[data-g="${i}"]`), { cols, rank: true, tools: true, name: `echl-standings-${String(g).toLowerCase()}`, rows: st.filter(r => !key || r[key] === g), sort: 'points', dir: 'desc', href: r => `/team/${r.team_id}`, rowCls: (r, j, s) => (view === 'division' && s === 'points' && j === 3 ? 'cut' : '') + (r.team_id == fav() ? ' fav' : '') }));
   },
 
   async stats(c) {
@@ -189,14 +189,18 @@ const views = {
     }
     const all = tab === 'goalies' ? await api.goalies(s) : await api.skaters(s);
     c.html(head + `<div class="bar">${tsel}${tab === 'skaters' ? `<div class="chips" id="f-pos">${['All', 'F', 'D'].map((p, i) => `<span class="chip ${i ? '' : 'on'}" data-p="${p}">${p === 'F' ? 'Forwards' : p === 'D' ? 'Defense' : 'All'}</span>`).join('')}</div>` : ''}
-        <label class="chip"><input type="checkbox" id="f-rook" style="margin-right:6px">Rookies</label><label class="mute small">Min GP <input id="f-gp" type="number" min="0" value="${tab === 'goalies' ? 5 : 0}" style="width:70px"></label><input id="f-name" placeholder="Filter by name…"><span class="mute small" id="f-n"></span></div>
+        ${tab === 'skaters' ? '<div class="chips" id="f-per"><span class="chip on" data-v="0">Totals</span><span class="chip" data-v="1">Per game</span></div>' : ''}<label class="chip"><input type="checkbox" id="f-rook" style="margin-right:6px">Rookies</label><label class="mute small">Min GP <input id="f-gp" type="number" min="0" value="${tab === 'goalies' ? 5 : 0}" style="width:70px"></label><input id="f-name" placeholder="Filter by name…"><span class="mute small" id="f-n"></span></div>
       <div class="card pad0" id="tbl"></div>
       <div class="card sec"><h3>${tab === 'goalies' ? 'Workload vs. save % — each dot is a goalie' : 'Games played vs. points — each dot is a skater (orange = defense)'}</h3><div id="plot"></div></div>`);
     let pos = 'All';
     const filt = () => { const t = $('#f-team').value, rk = $('#f-rook').checked, gp = num($('#f-gp').value), nm = $('#f-name').value.toLowerCase();
       return all.filter(r => (!t || r.team_id == t) && (!rk || r.rookie === '1') && num(r.games_played) >= gp && (!nm || r.name.toLowerCase().includes(nm)) && (pos === 'All' || (pos === 'D' ? r.position === 'D' : r.position !== 'D'))); };
     const sort = c.q.sort || (tab === 'goalies' ? 'goals_against_average' : 'points');
-    const tbl = mountTable($('#tbl'), { cols: tab === 'goalies' ? goalieCols() : skaterCols(), rows: filt(), rank: true, sort, dir: sort === 'goals_against_average' ? 'asc' : 'desc', href: r => `/player/${r.player_id}` });
+    const PG = ['goals', 'assists', 'points', 'shots', 'penalty_minutes', 'power_play_goals', 'short_handed_goals'];
+    const perCols = () => skaterCols().filter(x => !['points_per_game', 'penalty_minutes_per_game', 'sp'].includes(x.k)).map(x => PG.includes(x.k) ? { ...x, label: x.label + '/GP', title: (x.title || x.label) + ' per game', val: r => num(r[x.k]) / Math.max(1, num(r.games_played)), fmt: r => (num(r[x.k]) / Math.max(1, num(r.games_played))).toFixed(2) } : x);
+    const mk = per => mountTable($('#tbl'), { cols: tab === 'goalies' ? goalieCols() : per ? perCols() : skaterCols(), rows: filt(), rank: true, tools: true, name: `echl-${tab}`, sort, dir: sort === 'goals_against_average' ? 'asc' : 'desc', href: r => `/player/${r.player_id}` });
+    let tbl = mk(false);
+    if ($('#f-per')) $('#f-per').onclick = e => { const ch = e.target.closest('.chip'); if (!ch) return; $$('#f-per .chip').forEach(x => x.classList.toggle('on', x === ch)); const per = ch.dataset.v === '1', q = Math.ceil(Math.max(0, ...all.map(r => num(r.games_played))) * .25); if (per && num($('#f-gp').value) < q) $('#f-gp').value = q; tbl = mk(per); plot(filt()); };
     const plot = rows => { $('#f-n').textContent = rows.length + ' players'; $('#plot').innerHTML = tab === 'goalies'
       ? scatter(rows.map(r => ({ x: num(r.shots), y: Math.max(0, (num(r.save_percentage) - .8) * 1000), tip: `${r.name} (${r.team_code}) — ${r.save_percentage} on ${r.shots} shots`, href: `#/player/${r.player_id}` })), { xl: 'Shots against', yl: 'Save % points above .800' })
       : scatter(rows.map(r => ({ x: num(r.games_played), y: num(r.points), color: r.position === 'D' ? 'var(--acc2)' : 'var(--acc)', tip: `${r.name} (${r.position}, ${r.team_name}) — ${r.points} PTS in ${r.games_played} GP`, href: `#/player/${r.player_id}` })), { xl: 'Games played', yl: 'Points' }); };
@@ -248,7 +252,7 @@ const views = {
     } else if (tab === 'stats') {
       const [sk, gl] = await Promise.all([api.skaters(s, id), api.goalies(s, id)]);
       body = `<div class="card pad0"><h2>Skaters</h2><div id="t1"></div></div><div class="card pad0 sec"><h2>Goalies</h2><div id="t2"></div></div>`;
-      after = () => { mountTable($('#t1'), { cols: skaterCols(false), rows: sk, sort: 'points', dir: 'desc', href: p => `/player/${p.player_id}` }); mountTable($('#t2'), { cols: goalieCols(false), rows: gl, sort: 'games_played', dir: 'desc', href: p => `/player/${p.player_id}` }); };
+      after = () => { mountTable($('#t1'), { tools: true, name: `${name}-skaters`, cols: skaterCols(false), rows: sk, sort: 'points', dir: 'desc', href: p => `/player/${p.player_id}` }); mountTable($('#t2'), { cols: goalieCols(false), rows: gl, sort: 'games_played', dir: 'desc', href: p => `/player/${p.player_id}` }); };
     } else {
       const sets = [['Home / away', 'Split', splitRows(played, id, g => g.h == id ? 'Home' : 'Away')],
         ['How games ended', 'Decided in', splitRows(played, id, g => /SO/i.test(g.text) ? 'Shootout' : /OT/i.test(g.text) ? 'Overtime' : 'Regulation')],
@@ -266,7 +270,7 @@ const views = {
         <button class="chip sp" id="favBtn">${fav() == id ? '★ Following' : '☆ Follow team'}</button><a class="chip" href="${link('/schedule', { team: id })}">Full schedule</a></div>
       ${tabs(tab, [['overview', 'Overview'], ['roster', 'Roster'], ['schedule', 'Games'], ['stats', 'Player stats'], ['splits', 'Splits']])}${body}`);
     after();
-    $('#favBtn').onclick = () => { fav() == id ? localStorage.removeItem('fav') : localStorage.setItem('fav', id); route(true); };
+    $('#favBtn').onclick = () => { fav() == id ? localStorage.removeItem('fav') : localStorage.setItem('fav', id); favLink(); route(true); };
   },
 
   async player(c) {
@@ -504,7 +508,7 @@ const SKELETON = '<div class="sk b loading" style="padding:0"></div><div class="
 async function route(silent = false) {
   const my = ++token; timers.forEach(clearInterval); timers = []; hideTip();
   const r = parse(), name = r.parts[0] || 'home', view = views[name];
-  $$('#nav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (a.dataset.nav === 'teams' && name === 'team') || (a.dataset.nav === 'more' && ['playoffs', 'league', 'compare', 'transactions'].includes(name))));
+  $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (a.dataset.nav === 'teams' && name === 'team') || (a.dataset.nav === 'more' && ['playoffs', 'league', 'compare', 'transactions', 'news', 'schedule', 'teams', 'team'].includes(name) && (a.id === 'moreBtn' || ['playoffs', 'league', 'compare', 'transactions'].includes(name)))));
   $('#nav').classList.remove('open');
   if (!view) { app.innerHTML = '<div class="empty">Page not found. <a class="lnk" href="#/">Go home</a></div>'; return; }
   app.classList.toggle('anim', !silent);
@@ -524,6 +528,8 @@ async function scorebar() {
   } catch (e) { console.warn(e); }
 }
 
+function favLink() { const f = fav(), el = $('#favLink'); el.hidden = !f; if (f) { el.href = `#/team/${f}`; el.title = tname(f) || 'Your team'; el.innerHTML = `<img src="${logo(f)}" alt="">`; } }
+
 async function setSeason(id) {
   state.season = id; localStorage.setItem('season', id);
   state.teams = ((await api.teams(id)) || []).sort((a, b) => a.name.localeCompare(b.name));
@@ -536,7 +542,7 @@ async function setSeason(id) {
 /* ---------- search palette ---------- */
 function palette() {
   const box = $('#palette'), inp = $('#paletteInput'), out = $('#paletteResults'); let sel = 0, to;
-  const open = () => { box.hidden = false; inp.value = ''; out.innerHTML = '<div class="mute" style="padding:12px 16px">Type a player or team name.</div>'; inp.focus(); };
+  const open = () => { box.hidden = false; inp.value = ''; const f = fav(); out.innerHTML = `<div class="quick"><h6>Jump to</h6>${f && state.tmap[f] ? `<a href="#/team/${f}"><img src="${logo(f)}" alt=""><span>${esc(tname(f))} <span class="mute small">your team</span></span></a>` : ''}<a href="#/scores"><span>Today's scores</span></a><a href="#/standings"><span>Standings</span></a><a href="#/stats"><span>Scoring leaders</span></a><a href="#/stats?tab=goalies"><span>Goalie leaders</span></a><a href="#/standings?view=race"><span>Playoff race</span></a><a href="#/league"><span>League records</span></a></div>`; sel = -1; inp.focus(); };
   const close = () => { box.hidden = true; };
   const mark = () => $$('a', out).forEach((a, i) => a.classList.toggle('sel', i === sel));
   const run = async () => {
@@ -565,7 +571,8 @@ async function init() {
     $('#seasonSel').value = state.season;
     $('#seasonSel').onchange = async e => { app.innerHTML = SKELETON; await setSeason(e.target.value); route(); };
   } catch (e) { app.innerHTML = `<div class="err">Couldn't reach the stats feed. <button onclick="location.reload()">Retry</button></div>`; return; }
-  $('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
+  $('#menuBtn').onclick = $('#moreBtn').onclick = () => $('#nav').classList.toggle('open');
+  favLink();
   $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.add('shut'); document.activeElement?.blur(); } });
   $$('#nav .dd').forEach(d => d.addEventListener('mouseleave', () => $('#nav').classList.remove('shut')));
   $('#sbL').onclick = () => $('#scorebar').scrollBy({ left: -innerWidth * .6, behavior: 'smooth' }); $('#sbR').onclick = () => $('#scorebar').scrollBy({ left: innerWidth * .6, behavior: 'smooth' });

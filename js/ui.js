@@ -39,7 +39,8 @@ export function gameCard(g) {
 
 /* Sortable, paged table. cols: {k,label,title,l,fmt(row,i),val(row),asc} */
 export function mountTable(el, cfg) {
-  let { cols, rows, sort, dir, page = 50, rank = false, href, rowCls } = cfg;
+  let { cols, rows, sort, dir, page = 50, rank = false, href, rowCls, tools = false, name = 'table' } = cfg;
+  let last = [];
   let shown = page;
   const col = k => cols.find(c => c.k === k);
   const val = (c, r) => c.val ? c.val(r) : r[c.k];
@@ -50,12 +51,20 @@ export function mountTable(el, cfg) {
       const m = dir === 'asc' ? 1 : -1;
       rs.sort((a, b) => { let x = val(c, a), y = val(c, b); if (c.l) return m * String(x).localeCompare(String(y)); return m * (num(x) - num(y)); });
     }
-    el.innerHTML = `<div class="tw"><table><thead><tr>${rank ? '<th>#</th>' : ''}${cols.map(c => `<th class="s ${c.l ? 'l' : ''} ${sort === c.k ? dir : ''}" data-k="${c.k}" title="${esc(c.title || '')}">${c.label}</th>`).join('')}</tr></thead>
-      <tbody>${rs.slice(0, shown).map((r, i) => `<tr class="${href ? 'click' : ''} ${rowCls ? rowCls(r, i, sort) : ''}" ${href ? `data-href="${href(r)}"` : ''}>${rank ? `<td class="mute">${i + 1}</td>` : ''}${cols.map(c => `<td class="${c.l ? 'l' : 'num'} ${sort === c.k ? 'sorted' : ''}">${c.fmt ? c.fmt(r, i) : esc(r[c.k])}</td>`).join('')}</tr>`).join('') || `<tr><td class="l mute" colspan="99">Nothing to show.</td></tr>`}</tbody></table></div>
-      ${rs.length > shown ? `<div style="padding:10px;text-align:center"><button data-more>Show more (${rs.length - shown} left)</button></div>` : ''}`;
+    last = rs;
+    el.innerHTML = `<div class="tw"><table><thead><tr>${rank ? '<th>#</th>' : ''}${cols.map((c, j) => `<th class="s ${c.l ? 'l' : ''} ${j ? '' : 'stk'} ${sort === c.k ? dir : ''}" data-k="${c.k}" title="${esc(c.title || '')}">${c.label}</th>`).join('')}</tr></thead>
+      <tbody>${rs.slice(0, shown).map((r, i) => `<tr class="${href ? 'click' : ''} ${rowCls ? rowCls(r, i, sort) : ''}" ${href ? `data-href="${href(r)}"` : ''}>${rank ? `<td class="mute">${i + 1}</td>` : ''}${cols.map((c, j) => `<td class="${c.l ? 'l' : 'num'} ${j ? '' : 'stk'} ${sort === c.k ? 'sorted' : ''}">${c.fmt ? c.fmt(r, i) : esc(r[c.k])}</td>`).join('')}</tr>`).join('') || `<tr><td class="l mute" colspan="99">Nothing to show.</td></tr>`}</tbody></table></div>
+      ${rs.length > shown ? `<div style="padding:10px;text-align:center"><button data-more>Show more (${rs.length - shown} left)</button></div>` : ''}
+      ${tools ? `<div class="ttools"><button data-csv>Download CSV</button><details><summary>Glossary</summary><div class="gloss">${cols.filter(c => c.title).map(c => `<span><b>${c.label}</b> ${esc(c.title)}</span>`).join('')}</div></details><span class="mute small swipe">Swipe the table sideways for more columns</span></div>` : ''}`;
+    const tw = el.querySelector('.tw'), upd = () => el.classList.toggle('more', tw.scrollWidth - tw.clientWidth - tw.scrollLeft > 4);
+    el.classList.add('twc'); tw.onscroll = upd; upd();
   }
+  const csv = () => { const text = h => String(h ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), q = v => `"${text(v).replace(/"/g, '""')}"`;
+    const out = [cols.map(c => q(c.label)).join(','), ...last.map((r, i) => cols.map(c => q(c.fmt ? c.fmt(r, i) : r[c.k])).join(','))].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'text/csv' })); a.download = name + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   el.onclick = e => {
     const th = e.target.closest('th.s'), more = e.target.closest('[data-more]'), tr = e.target.closest('tr[data-href]');
+    if (e.target.closest('[data-csv]')) return csv();
     if (th) { const k = th.dataset.k, c = col(k); if (sort === k) dir = dir === 'asc' ? 'desc' : 'asc'; else { sort = k; dir = c.l || c.asc ? 'asc' : 'desc'; } draw(); }
     else if (more) { shown += page * 2; draw(); }
     else if (tr && !e.target.closest('a')) location.hash = tr.dataset.href;

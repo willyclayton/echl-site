@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://assets.leaguestat.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
@@ -37,6 +37,7 @@
       <a href="#/playoffs">Kelly Cup Playoffs</a><a href="#/league">League records &amp; trends</a><a href="#/compare">Compare players</a><a href="#/compare?mode=teams">Compare teams</a><a href="#/transactions">Transactions</a><a href="#/standings?view=race">Playoff race</a></div></div>
   </nav>
   <div class="tools">
+    <a id="favLink" class="favlink" hidden aria-label="Your team"></a>
     <button id="searchBtn" class="search-btn" title="Search ( / )"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg><span>Search</span><kbd>/</kbd></button>
     <select id="seasonSel" aria-label="Season"></select>
   </div>
@@ -52,12 +53,19 @@
   </div>
   <div class="legal">Unofficial and fan-made — not affiliated with or endorsed by the ECHL or its teams. Statistics come from the league's public stats feed; news headlines link to the original stories on echl.com. Team names and logos belong to their owners.</div>
 </footer>
+<div class="bnav" role="navigation" aria-label="Quick navigation">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#/scores" data-nav="scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>Scores</a>
+  <a href="#/standings" data-nav="standings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Standings</a>
+  <a href="#/stats" data-nav="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Stats</a>
+  <button id="moreBtn" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</button>
+</div>
 <div id="palette" class="palette" hidden>
   <div class="palette-box">
     <input id="paletteInput" placeholder="Search players and teams…" autocomplete="off" aria-label="Search players and teams">
     <div id="paletteResults" class="palette-results"></div>
   </div>
 </div>
-<script type="module" src="js/app.js?v=6"></script>
+<script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>
