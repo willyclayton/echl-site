@@ -8,6 +8,7 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 
 | Date | What | Why |
 |---|---|---|
+| 2026-12-30 | New theme options stay on a white or near-white base, with nothing childish. | Jake's call after V5; liked the live look and V5's H and Z. |
 | 2026-12-30 | Theme is "League, modernised": the league's white, grey, navy and red with rounder cards, pill toggles and a bold featured game. | Will's pick from the round 4 looks. |
 | 2026-12-30 | Build the site now from what's decided; settle the theme in round 4. | So we can try it on our phones. |
 | 2026-12-30 | Homepage: scores on top (small, scrolling on their own), a smaller featured game with no photo, the playoff race, one big photo story. | H2 + H4 + H5 combined. |
@@ -32,7 +33,7 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 | 2026-12-30 | Track what each of us ships in `CHANGELOG.csv`. | So we both know what the other pushed. |
 | 2026-12-30 | No design changes until we've reviewed the research together. | Avoid redesigning on a hunch. |
 
-The top six rows are from round 3 (notes in [meetings/12-30-v4-meeting](meetings/12-30-v4-meeting/README.md)); the next five are from round 2 (notes in [meetings/12-30-v3-meeting](meetings/12-30-v3-meeting/README.md)); the next eight are from round 1 (notes in [meetings/12-30-v2-meeting](meetings/12-30-v2-meeting/README.md)).
+The top row was added after V5. The next seven are from rounds 3 and 4 (notes in [meetings/12-30-v4-meeting](meetings/12-30-v4-meeting/README.md)); the next five are from round 2 (notes in [meetings/12-30-v3-meeting](meetings/12-30-v3-meeting/README.md)); the next eight are from round 1 (notes in [meetings/12-30-v2-meeting](meetings/12-30-v2-meeting/README.md)).
 
 ## Next up
 
@@ -45,9 +46,9 @@ Waiting on [round 4](meetings/12-30-v4-meeting/README.md) ([mock-ups](meetings/1
 - [ ] Player page — the right-hand side (Top % and rank) still feels heavy
 - [ ] Phone feedback on the rebuilt site
 
-Waiting on [V5](meetings/12-30-v5-meeting/README.md) ([mock-ups](meetings/12-30-v5-meeting/mockups.html)):
+Waiting on [V6](meetings/12-30-v6-meeting/README.md) ([mock-ups](meetings/12-30-v6-meeting/mockups.html)):
 
-- [ ] Theme — Jake is comparing 26 new looks (A to Z) with the live "League, modernised". The live site has not changed.
+- [ ] Theme — Jake is comparing 26 white looks (A to Z) with the live "League, modernised". The live site has not changed.
 
 Later:
 
