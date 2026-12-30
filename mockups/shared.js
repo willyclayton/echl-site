@@ -81,6 +81,6 @@ export async function load() {
   document.body.classList.remove('wait');
   return d;
 }
-export const brand = '<a class="brand" href="../index.html">Coast <b>Explorer</b></a>';
+export const brand = '<a class="brand" href="../index.html">Hockey <b>Explorer</b></a>';
 export const links = l => l.map(([t, h]) => `<a href="${SITE}#/${h}">${t}</a>`).join('');
 export const NAV = [['Scores', 'scores'], ['Schedule', 'schedule'], ['Standings', 'standings'], ['Stats', 'stats'], ['News', 'news'], ['Teams', 'teams'], ['Players', 'compare'], ['Playoffs', 'playoffs']];
