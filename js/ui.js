@@ -73,7 +73,7 @@ export function seqChart(pts, { h = 150, line = true, color = 'var(--acc)' } = {
   const cmax = Math.max(1, ...cums.map(Math.abs)), cs = (neg ? h / 2 - 10 : h - 26) / cmax;
   const bars = pts.map((p, i) => { const bh = Math.abs(p.v) * scale; return `<a href="${p.href || 'javascript:void 0'}"><rect data-tip="${esc(p.tip)}" x="${pad + i * bw + 1}" y="${p.v >= 0 ? base - bh : base}" width="${Math.max(1, bw - 2)}" height="${Math.max(bh, 1.5)}" rx="1.5" fill="${p.v < 0 ? 'var(--bad)' : p.color || color}" opacity=".85"/><rect data-tip="${esc(p.tip)}" x="${pad + i * bw}" y="0" width="${bw}" height="${h}" fill="transparent"/></a>`; }).join('');
   const path = cums.map((c, i) => `${i ? 'L' : 'M'}${(pad + i * bw + bw / 2).toFixed(1)},${(base - c * cs).toFixed(1)}`).join('');
-  return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto"><line x1="${pad}" x2="${W - pad}" y1="${base}" y2="${base}" stroke="var(--line)"/>${bars}${line ? `<path d="${path}" fill="none" stroke="var(--acc2)" stroke-width="2" pointer-events="none"/><text x="${W - pad}" y="12" text-anchor="end">cumulative: ${cum > 0 && neg ? '+' : ''}${Math.round(cum * 100) / 100}</text>` : ''}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto"><line x1="${pad}" x2="${W - pad}" y1="${base}" y2="${base}" stroke="var(--line)"/>${bars}${line ? `<path d="${path}" fill="none" stroke="var(--text)" stroke-width="2" pointer-events="none"/><text x="${W - pad}" y="12" text-anchor="end">cumulative: ${cum > 0 && neg ? '+' : ''}${Math.round(cum * 100) / 100}</text>` : ''}</svg>`;
 }
 
 /* Scatter plot. pts: [{x,y,tip,href,color}] */
@@ -105,3 +105,5 @@ export function safeHtml(html) {
 }
 // hide images that fail to load (missing logo) instead of showing a broken icon
 document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && !t.getAttribute('onerror')) t.style.visibility = 'hidden'; }, true);
+
+export const storyCard = n => `<a class="story" href="${esc(n.url)}" target="_blank" rel="noopener"><div class="im">${n.image ? `<img loading="lazy" src="${esc(n.image)}" alt="">` : ''}</div><div class="bd"><div class="dt">${dstr(n.date, { weekday: 'long', month: 'long', day: 'numeric' })}</div><div class="tt">${esc(n.title)}</div><span class="btn">Read story on echl.com ↗</span></div></a>`;

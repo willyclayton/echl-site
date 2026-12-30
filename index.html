@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coast Explorer — unofficial ECHL scores, stats &amp; standings</title>
 <meta name="description" content="Unofficial fan-built explorer for ECHL scores, schedules, standings, teams, players and game detail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,6 +15,7 @@
   <a class="brand" href="#/"><span class="puck"></span><span>Coast<b>Explorer</b></span><small>unofficial ECHL</small></a>
   <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
   <nav id="nav">
+    <a href="#/news" data-nav="news">News</a>
     <a href="#/scores" data-nav="scores">Scores</a>
     <a href="#/schedule" data-nav="schedule">Schedule</a>
     <a href="#/standings" data-nav="standings">Standings</a>
@@ -22,13 +25,13 @@
     <a href="#/compare" data-nav="compare">Compare</a>
   </nav>
   <div class="tools">
-    <button id="searchBtn" class="search-btn" title="Search ( / )">Search players &amp; teams <kbd>/</kbd></button>
+    <button id="searchBtn" class="search-btn" title="Search ( / )">Search <kbd>/</kbd></button>
     <select id="seasonSel" aria-label="Season"></select>
   </div>
 </header>
 <main id="app"><div class="loading">Loading…</div></main>
 <footer class="foot">
-  Fan-made and unofficial — not affiliated with or endorsed by the ECHL or its teams. Data from the league's public stats feed; names and logos belong to their owners.
+  Fan-made and unofficial — not affiliated with or endorsed by the ECHL or its teams. Stats from the league's public stats feed; news headlines link to the original stories on echl.com; names and logos belong to their owners.
 </footer>
 <div id="palette" class="palette" hidden>
   <div class="palette-box">

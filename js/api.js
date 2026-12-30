@@ -27,6 +27,7 @@ const feedRows = d => (d?.[0]?.sections || []).flatMap(s => s.data || []).map(x 
 const players = (season, position, team, ttl) => jsonp({ feed: 'statviewfeed', view: 'players', season, team: team || 'all', position, rookies: 0, statsType: 'standard', sort: position === 'goalies' ? 'gaa' : 'points', qualified: 'all', limit: 2500, first: 0, league_id: 1, site_id: 0 }, ttl).then(feedRows);
 
 export const api = {
+  news: () => (api._news ||= fetch('data/news.json').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }))),
   seasons: () => kit('seasons', {}, 'Seasons', 3600),
   teams: s => kit('teamsbyseason', { season_id: s }, 'Teamsbyseason', 3600),
   scorebar: (back = 3, ahead = 3) => kit('scorebar', { numberofdaysahead: ahead, numberofdaysback: back }, 'Scorebar', 20),

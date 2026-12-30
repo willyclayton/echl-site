@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml } from './ui.js';
+import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard } from './ui.js';
 
 const app = document.getElementById('app'), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const state = { season: null, seasons: [], teams: [], tmap: {} };
@@ -50,7 +50,7 @@ const qualified = gl => { const m = Math.max(0, ...gl.map(g => num(g.games_playe
 const views = {
   async home(c) {
     const s = state.season;
-    const [bar, st, sk, gl, tr, strk] = await Promise.all([api.scorebar(), api.standings(s), api.skaters(s), api.goalies(s), api.transactions(s).catch(() => []), api.streaks(s).catch(() => [])]);
+    const [bar, st, sk, gl, tr, strk, nw] = await Promise.all([api.scorebar(), api.standings(s), api.skaters(s), api.goalies(s), api.transactions(s).catch(() => []), api.streaks(s).catch(() => []), api.news()]);
     const games = (bar || []).map(G), dates = [...new Set(games.map(g => g.date))].sort(), t = today();
     const focus = dates.includes(t) ? t : dates.find(d => d > t) || dates.at(-1);
     const prev = dates.filter(d => d < focus).at(-1);
@@ -58,7 +58,9 @@ const views = {
     const lead = (title, rows, key, sort, tab = 'skaters') => `<div class="card"><h3><a href="${link('/stats', { tab, sort })}">${title} →</a></h3>${rows.map((r, i) => `<div class="leader"><i>${i + 1}</i>${photo(r.player_id)}<div>${pl(r.player_id, r.name)}<div class="mute small">${esc(state.tmap[r.team_id]?.name || r.team_name || r.team_code || '')}</div></div><b class="num">${esc(r[key])}</b></div>`).join('') || '<div class="mute">No stats yet.</div>'}</div>`;
     const q = qualified(gl);
     const divs = [...new Set(st.map(r => r.divisname))];
+    const news = nw?.items || [];
     c.html(`
+      ${news.length ? `<div class="hero"><a class="big" href="${esc(news[0].url)}" target="_blank" rel="noopener">${news[0].image ? `<img src="${esc(news[0].image.replace('w=600', 'w=1200'))}" alt="">` : ''}</a><div class="list">${news.slice(0, 5).map((n, i) => `<a class="${i ? '' : 'on'}" href="${esc(n.url)}" target="_blank" rel="noopener"><small>${dstr(n.date)}</small>${esc(n.title)}</a>`).join('')}<a class="btn" style="border:0;font-size:15px;padding:10px;color:#fff" href="#/news">More news →</a></div></div>` : ''}
       <div class="head"><div><h1>${esc(seasonObj(s)?.season_name || 'ECHL')}</h1><div class="mute">Scores, standings and stats — click anything to drill in.</div></div></div>
       ${focus ? `<h2>${focus === t ? 'Today' : dstr(focus)} <a class="lnk small" href="${link('/scores', { date: focus })}">all scores →</a></h2><div class="games">${games.filter(g => g.date === focus).map(gameCard).join('')}</div>` : ''}
       ${prev ? `<div class="sec"><h2>${dstr(prev)}</h2><div class="games">${games.filter(g => g.date === prev).map(gameCard).join('')}</div></div>` : ''}
@@ -70,6 +72,17 @@ const views = {
         <div class="card pad0"><h3><a href="#/transactions">Latest transactions →</a></h3><table><tbody>${tr.slice(0, 10).map(x => `<tr><td class="l mute">${dstr(x.transaction_date, { month: 'short', day: 'numeric' })}</td><td class="l">${tm(x.team_id, x.team_code)}</td><td class="l">${pl(x.player_id, x.player_name)}</td><td class="l mute">${esc(x.title)}</td></tr>`).join('')}</tbody></table></div>
       </div>`);
     if (games.some(isLive)) c.every(30, () => route(true));
+  },
+
+  async news(c) {
+    const d = await api.news(), items = d.items || [];
+    c.html(`<div class="head"><div><h1>Latest News</h1><div class="mute">League headlines — each opens the full story on echl.com${d.updated ? ` · updated ${new Date(d.updated).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}` : ''}</div></div><input id="nf" class="sp" placeholder="Filter headlines…"></div>
+      <div class="bar"><div class="chips" id="nc">${[['', 'All'], ['of the (week|month)|named', 'Awards'], ['transactions', 'Transactions'], ['notebook|echl today', 'Notebooks'], ['goals of|saves of|plays', 'Highlights'], ['suspension|fine', 'Discipline'], ['nhl|ahl|debut', 'Call-ups']].map(([k, l], i) => `<span class="chip ${i ? '' : 'on'}" data-k="${k}">${l}</span>`).join('')}</div></div>
+      <div class="news" id="nl"></div>`);
+    let cat = '';
+    const draw = () => { const v = $('#nf').value.toLowerCase(), re = cat ? new RegExp(cat, 'i') : null, r = items.filter(n => (!v || n.title.toLowerCase().includes(v)) && (!re || re.test(n.title))); $('#nl').innerHTML = r.map(storyCard).join('') || '<div class="empty">No headlines match.</div>'; };
+    $('#nf').oninput = draw; $('#nc').onclick = e => { const x = e.target.closest('.chip'); if (!x) return; cat = x.dataset.k; $$('#nc .chip').forEach(y => y.classList.toggle('on', y === x)); draw(); };
+    draw();
   },
 
   async scores(c) {
@@ -301,7 +314,7 @@ const views = {
         const ok = e => (f.period === 'all' || e.period_id == f.period) && (f.team === 'all' || e.team_id == f.team);
         if (tab === 'shots') {
           const vis = shots.filter(ok);
-          $('#out').innerHTML = `<svg viewBox="0 0 600 300" style="width:100%;height:auto;background:#0e1626;border-radius:60px;border:2px solid var(--line)">
+          $('#out').innerHTML = `<svg viewBox="0 0 600 300" style="width:100%;height:auto;background:#f7fafd;border-radius:60px;border:2px solid #8b95a5">
             <line x1="300" y1="0" x2="300" y2="300" stroke="var(--bad)" stroke-width="3" opacity=".5"/><line x1="215" y1="0" x2="215" y2="300" stroke="var(--acc)" stroke-width="3" opacity=".4"/><line x1="385" y1="0" x2="385" y2="300" stroke="var(--acc)" stroke-width="3" opacity=".4"/>
             <line x1="45" y1="0" x2="45" y2="300" stroke="var(--bad)" opacity=".4"/><line x1="555" y1="0" x2="555" y2="300" stroke="var(--bad)" opacity=".4"/><circle cx="300" cy="150" r="42" fill="none" stroke="var(--acc)" opacity=".4"/>
             ${[[110, 70], [110, 230], [490, 70], [490, 230]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="42" fill="none" stroke="var(--bad)" opacity=".25"/>`).join('')}<rect x="33" y="135" width="12" height="30" fill="none" stroke="var(--text)" opacity=".5"/><rect x="555" y="135" width="12" height="30" fill="none" stroke="var(--text)" opacity=".5"/>
