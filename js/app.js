@@ -1,4 +1,4 @@
-import { home } from './home.js?v=1';
+import { home } from './home.js?v=2';
 import { api } from './api.js?v=7';
 import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart, cmpRow } from './ui.js?v=7';
 

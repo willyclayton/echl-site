@@ -25,6 +25,10 @@ body.home{background:#fff}body.home main:not(:has(>.sk)){max-width:none;padding:
 .fg .mid{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#1a1a1a;padding:10px 24px 12px;text-align:center;font-weight:600;white-space:nowrap;border-radius:0 0 10px 10px}.fg .mid b{display:block;font-size:clamp(28px,4vw,50px);margin-top:3px}
 .fg .cta{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#111;font-weight:700;padding:12px 24px;border-radius:6px;white-space:nowrap}
 
+#hmGame{position:relative;background:#1a1a1a}.fgs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.fgs::-webkit-scrollbar{display:none}.fgs:focus-visible{outline-offset:-3px}.fgs .fg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.hm .ar{position:absolute;bottom:52px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:30px;line-height:1;padding:0 0 5px}.hm .ar:hover{background:#000}.hm .ar.l{left:16px}.hm .ar.r{right:16px}
+.hm .dots{display:flex;justify-content:center;flex-wrap:wrap;padding:4px 8px}.hm .dots button{width:24px;height:28px;padding:0;display:grid;place-items:center}.hm .dots button:before{content:"";width:9px;height:9px;border-radius:50%;background:#8a8a8a}.hm .dots [aria-current=true]:before{background:#fff;width:20px;border-radius:5px}
+
 .hm .two{display:grid;grid-template-columns:minmax(0,2.06fr) minmax(0,1fr);gap:24px}#hmGame+.wrap{padding-block:32px 34px}
 .hm .big{position:relative;display:block;color:#fff;overflow:hidden}.hm .cap{position:absolute;inset:auto 0 0;padding:120px 24px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}.hm .big h2{font-size:clamp(25px,2.8vw,36px);line-height:1.12;font-weight:700;text-wrap:balance}.hm .cap p{margin:6px 0 0}
 .hm .ts a{display:block;font-size:15px;padding:9px 0;border-bottom:1px solid #d9d9d9}.hm .ts h2{margin-bottom:8px}.hm .ts .more{border:0;font-weight:600;text-decoration:underline}

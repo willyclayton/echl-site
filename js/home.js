@@ -1,4 +1,4 @@
-// Homepage: featured game, top stories, team picker with playoff race, highlights and stat leaders.
+// Homepage: the day's games as a swipeable row, top stories, team picker with playoff race, highlights and stat leaders.
 import { api } from './api.js?v=7';
 import { esc, num, logo, photo, today, dstr, tstr, G, isFinal, isLive, started, fav } from './ui.js?v=7';
 
@@ -28,7 +28,7 @@ const LEADERS = [['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'
 
 export async function home(c, { season, onPick }) {
   const [bar, st, sk, gl, nw] = await Promise.all([api.scorebar(), api.standings(season), api.skaters(season), api.goalies(season), api.news()]);
-  let games = (bar || []).map(G), tab = 'points';
+  let games = (bar || []).map(G), tab = 'points', slideKey = null, slides = [];
   const teams = Object.fromEntries(st.map(r => [r.team_id, r]));
   const order = (a, b) => num(b.points) - num(a.points) || num(b.percentage) - num(a.percentage);
   const leader = st.slice().sort(order)[0];
@@ -64,8 +64,23 @@ export async function home(c, { season, onPick }) {
     const dates = [...new Set(games.map(g => g.date))].sort(), t = today(), focus = dates.includes(t) ? t : dates.find(d => d > t) || dates.at(-1), on = games.filter(g => g.date === focus);
     // The followed team's game first; otherwise live, then upcoming, then the most standings points.
     const w = g => (mine() && has(g, mine()) ? 5000 : 0) + (isLive(g) ? 1000 : isFinal(g) ? 0 : 500) + num(teams[g.h]?.points) + num(teams[g.v]?.points);
-    const f = on.sort((a, b) => w(b) - w(a))[0];
-    put('#hmGame', f ? `<div class="fg">${side(f, 'v')}${side(f, 'h')}<div class="mid">${started(f) ? `${day(f.date)}, ${isLive(f) ? 'Live, ' : ''}${esc(isLive(f) ? f.clock || f.text : f.text)}` : `${day(f.date)}<b>${tstr(f.iso)}</b>`}</div><a class="cta" href="#/game/${esc(f.id)}">Open game</a></div>` : '');
+    // Keep the order steady while the page is open, so a score refresh never moves the game being viewed.
+    const key = focus + mine() + on.map(g => g.id).sort().join(), box = $('#hmGame');
+    if (key !== slideKey) {
+      slideKey = key; slides = on.sort((a, b) => w(b) - w(a)).map(g => g.id);
+      box.innerHTML = slides.length ? `<div class="fgs" tabindex="0" role="group" aria-label="${esc(day(focus))}'s games">${slides.map(id => `<div class="fg" id="fg${esc(id)}"></div>`).join('')}</div>${slides.length > 1 ? `<button class="ar l" aria-label="Previous game">‹</button><button class="ar r" aria-label="Next game">›</button><div class="dots">${slides.map(id => { const g = on.find(x => x.id === id); return `<button aria-label="${esc(nick(g.vn))} at ${esc(nick(g.hn))}"></button>`; }).join('')}</div>` : ''}` : '';
+      const track = $('.fgs'), dots = [...box.querySelectorAll('.dots button')];
+      if (track) {
+        const at = () => Math.round(track.scrollLeft / track.clientWidth), n = slides.length;
+        const go = k => track.scrollTo({ left: (k + n) % n * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        const sync = () => dots.forEach((d, k) => d.setAttribute('aria-current', k === at()));
+        track.onscroll = sync; sync();
+        track.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && e.target === track) { e.preventDefault(); go(at() + d); } };
+        dots.forEach((d, k) => { d.onclick = () => go(k); });
+        if (n > 1) { $('.ar.l').onclick = () => go(at() - 1); $('.ar.r').onclick = () => go(at() + 1); }
+      }
+    }
+    for (const f of on) put('#fg' + f.id, `${side(f, 'v')}${side(f, 'h')}<div class="mid">${started(f) ? `${day(f.date)}, ${isLive(f) ? 'Live, ' : ''}${esc(isLive(f) ? f.clock || f.text : f.text)}` : `${day(f.date)}<b>${tstr(f.iso)}</b>`}</div><a class="cta" href="#/game/${esc(f.id)}">Open game</a>`);
   };
   const drawTeam = () => {
     const me = shown(), r = teams[me]; if (!r) return;
