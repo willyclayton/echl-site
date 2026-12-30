@@ -7,6 +7,8 @@
 - The rebuilt site, to try on your phones first: https://willyclayton.github.io/echl-site/
 - Earlier rounds: [1](../12-30-meeting/README.md) · [2](../12-30-v2-meeting/README.md) · [3](../12-30-v3-meeting/README.md)
 
+> **Update:** Will picked **E · League, modernised** and it is now on the live site. Item 1 below is settled unless Jake objects.
+
 ## Agenda
 
 | # | Min | Decide | Options | Mock-up |

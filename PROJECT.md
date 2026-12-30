@@ -8,6 +8,7 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 
 | Date | What | Why |
 |---|---|---|
+| 2026-12-30 | Theme is "League, modernised": the league's white, grey, navy and red with rounder cards, pill toggles and a bold featured game. | Will's pick from the round 4 looks. |
 | 2026-12-30 | Build the site now from what's decided; settle the theme in round 4. | So we can try it on our phones. |
 | 2026-12-30 | Homepage: scores on top (small, scrolling on their own), a smaller featured game with no photo, the playoff race, one big photo story. | H2 + H4 + H5 combined. |
 | 2026-12-30 | Player page: Top % with the rank; the number comes first ("1.34 points per game"); order is points, goals, assists per game. | Reads more naturally. |
@@ -39,7 +40,6 @@ The top six rows are from round 3 (notes in [meetings/12-30-v4-meeting](meetings
 
 Waiting on [round 4](meetings/12-30-v4-meeting/README.md) ([mock-ups](meetings/12-30-v4-meeting/mockups.html)):
 
-- [ ] Theme — Today, Broadcast, Press Box, Heritage, League (echl.com's style) or League modernised (or a mix)
 - [ ] Menu — how to reach players with five icons (M1, M2 or M3)
 - [ ] Where playoff chances live (now a tab on Standings — Claude's choice, to confirm)
 - [ ] Player page — the right-hand side (Top % and rank) still feels heavy
