@@ -14,12 +14,9 @@ Always push finished work to `main` (it deploys the live site) — don't leave i
 
 ## How we track work
 
-`PROJECT.md` is the routing guide — read it before recording or changing anything. In short:
+`PROJECT.md` is the single tracker.
 
-- **An idea, or something you suggest** → `BACKLOG.md` under Proposed. Never record your own suggestion as a decision.
-- **The user makes or reports a decision** (in chat, or in a meeting transcript) → add a row to `DECISIONS.md` with the next D-number, the date, a one-line why and who decided. If it means building something, move it to Ready in `BACKLOG.md`. Do this without being asked, and say that you did.
-- **Asked to build something that is only Proposed** → point that out and ask whether it's decided; if the user says go, record the decision first, then build.
-- **A change ships to `main`** → add the `CHANGELOG.csv` row and delete the item from `BACKLOG.md`, in the same push.
-- **A decision is reversed** → new row; mark the old one "Replaced by D-00X".
-- Small fixes and bugs need no decision.
-- New research goes in `research/`; meeting agendas and mock-ups in `meetings/<date>-meeting/`.
+- An idea, or a suggestion of yours → add it to "Next up" (unticked). Never record your own suggestion as decided.
+- The user decides something → add a row to "Decided" and tick the item in "Next up". Do it without being asked, and say so.
+- Something ships to `main` → add the `CHANGELOG.csv` row and delete the item from "Next up".
+- Asked to build something not yet ticked → check it's decided first. Small fixes need no decision.

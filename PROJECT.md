@@ -1,36 +1,37 @@
-# How we run this project
+# Project tracker
 
-The one page that says where everything goes. Will, Jake and Claude all follow it.
+One file. Ideas go in **Next up**, agreements go in **Decided**, and what ships goes in [CHANGELOG.csv](CHANGELOG.csv).
 
-## Where does it go?
+Rule of thumb: decide it before building it (small fixes excepted), and change one thing at a time.
 
-| When this happens… | …it goes here | Then |
+## Decided
+
+| Date | What | Why |
 |---|---|---|
-| We learn something (research, a competitor, a fan comment) | `research/` — a new file, or a line in an existing one | If it suggests a change, add it to **Proposed** in `BACKLOG.md` |
-| Someone has an idea for the site | `BACKLOG.md` → **Proposed** | It waits for a decision. Nobody builds it yet. |
-| We need to talk something through | `meetings/<date>-meeting/README.md` agenda, with a mock-up if it's visual | Decide it in the meeting |
-| We agree on something (in a meeting, a text, or a chat with Claude) | `DECISIONS.md` — new row with a D-number and a one-line why | If it means building something, move it to **Ready** in `BACKLOG.md` with its D-number |
-| Someone starts building | `BACKLOG.md` → **In progress**, with a name | One item per person at a time |
-| A change goes live on `main` | `CHANGELOG.csv` — one row | Delete it from `BACKLOG.md` |
-| We change our minds | `DECISIONS.md` — new row; mark the old one "Replaced by D-00X" | Update the backlog to match |
-| Something about the pitch or making money | Same path: idea → `BACKLOG.md`, agreement → `DECISIONS.md` | |
+| 2026-12-30 | Finished work goes straight to `main`. | It deploys the live site. |
+| 2026-12-30 | Track what each of us ships in `CHANGELOG.csv`. | So we both know what the other pushed. |
+| 2026-12-30 | No design changes until we've reviewed the research together. | Avoid redesigning on a hunch. |
 
-## The rules
+## Next up
 
-1. **Nothing gets built without a decision.** Small fixes and bugs are the exception — just fix them.
-2. **One change at a time.** Mock-up first for anything visual, ship it, watch it for a week, then keep or undo.
-3. **Big layout or menu changes wait for the off-season,** unless we decide otherwise.
-4. **The changelog only records what shipped.** Decisions and ideas never go there.
-5. **Everything is pushed to `main`.**
+Nothing here is approved until it has a ✅. After the meeting, tick what we agreed and delete what we dropped. Delete an item once it ships.
 
-## After a meeting
+To decide at the [12/30 meeting](meetings/12-30-meeting/README.md) ([mock-ups](meetings/12-30-meeting/mockups.html)):
 
-Record it, paste the transcript to Claude, and say "update the project from this meeting". Claude adds the decisions, moves the approved work to **Ready**, and lists anything that was discussed but left open.
+- [ ] Scores-first homepage
+- [ ] Move News after Teams in the menu
+- [ ] Phone bar: "My team" in place of Home
+- [ ] Stats tables: five columns with "More stats"
+- [ ] Percentiles on player pages
+- [ ] Points pace chart, and/or team ratings and playoff odds
+- [ ] Favourite team shows up everywhere
 
-## The files
+Other ideas (from Claude, not discussed yet):
 
-- `DECISIONS.md` — what we agreed and why
-- `BACKLOG.md` — what's next, and ideas waiting for a decision
-- `CHANGELOG.csv` — what shipped, who, when
-- `research/` — background reading
-- `meetings/` — agendas and mock-ups
+- [ ] Visitor counts — so we can tell if changes help, and have numbers for a pitch
+- [ ] A page for every player, team and game that Google can find
+- [ ] Fix the two Stats-page charts that don't work on phones
+- [ ] One-page pitch for a team or the league
+- [ ] Check we're allowed to earn money using league data, logos and photos
+
+Background reading is in [research/](research/README.md).

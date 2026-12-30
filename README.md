@@ -13,4 +13,4 @@ News: `scripts/fetch-news.mjs` collects headlines (title, date, link, thumbnail)
 
 Changelog: `CHANGELOG.csv` lists what Will and Jake have each pushed to `main` — one row per feature (date and time, who, feature).
 
-Project tracking: start with `PROJECT.md` (where everything goes). `DECISIONS.md` (what we agreed and why), `BACKLOG.md` (what's next), `CHANGELOG.csv` (what shipped), `research/` and `meetings/` (background and agendas).
+Project tracking: `PROJECT.md` (what we've decided and what's next) and `CHANGELOG.csv` (what shipped). Background is in `research/` and `meetings/`.
