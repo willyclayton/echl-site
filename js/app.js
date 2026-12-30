@@ -1,5 +1,5 @@
-import { api } from './api.js?v=4';
-import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart } from './ui.js?v=4';
+import { api } from './api.js?v=5';
+import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart } from './ui.js?v=5';
 
 const app = document.getElementById('app'), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const state = { season: null, seasons: [], teams: [], tmap: {} };
@@ -63,11 +63,11 @@ const views = {
     if (fr) {
       const fg = ((await api.schedule(s).catch(() => [])) || []).map(G).filter(g => g.h == fv || g.v == fv), done = fg.filter(isFinal), nxt = fg.filter(g => !isFinal(g));
       const pos = st.filter(r => r.divisname === fr.divisname).sort((a, b) => num(b.points) - num(a.points) || num(b.percentage) - num(a.percentage)).findIndex(r => r.team_id == fv) + 1;
-      mine = `<div class="card" style="margin-bottom:22px"><div class="head" style="margin:0 0 12px"><img class="logo" style="width:56px;height:56px" src="${logo(fv)}" alt=""><div><h2 style="margin:0"><a href="#/team/${fv}">${esc(fr.name)}</a> <span class="mute small">★ your team</span></h2><div class="mute">${rec(fr)} · ${fr.points} pts · ${pos}${['th', 'st', 'nd', 'rd'][pos > 3 ? 0 : pos]} in the ${esc(fr.divisname)} · streak ${esc(fr.streak_wl || '—')}</div></div>
+      mine = `<div class="card" style="margin-bottom:22px"><div class="mini-head"><img class="logo" style="width:56px;height:56px" src="${logo(fv)}" alt=""><div><h2 style="margin:0"><a href="#/team/${fv}">${esc(fr.name)}</a> <span class="mute small">★ your team</span></h2><div class="mute">${rec(fr)} · ${fr.points} pts · ${pos}${['th', 'st', 'nd', 'rd'][pos > 3 ? 0 : pos]} in the ${esc(fr.divisname)} · streak ${esc(fr.streak_wl || '—')}</div></div>
         <span class="form sp">${done.slice(-8).map(g => `<a class="${result(g, fv)}" href="#/game/${g.id}">${result(g, fv)}</a>`).join('')}</span></div><div class="games">${[...done.slice(-1), ...nxt.slice(0, 3)].map(gameCard).join('')}</div></div>`;
     }
     c.html(`
-      ${news.length ? `<div class="hero"><a class="big" href="${esc(news[0].url)}" target="_blank" rel="noopener">${news[0].image ? `<img src="${esc(news[0].image.replace('w=600', 'w=1200'))}" alt="">` : ''}</a><div class="list">${news.slice(0, 5).map((n, i) => `<a class="${i ? '' : 'on'}" href="${esc(n.url)}" target="_blank" rel="noopener"><small>${dstr(n.date)}</small>${esc(n.title)}</a>`).join('')}<a class="btn" style="border:0;font-size:15px;padding:10px;color:#fff" href="#/news">More news →</a></div></div>` : ''}
+      ${news.length ? `<div class="hero"><a class="big" href="${esc(news[0].url)}" target="_blank" rel="noopener">${news[0].image ? `<img src="${esc(news[0].image.replace('w=600', 'w=1200'))}" alt="">` : ''}<span class="cap"><small>${dstr(news[0].date, { weekday: 'long', month: 'long', day: 'numeric' })}</small><div>${esc(news[0].title)}</div></span></a><div class="list"> ${news.slice(1, 6).map((n, i) => `<a class="" href="${esc(n.url)}" target="_blank" rel="noopener"><small>${dstr(n.date)}</small>${esc(n.title)}</a>`).join('')}<a class="btn" style="border:0;font-size:15px;padding:10px;color:#fff" href="#/news">More news →</a></div></div>` : ''}
       <div class="head"><div><h1>${esc(seasonObj(s)?.season_name || 'ECHL')}</h1><div class="mute">Scores, standings and stats — click anything to drill in.${fr ? '' : ' Follow a team from its page to pin it here.'}</div></div></div>${mine}
       ${focus ? `<h2>${focus === t ? 'Today' : dstr(focus)} <a class="lnk small" href="${link('/scores', { date: focus })}">all scores →</a></h2><div class="games">${games.filter(g => g.date === focus).map(gameCard).join('')}</div>` : ''}
       ${prev ? `<div class="sec"><h2>${dstr(prev)}</h2><div class="games">${games.filter(g => g.date === prev).map(gameCard).join('')}</div></div>` : ''}
@@ -372,6 +372,7 @@ const views = {
           ${[['visitor', V], ['home', H]].map(([k, T]) => `<tr><td class="l">${esc(T.code)}</td>${periods.map(p => `<td>${g.goalsByPeriod?.[k]?.[p.id] ?? 0} <span class="mute small">(${g.shotsByPeriod?.[k]?.[p.id] ?? 0})</span></td>`).join('')}${tot(k)}</tr>`).join('')}</tbody></table></div>` : ''}</div>
       <div class="sec">${tabs(tab, [['summary', 'Summary'], ['box', 'Box score'], ['plays', 'Play-by-play'], ['shots', 'Shot map']])}${body}</div>`);
     after();
+    document.title = `${V.code} ${begun ? g.totalGoals?.visitor ?? 0 : ''} @ ${H.code} ${begun ? g.totalGoals?.home ?? 0 : ''} · Coast Explorer — unofficial ECHL`;
     if (begun && !fin) c.every(25, () => route(true));
   },
 
@@ -446,16 +447,18 @@ const views = {
   },
 };
 
+const SKELETON = '<div class="sk b loading" style="padding:0"></div><div class="grid g4"><div class="sk r"></div><div class="sk r"></div><div class="sk r"></div><div class="sk r"></div></div><div class="sk t"></div>';
 /* ---------- router ---------- */
 async function route(silent = false) {
   const my = ++token; timers.forEach(clearInterval); timers = []; hideTip();
   const r = parse(), name = r.parts[0] || 'home', view = views[name];
-  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (a.dataset.nav === 'teams' && name === 'team')));
+  $$('#nav [data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (a.dataset.nav === 'teams' && name === 'team') || (a.dataset.nav === 'more' && ['playoffs', 'league', 'compare', 'transactions'].includes(name))));
   $('#nav').classList.remove('open');
   if (!view) { app.innerHTML = '<div class="empty">Page not found. <a class="lnk" href="#/">Go home</a></div>'; return; }
-  if (!silent) { app.innerHTML = '<div class="loading">Loading…</div>'; if (r.path !== lastPath) scrollTo(0, 0); }
+  app.classList.toggle('anim', !silent);
+  if (!silent) { app.innerHTML = SKELETON; if (r.path !== lastPath) scrollTo(0, 0); }
   lastPath = r.path;
-  const ctx = { ...r, alive: () => my === token, html: h => { if (my !== token) throw { stale: 1 }; app.innerHTML = h; }, every: (sec, fn) => my === token && timers.push(setInterval(fn, sec * 1000)) };
+  const ctx = { ...r, alive: () => my === token, html: h => { if (my !== token) throw { stale: 1 }; app.innerHTML = h; const t = app.querySelector('h1'); document.title = (t ? t.textContent.trim() + ' · ' : '') + 'Coast Explorer — unofficial ECHL'; }, every: (sec, fn) => my === token && timers.push(setInterval(fn, sec * 1000)) };
   try { await view(ctx); } catch (e) { if (e?.stale || my !== token) return; console.error(e); app.innerHTML = `<div class="err">Couldn't load this page: ${esc(e.message || e)}<br><button onclick="location.reload()">Retry</button></div>`; }
 }
 
@@ -465,7 +468,7 @@ async function scorebar() {
     $('#scorebar').innerHTML = games.map(g => { const hd = g.date !== last ? `<div class="sb-day">${dstr(g.date, { weekday: 'short', day: 'numeric' })}</div>` : ''; last = g.date; const s = started(g);
       return `${hd}<a class="sb-game ${isLive(g) ? 'live' : ''} ${g.date === today() ? 'today' : ''}" href="#/game/${g.id}"><div class="st">${esc(statusText(g))}</div><div class="sb-row ${isFinal(g) && g.vg < g.hg ? 'lose' : ''}"><img src="${logo(g.v)}" alt="">${esc(g.vc)}<b>${s ? g.vg : ''}</b></div><div class="sb-row ${isFinal(g) && g.hg < g.vg ? 'lose' : ''}"><img src="${logo(g.h)}" alt="">${esc(g.hc)}<b>${s ? g.hg : ''}</b></div></a>`; }).join('') || '<span class="mute small" style="align-self:center">No games this week.</span>';
     const el = $('#scorebar .today') || $$('#scorebar .sb-game').find((x, i) => !isFinal(games[i]));
-    if (el && !scorebar.done) { scorebar.done = 1; $('#scorebar').scrollLeft = el.offsetLeft - 60; }
+    if (el && !scorebar.done) { scorebar.done = 1; const t = el.previousElementSibling?.classList.contains('sb-day') ? el.previousElementSibling : el; $('#scorebar').scrollLeft = t.offsetLeft - $('#scorebar').offsetLeft; }
   } catch (e) { console.warn(e); }
 }
 
@@ -473,6 +476,9 @@ async function setSeason(id) {
   state.season = id; localStorage.setItem('season', id);
   state.teams = ((await api.teams(id)) || []).sort((a, b) => a.name.localeCompare(b.name));
   state.tmap = Object.fromEntries(state.teams.map(t => [t.id, t]));
+  const divs = [...new Set(state.teams.map(t => t.division_long_name))];
+  $('#teamMenu').innerHTML = `<div class="cols">${divs.map(d => `<div><h5>${esc(d)}</h5>${state.teams.filter(t => t.division_long_name === d).map(t => `<a href="#/team/${t.id}"><img loading="lazy" src="${logo(t.id)}" alt="">${esc(t.name)}</a>`).join('')}</div>`).join('')}</div><a class="all" href="#/teams">All teams →</a>`;
+  $('#footTeams').innerHTML = state.teams.map(t => `<a href="#/team/${t.id}">${esc(t.name)}</a>`).join('');
 }
 
 /* ---------- search palette ---------- */
@@ -505,9 +511,13 @@ async function init() {
     $('#seasonSel').innerHTML = state.seasons.map(s => `<option value="${s.season_id}">${esc(s.season_name)}</option>`).join('');
     await setSeason(state.seasons.some(s => s.season_id === saved) ? saved : def.season_id);
     $('#seasonSel').value = state.season;
-    $('#seasonSel').onchange = async e => { app.innerHTML = '<div class="loading">Loading…</div>'; await setSeason(e.target.value); route(); };
+    $('#seasonSel').onchange = async e => { app.innerHTML = SKELETON; await setSeason(e.target.value); route(); };
   } catch (e) { app.innerHTML = `<div class="err">Couldn't reach the stats feed. <button onclick="location.reload()">Retry</button></div>`; return; }
   $('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
+  $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.add('shut'); document.activeElement?.blur(); } });
+  $$('#nav .dd').forEach(d => d.addEventListener('mouseleave', () => $('#nav').classList.remove('shut')));
+  $('#sbL').onclick = () => $('#scorebar').scrollBy({ left: -innerWidth * .6, behavior: 'smooth' }); $('#sbR').onclick = () => $('#scorebar').scrollBy({ left: innerWidth * .6, behavior: 'smooth' });
+  app.innerHTML = SKELETON;
   palette(); addEventListener('hashchange', () => route()); route();
   scorebar(); setInterval(scorebar, 30000);
 }
