@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/30 meeting, round 2 — mock-ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#d0d5df;--panel:#fff;--panel2:#eef0f4;--line:#d5d9e1;--text:#141a24;--mute:#5a6474;--acc:#002d72;--acc2:#c8102e;--good:#1a9b5f}
+*{box-sizing:border-box}
+body{margin:0;background:#e7eaf0;color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}
+header.pg{background:#000;color:#fff;padding:18px 20px}
+header.pg h1{margin:0;font-size:22px}
+header.pg p{margin:4px 0 0;color:#cfd3da;font-size:13px;max-width:75ch}
+.ctl{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #b9c0cc;box-shadow:0 2px 8px rgba(20,30,50,.08)}
+.ctl .in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.toc{display:flex;gap:6px;overflow-x:auto;flex:1 1 300px}
+.toc a{flex:none;text-decoration:none;font-weight:600;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:99px}
+.wipe{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mute)}
+.wipe input{width:150px;accent-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:8px 16px 80px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:16px}
+.intro b{font-weight:700}
+section.topic{margin-top:40px;scroll-margin-top:70px}
+section.topic>h2{font-size:21px;margin:0 0 2px}
+.q{color:var(--mute);margin:0 0 16px;max-width:78ch}
+.opts{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.opt{flex:none;width:376px;max-width:100%}
+.opt.wide{width:100%}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:#343c49;color:#fff;margin-bottom:6px}
+.tag.now{background:#7a8494}.tag.rec{background:var(--good)}
+.opt h3{margin:0 0 8px;font-size:15px}
+.pros{font-size:13px;margin:10px 0 0;padding-left:18px}
+.pros li{margin:2px 0}
+.mini{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--mute);margin-top:8px}
+.mini input{flex:1;accent-color:var(--acc)}
+
+/* ---------- phone ---------- */
+.phone{border:3px solid #1c222c;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(20,30,50,.18);display:flex;flex-direction:column;height:700px;position:relative}
+.phone iframe{border:0;width:100%;height:100%;display:block}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--bg);scrollbar-width:thin}
+.stack{position:relative;--x:0%}
+.wire{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 calc(100% - var(--x)) 0 0);background:#fff}
+.edge{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--acc2);pointer-events:none;opacity:.85}
+.stack[data-x="0"] .edge,.stack[data-x="100"] .edge{display:none}
+
+/* ---------- realistic site pieces ---------- */
+.ui{font-size:13px;color:var(--text)}
+.hd{background:#000;color:#fff;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:17px;font-weight:300}
+.hd b{font-weight:800}.hd .sp{flex:1}
+.puck{width:20px;height:12px;border-radius:50%;background:linear-gradient(#3a465e,#111);box-shadow:0 3px 0 #333,0 0 0 1px #fff;flex:none}
+.hd .ic{width:30px;height:30px;border-radius:6px;background:#2b2b2b;display:grid;place-items:center;font-size:14px;font-weight:600}
+.sec{background:#fff;margin:10px 10px 0;border-radius:6px;border:1px solid var(--line);overflow:hidden}
+.sec>h4{margin:0;padding:10px 12px 8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.sec>h4 a{font-size:11px;letter-spacing:0;text-transform:none;font-weight:700;text-decoration:none}
+.lg{width:26px;height:26px;object-fit:contain;flex:none;display:inline-block;vertical-align:middle}
+.lg.s{width:20px;height:20px}.lg.xl{width:54px;height:54px}
+.hs{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;background:var(--panel2);flex:none;display:inline-block}
+.hs.xl{width:76px;height:76px}
+.gm{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 12px;border-top:1px solid var(--line);align-items:center}
+.gm .tm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.gm .tm small{font-weight:500;color:var(--mute);font-size:11px}
+.gm .sc{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
+.gm .lose{color:var(--mute);font-weight:600}.gm .tm.lose{font-weight:600}
+.gm .st{grid-column:1/-1;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2)}
+.gm .st.up{color:var(--mute)}
+.gm.mine{box-shadow:inset 4px 0 0 var(--acc);background:#f3f6fc}
+.my{display:flex;gap:12px;align-items:center;padding:12px;background:linear-gradient(135deg,#002d72,#0a1f44);color:#fff}
+.my .nm{font-weight:800;font-size:17px;line-height:1.15}
+.my .rec{font-size:12px;color:#c9d6f0;margin-top:2px}
+.my2{display:grid;grid-template-columns:1fr 1fr}
+.my2>div{padding:9px 12px;border-top:1px solid var(--line)}
+.my2>div+div{border-left:1px solid var(--line)}
+.my2 .k{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.my2 .v{font-weight:700;margin-top:2px;display:flex;align-items:center;gap:6px}
+.w{color:var(--good);font-weight:800}
+table.t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:7px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.t th{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:700;background:var(--panel2)}
+.t th:first-child,.t td:first-child{text-align:left;padding-left:12px}
+.t th:last-child,.t td:last-child{padding-right:12px}
+.t td.n{font-weight:600}
+.t td.n>*{vertical-align:middle}
+.t td.n .lg{margin-right:7px}
+.t td.n i{display:inline-block;font-style:normal;color:var(--mute);font-size:11px;width:14px;text-align:right;font-weight:500;margin-right:7px}
+.t td.n small{color:var(--mute);font-weight:500;font-size:11px}
+.t .k{font-weight:800}
+.t tr.me td{background:#e8eefa}.t tr.me td.n{box-shadow:inset 4px 0 0 var(--acc)}
+.t tr.cut td{border-top:2px dashed var(--acc2)}
+.cutl{font-size:10px;font-weight:800;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;background:#fdf1f3}
+.t th.sorted{color:var(--acc)}
+.tscroll{overflow-x:auto}
+.tscroll .t td:first-child,.tscroll .t th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.tscroll .t th:first-child{background:var(--panel2)}
+.ld{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.ld .nm{flex:1;font-weight:700;line-height:1.2}.ld .nm small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.ld .v{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.hl{display:block;padding:9px 12px;border-top:1px solid var(--line);font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
+.hl small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.seg{display:inline-flex;border:1px solid #b9c0cc;border-radius:6px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:6px 11px;font:700 12px Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.bar2{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;flex-wrap:wrap}
+.morebtn{display:block;width:100%;border:0;border-top:1px solid var(--line);background:#fff;padding:11px;font:700 13px Inter,system-ui,sans-serif;color:var(--acc);cursor:pointer}
+.tip{padding:8px 12px;font-size:11px;color:var(--mute);border-top:1px solid var(--line)}
+.ph1{padding:14px 12px 4px;font-size:22px;font-weight:800}
+.bn{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #b9c0cc;box-shadow:0 -4px 14px rgba(20,30,50,.14);flex:none}
+.bn span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:11px;font-weight:600;color:var(--mute)}
+.bn svg{width:22px;height:22px}
+.bn .on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc2)}
+.bn .lg{width:24px;height:24px}
+.pl{display:flex;gap:12px;align-items:center;padding:14px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.pl .nm{font-size:20px;font-weight:800;line-height:1.15}
+.pl .mt{color:var(--mute);font-size:12px;margin-top:3px;display:flex;align-items:center;gap:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
+.chip{background:#e8eefa;color:var(--acc);font-weight:700;font-size:12px;padding:4px 9px;border-radius:99px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 12px}
+.tile{background:var(--panel2);border-radius:6px;text-align:center;padding:8px 2px}
+.tile b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.tile span{font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.05em}
+.pc{display:grid;grid-template-columns:108px 1fr 40px;gap:8px;align-items:center;padding:6px 12px}
+.pc .l{font-weight:600;line-height:1.15}.pc .l small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.pc .tr{height:12px;border-radius:99px;background:#e6e9ee;position:relative}
+.pc .tr::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#9aa2af}
+.pc .fl{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.pc .dot{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;border:2px solid #fff;z-index:1}
+.pick{display:flex;gap:6px;padding:10px 12px;overflow-x:auto}
+.pick button{flex:none;border:1px solid #b9c0cc;background:#fff;border-radius:99px;padding:5px 10px;font:700 12px Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer}
+.pick button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.od{display:inline-block;min-width:46px;padding:3px 6px;border-radius:4px;text-align:right;font-weight:700}
+.rt{display:inline-flex;align-items:center;gap:6px}
+.rt i{display:inline-block;height:6px;border-radius:3px;background:var(--acc)}
+.chart{padding:4px 8px 8px}
+.chart svg{width:100%;height:auto;display:block}
+.big{padding:12px 12px 2px;font-size:17px;font-weight:800;line-height:1.2}
+.sub{padding:0 12px 8px;color:var(--mute);font-size:12px}
+.strip{display:flex;background:#fff;border-bottom:2px solid #343c49;overflow-x:auto;scrollbar-width:none}
+.strip .d{flex:none;width:44px;background:#343c49;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;text-align:center;line-height:1.25}
+.strip .g{flex:none;width:118px;border-right:2px solid #343c49;padding:6px 8px;font-weight:700;font-size:13px}
+.strip .g .s{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acc2);margin-bottom:2px}
+.strip .g div.r{display:flex;align-items:center;gap:5px}.strip .g div.r b{margin-left:auto}
+.strip .g.mine{background:#e8eefa;box-shadow:inset 0 -3px 0 var(--acc)}
+.topmenu{background:#000;border-radius:8px;display:flex;align-items:center;gap:4px;padding:10px 14px;color:#fff;overflow-x:auto;font-size:15px}
+.topmenu .br{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:300;margin-right:14px;white-space:nowrap}
+.topmenu .br b{font-weight:800}
+.topmenu span.i{padding:7px 11px;border-radius:5px;font-weight:600;white-space:nowrap}
+.topmenu span.i.on{background:#1f1f1f;box-shadow:inset 0 -3px 0 var(--acc2)}
+.topmenu span.i.mv{outline:2px dashed #5fd39a;outline-offset:-2px}
+.topmenu .srch{margin-left:auto;background:#2b2b2b;border:1px solid #555;border-radius:6px;padding:6px 12px;font-size:13px;color:#cfd3da;white-space:nowrap}
+.foot{padding:14px 12px 18px;text-align:center;font-size:11px;color:var(--mute)}
+
+/* ---------- wireframe skin (auto-made from the real layer) ---------- */
+.wire .ui,.wire .scrbg{background:#fff!important}
+.wire *{color:transparent!important;border-color:#cdd2da!important;background-image:none!important;box-shadow:none!important;outline-color:#cdd2da!important}
+.wire .sec,.wire .t th,.wire .gm.mine,.wire .t tr.me td,.wire .tile,.wire .cutl,.wire .my,.wire .pl,.wire .strip,.wire .strip .g,.wire .tscroll .t td:first-child,.wire .seg,.wire .morebtn,.wire .pick button,.wire .chip{background:#fff!important}
+.wire .sec{border:1.5px dashed #b4bbc7!important}
+.wire .wt{background:#dfe3ea!important;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.wire h4 .wt,.wire .ph1 .wt,.wire .big .wt{background:transparent!important;color:#6b7482!important}
+.wire .ph{background:#dfe3ea!important;border-radius:50%}
+.wire .hd,.wire .strip .d{background:#aab1bd!important}
+.wire .hd .ic,.wire .puck{background:#c9ced8!important}
+.wire .seg button.on,.wire .pick button.on,.wire .od,.wire .rt i{background:#c9ced8!important}
+.wire .pc .tr{background:#eef0f4!important}.wire .pc .fl{background:#c9ced8!important}.wire .pc .dot{background:#aab1bd!important}
+.wire svg *{stroke:#b4bbc7!important;fill:none!important}.wire svg text{fill:transparent!important;stroke:none!important}.wire svg .dotc{fill:#b4bbc7!important}
+.wire .t tr.cut td{border-top:2px dashed #9aa2af!important}
+.crow{margin-top:26px}
+.crow>h3{font-size:17px;margin:0 0 2px}
+.crow>p{margin:0 0 12px;color:var(--mute);max-width:78ch;font-size:14px}
+.hd .ic{font-size:16px}
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#002d72,#0a1f44);padding:12px}
+.hero .when{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c9d6f0;text-align:center}
+.hero .mu{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:8px;text-align:center}
+.hero .mu .nm{font-weight:800;font-size:15px;line-height:1.15;margin-top:4px}.hero .mu small{color:#c9d6f0;font-size:11px}
+.hero .mu .at{font-size:20px;font-weight:800}
+.hero .dots{display:flex;gap:5px;justify-content:center;margin-top:10px}.hero .dots i{width:6px;height:6px;border-radius:50%;background:#5f7bb3}.hero .dots i.on{width:16px;border-radius:3px;background:#fff}
+.lg.h{width:46px;height:46px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.story{position:relative;height:170px;background:#26303f center/cover;display:flex;align-items:flex-end}
+.story .cap{position:relative;z-index:1;width:100%;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-weight:800;font-size:17px;line-height:1.2}
+.story .cap small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd0d6;margin-bottom:3px}
+.chipsr{display:flex;gap:8px;overflow-x:auto;padding:0 12px 12px;scrollbar-width:none}
+.gchip{flex:none;width:112px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-weight:700;font-size:13px;background:#fff}
+.gchip .s{font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.gchip .r{display:flex;align-items:center;gap:5px}.gchip .r b{margin-left:auto}
+.gchip.mine{border-color:var(--acc);background:#f3f6fc}
+.mybar{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.mybar .nm{font-weight:800;line-height:1.15}.mybar small{display:block;color:var(--mute);font-weight:500;font-size:11.5px}
+.mybar .go{margin-left:auto;color:var(--acc);font-weight:800;font-size:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.grid2>div{background:#fff;padding:10px 12px}
+.dl .k{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dl .v{display:flex;align-items:center;gap:7px;font-weight:800;margin-top:4px}.dl small{color:var(--mute);font-size:11px}
+.th{display:flex;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-weight:600;line-height:1.25}
+.th .im{width:78px;height:46px;border-radius:4px;background:#26303f center/cover;flex:none;display:inline-block}
+.th small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.num3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px}
+.nc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center}
+.nc b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.nc .k{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.nc small{display:block;font-size:11px;color:var(--mute);margin-top:3px;line-height:1.2}
+.wp{grid-column:1/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:4px;background:#e6e9ee}
+.wp i{display:block;background:var(--acc)}
+.wpt{grid-column:1/-1;font-size:11px;color:var(--mute);display:flex;justify-content:space-between}
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.gt{border:1px solid var(--line);border-radius:8px;padding:10px 8px;text-align:center;background:#fff}
+.gt .lgs{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--mute)}
+.gt .nm{font-weight:800;margin-top:6px;font-size:13px}.gt small{color:var(--mute);font-size:11px;display:block}
+.gt .sc{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:4px}
+.gt.mine{border-color:var(--acc);background:#f3f6fc}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:#fff}
+.tabs button{flex:1;border:0;background:none;padding:11px 4px;font:700 13px Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer}
+.tabs button.on{color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc2)}
+.bio{color:var(--mute);font-size:12px;margin-top:4px;line-height:1.45}
+.aff{margin-top:6px;font-size:11px;font-weight:700;color:var(--acc);background:#e8eefa;border-radius:4px;padding:3px 7px;display:inline-block}
+.tiles.five{grid-template-columns:repeat(5,1fr);gap:6px}.tiles.five .tile b{font-size:17px}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+.hrow .l{font-weight:600}.hrow .val{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;text-align:right}
+.hrow .hb{grid-column:1/-1;height:10px;border-radius:99px;background:linear-gradient(90deg,#b3261e,#e8b923 50%,#1a7f4b);position:relative;opacity:.28}
+.hrow .hbw{grid-column:1/-1;position:relative;height:10px;margin-top:2px}
+.hrow .hbw .hb{position:absolute;inset:0}
+.hrow .mk{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.hrow .say{grid-column:1/-1;font-size:12px;font-weight:700;display:flex;justify-content:space-between;color:var(--mute)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:800;font-size:12px}
+.scale{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--mute);padding:6px 12px 10px}
+.grp{padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-top:1px solid var(--line)}
+.grp.in{background:#e6f4ec;color:#12744a}.grp.bub{background:#fdf4d7;color:#8a6a00}.grp.out{background:#fbe9e7;color:#a3221b}
+.brow{display:grid;grid-template-columns:112px 1fr 38px;gap:8px;align-items:center;padding:5px 12px}
+.brow .n{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;overflow:hidden}
+.brow .b{height:14px;background:#e6e9ee;border-radius:3px;overflow:hidden}.brow .b i{display:block;height:100%}
+.brow b{text-align:right;font-variant-numeric:tabular-nums}
+.brow.me .n{color:var(--acc);font-weight:800}
+.cutrow{display:flex;align-items:center;gap:8px;padding:2px 12px;font-size:9.5px;font-weight:800;color:var(--acc2);letter-spacing:.06em;text-transform:uppercase}
+.cutrow::before,.cutrow::after{content:"";flex:1;border-top:2px dashed var(--acc2)}
+.how{margin:10px 10px 0;background:#fff8e1;border:1px solid #ecd98a;border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+.how b{display:block;margin-bottom:2px}
+select.sel{font:700 13px Inter,system-ui,sans-serif;padding:6px 8px;border:1px solid #b9c0cc;border-radius:6px;background:#fff;color:var(--text);max-width:100%}
+.bn.five span{font-size:10.5px}
+.wire .hero,.wire .story,.wire .th .im{background:#eceff3!important}.wire .story .cap{background:none!important}
+.wire .gchip,.wire .grid2>div,.wire .nc,.wire .gt,.wire .tabs,.wire .how,.wire .aff,.wire .grp{background:#fff!important}
+.wire .grid2{background:#cdd2da!important}
+.wire .wp i,.wire .brow .b i,.wire .mk,.wire .pill,.wire .hero .dots i{background:#c9ced8!important}
+.wire .hrow .hb{background:#dfe3ea!important;opacity:1}.wire .brow .b,.wire .wp{background:#eef0f4!important}
+.wire .cutrow::before,.wire .cutrow::after{border-color:#9aa2af!important}
+.wire .grp .wt,.wire .crow .wt{background:transparent!important;color:#6b7482!important}
+.wire select{visibility:hidden}
+</style>
+</head>
+<body>
+<header class="pg">
+  <h1>12/30 meeting, round 2 — mock-ups</h1>
+  <p>Built from what we said in the first meeting. Real ECHL teams, scores and stats from December 30; nothing here is on the real site yet.</p>
+</header>
+<div class="ctl"><div class="in">
+  <nav class="toc" aria-label="Topics"><a href="#h">1 Homepage ×10</a><a href="#p">2 Player page</a><a href="#f">3 Playoff odds</a><a href="#s">4 Standings</a><a href="#t">5 Stats</a><a href="#m">6 Menus</a></nav>
+  <label class="wipe">Real <input type="range" id="gx" min="0" max="100" value="0" aria-label="Wipe every mock-up between real design and wireframe"> Wireframe</label>
+</div></div>
+<main>
+<div class="intro"><b>How to read this.</b> Every phone scrolls, and the switches inside them work. Drag <b>Real ↔ Wireframe</b> (top bar for all, or under each phone) to strip a design back to its layout. "My team" is Toledo throughout. Data is a snapshot from Dec 30, not live.
+<br><b>Applied everywhere, from meeting 1:</b> the scrolling score strip is gone from inner pages · News sits last in the menu · the phone bar is Home, Scores, Standings, Stats, My team · your team is marked wherever it appears.</div>
+
+<section class="topic" id="h">
+  <h2>1. Homepage — five directions, two versions of each</h2>
+  <p class="q">We agreed to keep a homepage, make the big box smaller, and that this is the most important page. Will wants a big-league feel and a view of the whole league; Jake wants to see scores and his team right away. Pick a direction, then a version.</p>
+  <div id="homes"></div>
+</section>
+
+<section class="topic" id="p">
+  <h2>2. Player page — bio, all the stats, and a clearer "how good is he?"</h2>
+  <p class="q">From meeting 1: add height, weight, birth date and hometown; keep the highlight bubbles; show all his stats; and "100" confused people. Three ways to say it, all on a red → yellow → green heat scale. Tap Star / Average / Depth in each.</p>
+  <div class="opts">
+    <div class="opt"><span class="tag rec">Option A</span><h3>"Top 1%" wording</h3><div class="phone" data-m="player" data-v="top"></div>
+      <ul class="pros"><li>Jake's suggestion; reads like plain English</li><li>The real number sits right beside it</li></ul></div>
+    <div class="opt"><span class="tag">Option B</span><h3>Rank: "1st of 486"</h3><div class="phone" data-m="player" data-v="rank"></div>
+      <ul class="pros"><li>No percentages at all</li><li>Big numbers like "219th of 486" are harder to judge at a glance</li></ul></div>
+    <div class="opt"><span class="tag">Option C</span><h3>A word: Elite, Average…</h3><div class="phone" data-m="player" data-v="word"></div>
+      <ul class="pros"><li>Simplest for a casual fan</li><li>Least precise; we'd have to defend where the lines are drawn</li></ul></div>
+  </div>
+</section>
+
+<section class="topic" id="f">
+  <h2>3. Playoff odds — four ways to show it</h2>
+  <p class="q">From meeting 1: the playoff chance is the useful number; "rating" and "projection" meant nothing; it needs every division, not just Central; and it should explain how teams get in. Numbers are a rough first draft and not yet tested against past seasons.</p>
+  <div class="opts">
+    <div class="opt"><span class="tag">Version A</span><h3>Odds only, every division</h3><div class="phone" data-m="odds"></div>
+      <ul class="pros"><li>One number per team; rating and projection removed</li><li>Switch between divisions, conferences and the whole league</li></ul></div>
+    <div class="opt"><span class="tag">Version B</span><h3>In / on the bubble / out</h3><div class="phone" data-m="bubble"></div>
+      <ul class="pros"><li>Words first, numbers second</li><li>Shows the whole league on one screen</li></ul></div>
+    <div class="opt"><span class="tag">Version C</span><h3>Bars you can scan</h3><div class="phone" data-m="bars"></div>
+      <ul class="pros"><li>Fastest to compare teams</li><li>Playoff line drawn in each division</li></ul></div>
+    <div class="opt"><span class="tag">Version D</span><h3>Points pace vs. the cut line</h3><div class="phone" data-m="pace"></div>
+      <ul class="pros"><li>The "golf cut line" view, now with a plain explanation of how teams qualify</li><li>Works for any team, not just yours</li></ul></div>
+  </div>
+</section>
+
+<section class="topic" id="s">
+  <h2>4. Standings — division, conference or league</h2>
+  <p class="q">From meeting 1: be able to see the full league, not just the division, and mark your team. The live site already has these tabs; this is the slimmer version with no score strip and your team starred.</p>
+  <div class="opts">
+    <div class="opt"><span class="tag now">Today</span><h3>Live site</h3><div class="phone"><iframe src="../../index.html#/standings" title="The live standings page" loading="lazy"></iframe></div></div>
+    <div class="opt"><span class="tag rec">Suggested</span><h3>Slimmer, your team marked</h3><div class="phone" data-m="standings"></div></div>
+  </div>
+</section>
+
+<section class="topic" id="t">
+  <h2>5. Stats — the version we picked, finished</h2>
+  <p class="q">From meeting 1: option B, no headshots, no score strip, Skaters / Goalies / Teams (all three work here), and an "advanced" switch for the extra columns.</p>
+  <div class="opts">
+    <div class="opt"><span class="tag now">Today</span><h3>Live site</h3><div class="phone"><iframe src="../../index.html#/stats" title="The live stats page" loading="lazy"></iframe></div></div>
+    <div class="opt"><span class="tag rec">Agreed</span><h3>Five columns + Advanced</h3><div class="phone" data-m="stats"></div></div>
+  </div>
+</section>
+
+<section class="topic" id="m">
+  <h2>6. Menus — as agreed, plus one open question</h2>
+  <p class="q">News moves to the end. For the phone bar we said "keep the homepage" and "My team is the most important one", so both are in. That pushes More up into the ☰ button at the top — is that all right?</p>
+  <div class="opts">
+    <div class="opt wide"><span class="tag rec">Agreed</span><h3>Top menu on a computer</h3><div id="menuB"></div></div>
+    <div class="opt"><span class="tag rec">Suggested</span><h3>Phone bar: Home and My team both in</h3><div class="phone" style="height:auto" id="barB"></div></div>
+    <div class="opt"><span class="tag">Alternative</span><h3>Keep More, drop Stats into it</h3><div class="phone" style="height:auto" id="barC"></div></div>
+  </div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA, T = D.teams, FAV = T[D.fav], G = 72;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const logo = (id, c = '') => `<img class="lg ${c}" src="https://assets.leaguestat.com/echl/logos/${id}.png" alt="">`;
+const face = (id, c = '') => `<img class="hs ${c}" src="https://assets.leaguestat.com/echl/120x160/${id}.jpg" alt="">`;
+const rec = t => `${t.w}-${t.l}-${t.otl}`;
+const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const DIVS = ['North', 'South', 'Central', 'Mountain'], all = Object.values(T);
+const byPct = l => l.slice().sort((a, b) => b.pts - a.pts || b.pct - a.pct);
+const divTeams = d => byPct(all.filter(t => t.div === d));
+const place = t => divTeams(t.div).findIndex(x => x.id === t.id) + 1;
+const short = n => n.replace(/^(\S)\S*\s/, '$1. ');
+const IC = {
+  home: '<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  scores: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/>',
+  standings: '<path d="M4 6h16M4 12h16M4 18h10"/>', stats: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${IC[k]}</svg>`;
+const head = () => `<div class="hd"><span class="puck"></span><span>Hockey<b>Explorer</b></span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>`;
+const bar = (items, on) => `<div class="bn five">${items.map(([k, l]) => `<span class="${k === on ? 'on' : ''}">${k === 'team' ? logo(FAV.id) : svg(k)}${l}</span>`).join('')}</div>`;
+const B5 = [['home', 'Home'], ['scores', 'Scores'], ['standings', 'Standings'], ['stats', 'Stats'], ['team', 'My team']];
+const bar5 = on => bar(B5, on);
+function heat(p) { const a = [179, 38, 30], b = [232, 185, 35], c = [26, 127, 75], m = (x, y, t) => x.map((v, i) => Math.round(v + (y[i] - v) * t)); return `rgb(${p < 50 ? m(a, b, p / 50) : m(b, c, (p - 50) / 50)})`; }
+const ink = p => p > 28 && p < 68 ? '#3a2c00' : '#fff';
+const pctTxt = v => v > .99 ? '&gt;99%' : v < .01 ? '&lt;1%' : Math.round(v * 100) + '%';
+const od = v => `<span class="od" style="background:${heat(v * 100)};color:${ink(v * 100)}">${pctTxt(v)}</span>`;
+const fmtD = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+const byDate = d => D.games.filter(g => g.date === d);
+const today = byDate(D.asOf), yday = byDate('2026-12-29'), tmrw = byDate('2026-12-31');
+const isFav = g => g.h === D.fav || g.v === D.fav;
+const favLast = D.games.filter(g => g.fin && isFav(g)).pop(), favNext = D.games.find(g => !g.fin && isFav(g));
+const wp = g => 1 / (1 + 10 ** (-(T[g.h].elo + 50 - T[g.v].elo) / 400));
+const tm = g => g.time.replace(' pm', ' PM').replace(' am', ' AM') + ' ' + g.tz;
+
+function game(g, chance) {
+  const vw = g.vg > g.hg, row = (id, sc, lose) => `<div class="tm ${g.fin && lose ? 'lose' : ''}">${logo(id)}<span>${esc(T[id].city)} <small>${rec(T[id])}</small></span></div><div class="sc ${g.fin && lose ? 'lose' : ''}">${g.fin ? sc : ''}</div>`;
+  const p = Math.round(wp(g) * 100);
+  return `<div class="gm ${isFav(g) ? 'mine' : ''}"><div class="st ${g.fin ? '' : 'up'}">${g.fin ? esc(g.long) : tm(g)}</div>${row(g.v, g.vg, !vw)}${row(g.h, g.hg, vw)}${chance && !g.fin ? `<div class="wp"><i style="width:${100 - p}%"></i></div><div class="wpt"><span>${T[g.v].code} ${100 - p}% to win</span><span>${T[g.h].code} ${p}%</span></div>` : ''}</div>`;
+}
+const chip = g => `<div class="gchip ${isFav(g) ? 'mine' : ''}"><div class="s">${g.fin ? esc(g.long) : tm(g)}</div>${[[g.v, g.vg], [g.h, g.hg]].map(([id, s]) => `<div class="r">${logo(id, 's')}${T[id].code}<b>${g.fin ? s : ''}</b></div>`).join('')}</div>`;
+const sec = (title, link, body, extra = '') => `<div class="sec" ${extra}><h4>${title}${link ? ` <a>${link} ›</a>` : ''}</h4>${body}</div>`;
+const lastTxt = () => { const won = (favLast.h === D.fav) === (favLast.hg > favLast.vg), o = T[favLast.h === D.fav ? favLast.v : favLast.h]; return `${won ? 'Won' : 'Lost'} ${Math.max(favLast.hg, favLast.vg)}–${Math.min(favLast.hg, favLast.vg)} (SO) vs ${o.city}`; };
+const nextTxt = () => { const o = T[favNext.h === D.fav ? favNext.v : favNext.h]; return `${favNext.v === D.fav ? 'at' : 'vs'} ${o.city}, Thu ${tm(favNext)}`; };
+const myBar = () => `<div class="sec"><div class="mybar">${logo(FAV.id, 'h')}<div><div class="nm">${esc(FAV.name)} ★</div><small>${rec(FAV)} · ${ord(place(FAV))} in the ${FAV.div}</small><small>${lastTxt()} · Next: ${nextTxt()}</small></div><span class="go">›</span></div></div>`;
+const myHero = () => `<div class="sec"><div class="my">${logo(FAV.id, 'xl')}<div><div class="nm">${esc(FAV.name)}</div><div class="rec">${rec(FAV)} · ${ord(place(FAV))} in the ${FAV.div} · ${FAV.strk} streak · ${pctTxt(FAV.odds)} to make playoffs</div></div></div>
+  <div class="my2"><div><div class="k">Last night</div><div class="v">${lastTxt().replace(/ vs.*/, '')} ${logo(favLast.h === D.fav ? favLast.v : favLast.h, 's')}</div></div><div><div class="k">Next · Thu ${tm(favNext)}</div><div class="v">${favNext.v === D.fav ? 'at' : 'vs'} ${logo(favNext.h === D.fav ? favNext.v : favNext.h, 's')} ${esc(T[favNext.h === D.fav ? favNext.v : favNext.h].city)}</div></div></div></div>`;
+const race = (d, odds) => `<table class="t"><tr><th>Team</th><th>GP</th><th>PTS</th><th>${odds ? 'Playoffs' : 'Last 10'}</th></tr>${divTeams(d).map((t, i) => `<tr class="${t.id === D.fav ? 'me' : ''} ${i === 4 ? 'cut' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${t.gp}</td><td class="k">${t.pts}</td><td>${odds ? od(t.odds) : t.l10}</td></tr>`).join('')}</table>`;
+const leaders = (n, list = D.skaters, bars) => list.slice(0, n).map(p => `<div class="ld">${face(p.id)}<div class="nm">${esc(p.name)}<small>${esc(T[p.team].city)} · ${p.g} G, ${p.a} A</small>${bars ? `<div class="wp" style="margin-top:5px"><i style="width:${100 * p.pts / list[0].pts}%"></i></div>` : ''}</div><div class="v">${p.pts}</div></div>`).join('');
+const divLeaders = () => `<div class="grid2 dl">${DIVS.map(d => { const [a, b] = divTeams(d); return `<div><div class="k">${d}</div><div class="v">${logo(a.id, 's')}${esc(a.city)}</div><small>${rec(a)} · ${a.pts - b.pts > 0 ? `${a.pts - b.pts} pts clear` : 'tied on points'}</small></div>`; }).join('')}</div>`;
+const thumbs = (from, n) => D.news.slice(from, from + n).map(x => `<div class="th"><span class="im" style="background-image:url('${x.img}')"></span><div>${esc(x.title)}<small>echl.com</small></div></div>`).join('');
+const links = (from, n) => D.news.slice(from, from + n).map(x => `<a class="hl">${esc(x.title)}<small>echl.com</small></a>`).join('');
+const hot = () => all.filter(t => /W$/.test(t.strk)).sort((a, b) => parseInt(b.strk) - parseInt(a.strk)).slice(0, 3).map(t => `<div class="ld">${logo(t.id)}<div class="nm">${esc(t.name)}${t.id === D.fav ? ' ★' : ''}<small>${rec(t)} · ${ord(place(t))} in the ${t.div}</small></div><div class="v">${parseInt(t.strk)}<small style="font-size:11px;font-weight:700;color:var(--mute)"> wins in a row</small></div></div>`).join('');
+const foot = `<div class="foot">Unofficial fan site · not affiliated with the ECHL</div>`;
+const feat = today[0];
+const hero = () => `<div class="hero"><div class="when">Featured game · tonight ${tm(feat)}</div><div class="mu">${[feat.v, 0, feat.h].map(id => id ? `<div>${logo(id, 'h')}<div class="nm">${esc(T[id].city)}</div><small>${rec(T[id])}</small></div>` : '<div class="at">@</div>').join('')}</div><div class="dots"><i class="on"></i><i></i><i></i></div></div>`;
+const gtile = g => `<div class="gt ${isFav(g) ? 'mine' : ''}"><div class="lgs">${logo(g.v, 'h')}@${logo(g.h, 'h')}</div><div class="nm">${T[g.v].code} at ${T[g.h].code}</div>${g.fin ? `<div class="sc">${g.vg} – ${g.hg}</div><small>${esc(g.long)}</small>` : `<div class="sc">${g.time.replace(' pm', '')}<small style="display:inline;font-size:11px"> PM ${g.tz}</small></div><small>${rec(T[g.v])} · ${rec(T[g.h])}</small>`}</div>`;
+const top3 = () => { const s = D.skaters[0], g = D.skaters.slice().sort((a, b) => b.g - a.g)[0], k = D.goalies[0]; return [['Points', s.name, s.pts, s], ['Goals', g.name, g.g, g], ['Goals against avg', k.name, k.gaa, k]].map(([c, n, v, p]) => `<div class="ld">${face(p.id)}<div class="nm">${esc(n)}<small>${c} · ${esc(T[p.team].city)}</small></div><div class="v">${v}</div></div>`).join(''); };
+
+const HOMES = [
+  ['A', 'Big league, slimmed down', 'Closest to today, with the big box cut to about a third of its height and everything below tightened.', [
+    ['A1', 'Featured game on top', () => head() + hero() + sec('Scores', 'All scores', `<div class="chipsr">${[...today.slice(1), favLast, ...yday.filter(g => !isFav(g)).slice(0, 3)].map(chip).join('')}</div>`) + myBar() + sec('Top stories', 'More', thumbs(0, 3)) + sec('Points leaders', 'All stats', leaders(3)) + sec('Division leaders', 'Standings', divLeaders()) + foot],
+    ['A2', 'Top story on top', () => head() + `<div class="story" style="background-image:url('${D.news[1].img}')"><div class="cap"><small>Top story</small>${esc(D.news[1].title)}</div></div>` + sec('Tonight', 'All scores', today.map(g => game(g)).join('')) + myBar() + sec('More headlines', 'echl.com', links(2, 3)) + sec('Points leaders', 'All stats', leaders(3)) + foot]]],
+  ['B', 'Around the league', 'Will\'s "whole ECHL" view: what is happening across all 30 teams, not one team\'s night.', [
+    ['B1', 'League snapshot', () => head() + `<div class="ph1">Around the ECHL</div><div class="sub">${fmtD(D.asOf)} · ${today.length} games tonight</div>` + sec('Tonight', 'All scores', `<div class="chipsr">${today.map(chip).join('')}</div>`, 'style="margin-top:0"') + sec('Division leaders', 'Standings', divLeaders()) + sec('Hot right now', '', hot()) + sec('League leaders', 'All stats', top3()) + myBar() + sec('Headlines', 'echl.com', links(0, 3)) + foot],
+    ['B2', 'League table first', () => head() + sec('League table · top 10', 'Full standings', `<table class="t"><tr><th>Team</th><th>GP</th><th>PTS</th><th>Playoffs</th></tr>${byPct(all).slice(0, 10).map((t, i) => `<tr class="${t.id === D.fav ? 'me' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${t.gp}</td><td class="k">${t.pts}</td><td>${od(t.odds)}</td></tr>`).join('')}</table>`) + sec('Tonight', 'All scores', today.map(g => game(g)).join('')) + myBar() + sec('League leaders', 'All stats', top3()) + foot]]],
+  ['C', 'My team first', 'Jake\'s point that everyone who visits has a team. The home page becomes your team\'s page, with the league underneath.', [
+    ['C1', 'Team hub', () => head() + myHero() + sec(`${FAV.city} leaders`, 'Roster', leaders(4, D.favSk)) + sec(`${FAV.div} race`, 'Standings', race(FAV.div) + `<div class="tip">Top four make the playoffs.</div>`) + sec('Around the league', 'All scores', `<div class="chipsr">${[...today, ...yday.filter(g => !isFav(g)).slice(0, 3)].map(chip).join('')}</div>`) + sec('Headlines', 'echl.com', links(0, 2)) + foot],
+    ['C2', 'Next game up front', () => head() + sec(`Next game · Thu ${tm(favNext)}`, 'Preview', `<div class="hero" style="background:#fff;color:var(--text)"><div class="mu">${[favNext.v, 0, favNext.h].map(id => id ? `<div>${logo(id, 'h')}<div class="nm">${esc(T[id].city)}</div><small style="color:var(--mute)">${rec(T[id])} · ${ord(place(T[id]))} ${T[id].div}</small></div>` : '<div class="at" style="color:var(--mute)">@</div>').join('')}</div><div class="wp" style="margin-top:12px"><i style="width:${Math.round(100 - wp(favNext) * 100)}%"></i></div><div class="wpt"><span>${T[favNext.v].code} ${Math.round(100 - wp(favNext) * 100)}% to win</span><span>${T[favNext.h].code} ${Math.round(wp(favNext) * 100)}%</span></div></div><div class="tip">Last night: ${lastTxt()}</div>`) + sec('Tonight around the league', 'All scores', today.map(g => game(g)).join('')) + sec(`${FAV.div} race`, 'Standings', race(FAV.div, true)) + sec('Headlines', 'echl.com', links(0, 2)) + foot]]],
+  ['D', 'By the numbers', 'The 538 direction: fewer pictures, a handful of numbers that tell you where things stand.', [
+    ['D1', 'Playoff chances lead', () => head() + `<div class="ph1">Where things stand</div><div class="sub">${fmtD(D.asOf)} · playoff chances update every morning</div>` + sec(`${FAV.div} · chance of making the playoffs`, 'All divisions', race(FAV.div, true), 'style="margin-top:0"') + sec('Tonight · who is favoured', 'All scores', today.map(g => game(g, 1)).join('')) + sec('Points leaders', 'All stats', leaders(4, D.skaters, 1)) + sec('Headlines', 'echl.com', links(0, 2)) + foot],
+    ['D2', 'Three numbers up top', () => { const b = byPct(all)[0], s = D.skaters[0]; return head() + `<div class="ph1">Today in the ECHL</div><div class="sub">${fmtD(D.asOf)}</div><div class="num3"><div class="nc"><div class="k">Hottest team</div><b>${parseInt(b.strk)}</b><small>wins in a row<br>${esc(b.city)}</small></div><div class="nc"><div class="k">Top scorer</div><b>${s.pts}</b><small>points<br>${esc(short(s.name))}</small></div><div class="nc"><div class="k">${FAV.code} playoffs</div><b>${pctTxt(FAV.odds)}</b><small>chance to<br>make it</small></div></div>` + sec('Tonight · who is favoured', 'All scores', today.map(g => game(g, 1)).join('')) + sec('Division leaders', 'Standings', divLeaders()) + myBar() + sec('Headlines', 'echl.com', links(0, 2)) + foot; }]]],
+  ['E', 'Game night', 'The scoreboard is the home page, kept short, with the league context below it.', [
+    ['E1', 'Game tiles', () => head() + `<div class="ph1">Tonight</div><div class="sub">${today.length} games · ${fmtD(D.asOf)}</div><div class="tiles2">${today.map(gtile).join('')}${gtile(favLast)}</div>` + myBar() + sec('Last night', 'All 8 finals', yday.filter(g => !isFav(g)).slice(0, 3).map(g => game(g)).join('')) + sec('Division leaders', 'Standings', divLeaders()) + sec('Headlines', 'echl.com', links(0, 2)) + foot],
+    ['E2', 'Yesterday · Today · Tomorrow', st => { const d = st.d || 'today', l = { yday, today, tmrw }[d]; return head() + `<div class="tabs">${[['yday', 'Yesterday'], ['today', 'Today'], ['tmrw', 'Tomorrow']].map(([k, n]) => `<button data-a="d:${k}" class="${k === d ? 'on' : ''}">${n}</button>`).join('')}</div>` + sec(`${l.length} games`, '', l.slice().sort((a, b) => isFav(b) - isFav(a)).map(g => game(g)).join('')) + sec(`${FAV.div} race`, 'Standings', race(FAV.div)) + sec('Headlines', 'echl.com', links(0, 2)) + foot; }]]]
+];
+
+const AFF = { TOL: 'NHL Detroit · AHL Grand Rapids', SC: 'NHL Washington · AHL Hershey', REA: 'NHL Philadelphia · AHL Lehigh Valley' };
+const age = b => Math.floor((new Date(D.asOf) - new Date(b)) / 31557600000);
+const S = {
+  player(st, v) {
+    const c = D.cards[st.i || 0], p = c.p, t = T[p.team], b = c.bio, n = D.poolSize;
+    const chips = [c.ranks.pts <= 50 && `${ord(c.ranks.pts)} in the league in points`, c.ranks.g <= 50 && `${ord(c.ranks.g)} in goals`, c.ranks.team && `${ord(c.ranks.team)} on the team in points`, p.pm >= 15 && `+${p.pm} when he's on the ice`].filter(Boolean);
+    const top = x => x >= 50 ? `Top ${Math.max(1, 100 - x)}%` : `Bottom ${Math.max(1, x)}%`, rk = x => `${ord(Math.round((100 - x) / 100 * (n - 1)) + 1)} of ${n}`, wd = x => x >= 95 ? 'Elite' : x >= 80 ? 'Great' : x >= 60 ? 'Above average' : x >= 40 ? 'Average' : x >= 20 ? 'Below average' : 'Low';
+    const pill = (x, s) => `<span class="pill" style="background:${heat(x)};color:${ink(x)}">${s}</span>`;
+    const row = m => v === 'word' ? `<div class="hrow"><div class="l">${m.label}<div style="color:var(--mute);font-size:11px;font-weight:500">${m.val}</div></div><div>${pill(m.pct, wd(m.pct))}</div></div>`
+      : `<div class="hrow"><div class="l">${m.label}</div><div class="val">${m.val}</div><div class="hbw"><div class="hb"></div><div class="mk" style="left:${Math.min(97, Math.max(3, m.pct))}%;background:${heat(m.pct)}"></div></div><div class="say"><span>${pill(m.pct, (v === 'top' ? top(m.pct) + ' of' : rk(m.pct)) + ' forwards')}</span></div></div>`;
+    return `<div class="ui">${head()}<div class="pick">${D.cards.map((x, i) => `<button data-a="i:${i}" class="${i === (st.i || 0) ? 'on' : ''}">${['Star', 'Average', 'Depth'][i]}: ${esc(x.p.name.split(' ').pop())}</button>`).join('')}</div>
+    <div class="pl" style="align-items:flex-start">${face(p.id, 'xl')}<div><div class="nm">${esc(p.name)} <span style="color:var(--mute);font-weight:600">#${b.num}</span></div><div class="mt">${logo(t.id, 's')} ${esc(t.name)} · Forward</div>
+      <div class="bio">${b.ht} · ${b.wt} lb · Shoots ${b.shoots}<br>Born ${new Date(b.born + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} (${age(b.born)}) · ${esc(b.from)}</div>${AFF[t.code] ? `<span class="aff">${AFF[t.code]}</span>` : ''}</div></div>
+    <div class="sec">${chips.length ? `<div class="chips">${chips.map(x => `<span class="chip">${x}</span>`).join('')}</div>` : ''}<div class="tiles five">${[['GP', p.gp], ['G', p.g], ['A', p.a], ['PTS', p.pts], ['+/-', (p.pm > 0 ? '+' : '') + p.pm], ['PIM', p.pim], ['PPG', p.ppg], ['SHG', p.shg], ['Shots', p.s], ['S%', p.s ? (100 * p.g / p.s).toFixed(1) : '–']].map(([k, x]) => `<div class="tile"><b>${x}</b><span>${k}</span></div>`).join('')}</div></div>
+    <div class="sec"><h4>How good is he?</h4><div class="sub">Compared with ${n} ECHL forwards who have played 10+ games.</div>${c.pct.map(row).join('')}
+      ${v === 'word' ? '' : `<div class="scale"><span>◀ Worst in the league</span><span>Average</span><span>Best ▶</span></div>`}<div class="tip"><a>What do these stats mean?</a></div></div>
+    <div class="foot">Career table, game log and (later) the journey map continue below</div></div>`;
+  },
+  odds(st) {
+    const sc = st.sc || 'div', d = st.d || FAV.div, cf = st.cf || FAV.conf;
+    const list = sc === 'div' ? divTeams(d) : (sc === 'conf' ? all.filter(t => t.conf === cf) : all).slice().sort((a, b) => b.odds - a.odds || b.pct - a.pct);
+    const sub = sc === 'div' ? `<div class="pick" style="padding-top:0">${DIVS.map(x => `<button data-a="d:${x}" class="${x === d ? 'on' : ''}">${x}</button>`).join('')}</div>` : sc === 'conf' ? `<div class="pick" style="padding-top:0">${['Eastern', 'Western'].map(x => `<button data-a="cf:${x}" class="${x === cf ? 'on' : ''}">${x}</button>`).join('')}</div>` : '';
+    return `<div class="ui">${head()}<div class="ph1">Playoff chances</div><div class="sub">How likely each team is to make the Kelly Cup Playoffs.</div>
+    <div class="bar2"><div class="seg">${[['div', 'Division'], ['conf', 'Conference'], ['lg', 'League']].map(([k, n]) => `<button data-a="sc:${k}" class="${k === sc ? 'on' : ''}">${n}</button>`).join('')}</div></div>${sub}
+    <div class="sec" style="margin-top:0"><table class="t"><tr><th>Team</th><th>Record</th><th>PTS</th><th>Chance</th></tr>${list.map((t, i) => `<tr class="${t.id === D.fav ? 'me' : ''} ${sc === 'div' && i === 4 ? 'cut' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${rec(t)}</td><td class="k">${t.pts}</td><td>${od(t.odds)}</td></tr>`).join('')}</table>
+    <div class="tip">${sc === 'div' ? 'Dashed line: the top four in each division qualify. ' : ''}A fan-built estimate from every result so far. <a>How this works</a></div></div><div class="foot"></div></div>`;
+  },
+  bubble(st) {
+    const cf = st.cf || FAV.conf, l = all.filter(t => t.conf === cf).sort((a, b) => b.odds - a.odds);
+    const grp = (cls, title, f) => { const x = l.filter(f); return x.length ? `<div class="grp ${cls}">${title} · ${x.length} teams</div>` + x.map(t => `<div class="ld" style="padding:7px 12px">${logo(t.id)}<div class="nm">${esc(t.city)}${t.id === D.fav ? ' ★' : ''}<small>${ord(place(t))} in the ${t.div} · ${rec(t)}</small></div>${od(t.odds)}</div>`).join('') : ''; };
+    return `<div class="ui">${head()}<div class="ph1">Playoff picture</div><div class="sub">Who's in, who's fighting, who needs help.</div><div class="pick" style="padding-top:0">${['Eastern', 'Western'].map(x => `<button data-a="cf:${x}" class="${x === cf ? 'on' : ''}">${x} Conference</button>`).join('')}</div>
+    <div class="sec" style="margin-top:0">${grp('in', 'Looking safe', t => t.odds >= .9)}${grp('bub', 'On the bubble', t => t.odds < .9 && t.odds >= .25)}${grp('out', 'Long shot', t => t.odds < .25)}<div class="tip">Eight teams from each conference make it: the top four in each division.</div></div><div class="foot"></div></div>`;
+  },
+  bars(st) {
+    const cf = st.cf || FAV.conf;
+    return `<div class="ui">${head()}<div class="ph1">Playoff chances</div><div class="sub">Longer and greener is better.</div><div class="pick" style="padding-top:0">${['Eastern', 'Western'].map(x => `<button data-a="cf:${x}" class="${x === cf ? 'on' : ''}">${x} Conference</button>`).join('')}</div>
+    ${DIVS.filter(d => divTeams(d)[0].conf === cf).map(d => `<div class="sec"><h4>${d} Division</h4>${divTeams(d).map((t, i) => `${i === 4 ? '<div class="cutrow">Playoff line</div>' : ''}<div class="brow ${t.id === D.fav ? 'me' : ''}"><div class="n">${logo(t.id, 's')}${esc(t.city)}</div><div class="b"><i style="width:${Math.max(2, t.odds * 100)}%;background:${heat(t.odds * 100)}"></i></div><b>${pctTxt(t.odds)}</b></div>`).join('')}<div style="height:8px"></div></div>`).join('')}<div class="foot">Teams are in standings order; the bar is their chance of finishing above the line</div></div>`;
+  },
+  pace(st) {
+    const t = T[st.team || D.fav], pts = D.pace[t.id], n = pts.length - 1, dv = divTeams(t.div), cut = dv[3], cutEnd = cut.pct * 2 * G, proj = pts[n] / n * G, gap = Math.round(pts[n] - cut.pct * 2 * n);
+    const W = 340, H = 200, L = 30, R = 12, Tp = 14, B = 26, max = 130, x = g => L + (W - L - R) * g / G, y = p => H - B - (H - Tp - B) * p / max;
+    const above = proj >= cutEnd, col = above ? '#1a7f4b' : '#b3261e';
+    return `<div class="ui">${head()}<div class="bar2"><b>Playoff pace</b><select class="sel" data-c="team">${DIVS.map(d => `<optgroup label="${d}">${divTeams(d).map(x => `<option value="${x.id}" ${x.id === t.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+    <div class="sec" style="margin-top:0"><div class="big">${esc(t.city)}: on pace for ${Math.round(proj)} points</div><div class="sub">${gap === 0 ? 'Right on the playoff line' : `<b style="color:${gap > 0 ? '#1a7f4b' : '#b3261e'}">${Math.abs(gap)} points ${gap > 0 ? 'above' : 'below'}</b> the playoff line`} with ${G - n} games left.</div>
+    <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by game against the playoff line">
+      ${[0, 40, 80, 120].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ec"/><text x="${L - 5}" y="${y(v) + 3}" font-size="9" text-anchor="end" fill="#5a6474">${v}</text>`).join('')}
+      <line x1="${x(0)}" y1="${y(0)}" x2="${x(G)}" y2="${y(cutEnd)}" stroke="#141a24" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="${x(n)}" y1="${y(pts[n])}" x2="${x(G)}" y2="${y(proj)}" stroke="${col}" stroke-width="2" stroke-dasharray="2 4"/>
+      <polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ')}"/>
+      <circle class="dotc" cx="${x(n)}" cy="${y(pts[n])}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/>
+      <text x="${x(G)}" y="${y(proj) + (above ? -6 : 14)}" font-size="10" font-weight="700" text-anchor="end" fill="${col}">${t.code} pace: ${Math.round(proj)}</text>
+      <text x="${x(above ? 44 : 40)}" y="${y(cut.pct * 2 * (above ? 44 : 40)) + (above ? 22 : -12)}" font-size="10" font-weight="700" text-anchor="${above ? 'start' : 'end'}" fill="#141a24">Playoff line: ~${Math.round(cutEnd)}</text>
+      <text x="${x(0)}" y="${H - 8}" font-size="9" fill="#5a6474">Game 1</text><text x="${x(n)}" y="${H - 8}" font-size="9" text-anchor="middle" fill="#5a6474">Now</text><text x="${x(G)}" y="${H - 8}" font-size="9" text-anchor="end" fill="#5a6474">Game 72</text></svg></div></div>
+    <div class="how"><b>How do teams make the playoffs?</b>It's about points, not just wins: 2 for a win, 1 for losing in overtime or a shootout, 0 for a regulation loss. The top four teams in each division get in — so a team in a weak division can qualify with fewer points than a team that misses out in a strong one. The dashed line is the pace of the 4th-place team in the ${t.div} (${esc(cut.city)}, right now).</div>
+    <div class="sec"><h4>${t.div} Division</h4><table class="t"><tr><th>Team</th><th>PTS</th><th>Pace</th><th>vs. line</th></tr>${dv.map((x, i) => { const d = Math.round(x.pts - cut.pct * 2 * x.gp); return `<tr class="${x.id === t.id ? 'me' : ''} ${i === 4 ? 'cut' : ''}"><td class="n"><i>${i + 1}</i>${logo(x.id, 's')}${esc(x.city)}${x.id === D.fav ? ' ★' : ''}</td><td class="k">${x.pts}</td><td>${Math.round(x.pct * 2 * G)}</td><td style="color:${d > 0 ? '#1a7f4b' : d < 0 ? '#b3261e' : 'inherit'};font-weight:700">${d > 0 ? '+' : ''}${d}</td></tr>`; }).join('')}</table></div><div class="foot"></div></div>`;
+  },
+  standings(st) {
+    const v = st.v || 'div', hdr = `<tr><th>Team</th><th>GP</th><th>W</th><th>L</th><th>OTL</th><th>PTS</th></tr>`;
+    const row = (t, i, cut) => `<tr class="${t.id === D.fav ? 'me' : ''} ${cut ? 'cut' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${t.gp}</td><td>${t.w}</td><td>${t.l}</td><td>${t.otl}</td><td class="k">${t.pts}</td></tr>`;
+    const tbl = (title, l, cutAt) => `<div class="sec"><h4>${title}</h4><table class="t">${hdr}${l.map((t, i) => row(t, i, i === cutAt)).join('')}</table></div>`;
+    const body = v === 'div' ? [FAV.div, ...DIVS.filter(d => d !== FAV.div)].map(d => tbl(d + ' Division', divTeams(d), 4)).join('') : v === 'conf' ? [FAV.conf, FAV.conf === 'Western' ? 'Eastern' : 'Western'].map(c => tbl(c + ' Conference', byPct(all.filter(t => t.conf === c)))).join('') : tbl('ECHL · all 30 teams', byPct(all));
+    return `<div class="ui">${head()}<div class="ph1">Standings</div><div class="bar2" style="padding-top:4px"><div class="seg">${[['div', 'Division'], ['conf', 'Conference'], ['lg', 'League']].map(([k, n]) => `<button data-a="v:${k}" class="${k === v ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <div style="margin-top:-10px">${body}</div><div class="tip" style="border:0">${v === 'div' ? 'Your division is first. Dashed line = playoff cut. ' : ''}★ = your team. Sorted by points.</div><div class="foot"></div></div>`;
+  },
+  stats(st) {
+    const tab = st.tab || 'sk', pg = st.mode === 'pg', adv = st.adv, f = (v, p) => pg ? (v / p.gp).toFixed(2) : v;
+    let h, rows, note;
+    if (tab === 'sk') { h = `<th>Player</th><th>GP</th><th>G</th><th>A</th><th class="sorted">PTS ▾</th><th>+/-</th>${adv ? '<th>PIM</th><th>PPG</th><th>SHG</th><th>S</th><th>S%</th>' : ''}`; rows = D.skaters.slice(0, 20).map((p, i) => `<tr><td class="n"><i>${i + 1}</i>${logo(p.team, 's')}<span>${esc(short(p.name))} <small>${p.pos}</small></span></td><td>${p.gp}</td><td>${f(p.g, p)}</td><td>${f(p.a, p)}</td><td class="k">${f(p.pts, p)}</td><td>${p.pm > 0 ? '+' : ''}${p.pm}</td>${adv ? `<td>${f(p.pim, p)}</td><td>${p.ppg}</td><td>${p.shg}</td><td>${f(p.s, p)}</td><td>${p.s ? (100 * p.g / p.s).toFixed(1) : '–'}</td>` : ''}</tr>`); note = `Top 20 of ${D.nSkaters} skaters`; }
+    else if (tab === 'go') { h = `<th>Goalie</th><th>GP</th><th>W</th><th class="sorted">GAA ▴</th><th>SV%</th>${adv ? '<th>L</th><th>SO</th>' : ''}`; rows = D.goalies.map((p, i) => `<tr><td class="n"><i>${i + 1}</i>${logo(p.team, 's')}<span>${esc(short(p.name))}</span></td><td>${p.gp}</td><td>${p.w}</td><td class="k">${p.gaa}</td><td>${p.sv.replace(/^0/, '')}</td>${adv ? `<td>${p.l}</td><td>${p.so}</td>` : ''}</tr>`); note = 'Goalies with enough games to qualify'; }
+    else { h = `<th>Team</th><th>GP</th><th>GF</th><th>GA</th><th class="sorted">Diff ▾</th>${adv ? '<th>PP%</th><th>PK%</th><th>PTS</th>' : ''}`; rows = all.slice().sort((a, b) => (b.gf - b.ga) - (a.gf - a.ga)).map((t, i) => `<tr class="${t.id === D.fav ? 'me' : ''}"><td class="n"><i>${i + 1}</i>${logo(t.id, 's')}${esc(t.city)}${t.id === D.fav ? ' ★' : ''}</td><td>${t.gp}</td><td>${pg ? (t.gf / t.gp).toFixed(2) : t.gf}</td><td>${pg ? (t.ga / t.gp).toFixed(2) : t.ga}</td><td class="k">${pg ? ((t.gf - t.ga) / t.gp).toFixed(2) : (t.gf - t.ga > 0 ? '+' : '') + (t.gf - t.ga)}</td>${adv ? `<td>${t.pp}</td><td>${t.pk}</td><td>${t.pts}</td>` : ''}</tr>`); note = 'All 30 teams'; }
+    return `<div class="ui">${head()}<div class="ph1">Stats</div><div class="tabs" style="margin-top:6px">${[['sk', 'Skaters'], ['go', 'Goalies'], ['tm', 'Teams']].map(([k, n]) => `<button data-a="tab:${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="bar2">${tab === 'go' ? '<span></span>' : `<div class="seg"><button data-a="mode:tot" class="${pg ? '' : 'on'}">Totals</button><button data-a="mode:pg" class="${pg ? 'on' : ''}">Per game</button></div>`}<div class="seg"><button data-a="adv:" class="${adv ? '' : 'on'}">Basic</button><button data-a="adv:1" class="${adv ? 'on' : ''}">Advanced</button></div></div>
+    <div class="sec" style="margin-top:0"><div class="${adv ? 'tscroll' : ''}"><table class="t"><tr>${h}</tr>${rows.join('')}</table></div><div class="tip">Tap a name for the player's page. Tap a column heading to sort; hold it for a definition.</div></div><div class="foot">${note}</div></div>`;
+  }
+};
+
+/* mount: real layer + auto-made wireframe copy, wiped by a slider */
+const stacks = [];
+function wireOf(real) {
+  const w = real.cloneNode(true);
+  w.querySelectorAll('img').forEach(i => { const s = document.createElement('span'); s.className = i.className + ' ph'; i.replaceWith(s); });
+  w.querySelectorAll('[style*="background-image"]').forEach(e => e.style.backgroundImage = 'none');
+  const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.trim() && !tw.currentNode.parentNode.closest('svg,select')) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const s = document.createElement('span'); s.className = 'wt'; n.replaceWith(s); s.appendChild(n); });
+  return w;
+}
+function mount(ph, render, barHtml) {
+  const st = {};
+  ph.innerHTML = `<div class="scr"><div class="stack" data-x="0"><div class="real"></div><div class="wire" aria-hidden="true"></div><div class="edge"></div></div></div>${barHtml}`;
+  const stack = ph.querySelector('.stack'), real = ph.querySelector('.real'), wire = ph.querySelector('.wire');
+  const draw = () => { real.innerHTML = render(st); wire.replaceChildren(...wireOf(real).childNodes); };
+  real.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const i = b.dataset.a.indexOf(':'), k = b.dataset.a.slice(0, i), v = b.dataset.a.slice(i + 1); st[k] = /^\d+$/.test(v) && k === 'i' ? +v : v; draw(); });
+  real.addEventListener('change', e => { const s = e.target.closest('[data-c]'); if (s) { st[s.dataset.c] = s.value; draw(); } });
+  draw();
+  const m = document.createElement('label'); m.className = 'mini'; m.innerHTML = 'Real <input type="range" min="0" max="100" value="0" aria-label="Wipe between real design and wireframe"> Wireframe';
+  ph.after(m); const inp = m.querySelector('input');
+  const set = v => { stack.style.setProperty('--x', v + '%'); stack.dataset.x = v; inp.value = v; };
+  inp.addEventListener('input', () => set(inp.value)); stacks.push(set);
+}
+const BAR = { player: '', odds: '', bubble: '', bars: '', pace: 'team', standings: 'standings', stats: 'stats' };
+document.querySelectorAll('.phone[data-m]').forEach(ph => { const k = ph.dataset.m, v = ph.dataset.v; mount(ph, st => S[k](st, v), bar5(BAR[k])); });
+document.getElementById('homes').innerHTML = HOMES.map(([k, name, why, vs]) => `<div class="crow"><h3>${k}. ${name}</h3><p>${why}</p><div class="opts">${vs.map(([id, n]) => `<div class="opt"><span class="tag">${id}</span><h3>${n}</h3><div class="phone" data-h="${id}"></div></div>`).join('')}</div></div>`).join('');
+HOMES.forEach(([, , , vs]) => vs.forEach(([id, , fn]) => mount(document.querySelector(`[data-h="${id}"]`), st => `<div class="ui">${fn(st)}</div>`, bar5('home'))));
+document.getElementById('gx').addEventListener('input', e => stacks.forEach(s => s(e.target.value)));
+document.getElementById('menuB').innerHTML = `<div class="topmenu"><span class="br"><span class="puck"></span><span>Hockey<b>Explorer</b></span></span>${['Scores', 'Schedule', 'Standings', 'Stats', 'Teams ▾', 'More ▾', 'News'].map((i, n) => `<span class="i ${n ? '' : 'on'} ${i === 'News' ? 'mv' : ''}">${i}</span>`).join('')}<span class="srch">⌕ Search players, teams</span></div>`;
+document.getElementById('barB').innerHTML = bar5('home');
+document.getElementById('barC').innerHTML = bar([['home', 'Home'], ['scores', 'Scores'], ['standings', 'Standings'], ['team', 'My team'], ['more', 'More']], 'home');
+</script>
+</body>
+</html>
