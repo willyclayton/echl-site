@@ -8,6 +8,12 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 
 | Date | What | Why |
 |---|---|---|
+| 2026-12-30 | Build the site now from what's decided; settle the theme in round 4. | So we can try it on our phones. |
+| 2026-12-30 | Homepage: scores on top (small, scrolling on their own), a smaller featured game with no photo, the playoff race, one big photo story. | H2 + H4 + H5 combined. |
+| 2026-12-30 | Player page: Top % with the rank; the number comes first ("1.34 points per game"); order is points, goals, assists per game. | Reads more naturally. |
+| 2026-12-30 | Playoff chance is an outlined number with no bar. No pace or "vs. line" columns in the table. | Bar plus percent says the same thing twice; A-2 was confusing. |
+| 2026-12-30 | Standings carry no playoff-chance card, and playoff chances is not a separate page behind a button. | "Navigation nightmare." |
+| 2026-12-30 | Phone bar is team-first (Home, Scores, Standings, Stats, My team), five icons at most. How to reach players is still open. | Everyone comes for their team. Replaces "Search players" in the bar. |
 | 2026-12-30 | Homepage is A1: featured game, scores, your team, stories, leaders. | Unanimous; big-league feel with your team still visible. |
 | 2026-12-30 | Player page: "Top 3%" wording, no bubbles or stat boxes, darker scale with a black caret, fun facts at the bottom. | Simpler and easier to read. |
 | 2026-12-30 | Playoff chances is the simple table (version A); the pace chart opens on a tap; no explainer box; calmer colours; linked from standings. | More is not better. |
@@ -25,33 +31,26 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 | 2026-12-30 | Track what each of us ships in `CHANGELOG.csv`. | So we both know what the other pushed. |
 | 2026-12-30 | No design changes until we've reviewed the research together. | Avoid redesigning on a hunch. |
 
-The top five rows are from round 2 (notes in [meetings/12-30-v3-meeting](meetings/12-30-v3-meeting/README.md)); the next eight are from round 1 (notes in [meetings/12-30-v2-meeting](meetings/12-30-v2-meeting/README.md)).
+The top six rows are from round 3 (notes in [meetings/12-30-v4-meeting](meetings/12-30-v4-meeting/README.md)); the next five are from round 2 (notes in [meetings/12-30-v3-meeting](meetings/12-30-v3-meeting/README.md)); the next eight are from round 1 (notes in [meetings/12-30-v2-meeting](meetings/12-30-v2-meeting/README.md)).
 
 ## Next up
 
 ✅ = decided and ready to build. Delete an item once it ships.
 
-Ready to build:
+Waiting on [round 4](meetings/12-30-v4-meeting/README.md) ([mock-ups](meetings/12-30-v4-meeting/mockups.html)):
 
-- [x] ✅ Move News to the end of the menu
-- [x] ✅ Stats table: five columns, Basic / Advanced swap, three tabs, no score strip
-- [x] ✅ Standings: mark your team, no score strip, link to playoff chances
-- [x] ✅ Highlight the favourite team everywhere it appears
-- [x] ✅ Make every player name a link to his page
-
-Waiting on [round 3](meetings/12-30-v3-meeting/README.md) ([mock-ups](meetings/12-30-v3-meeting/mockups.html)):
-
-- [ ] Homepage — pick one of the five takes on A1
-- [ ] Player page — pick P1, P2 or P3
-- [ ] Playoff chances — pick A-1, A-2 or A-3
-- [ ] Phone bar — confirm Players replaces My team
+- [ ] Theme — Today, Broadcast, Press Box or Heritage (or a mix)
+- [ ] Menu — how to reach players with five icons (M1, M2 or M3)
+- [ ] Where playoff chances live (now a tab on Standings — Claude's choice, to confirm)
+- [ ] Player page — the right-hand side (Top % and rank) still feels heavy
+- [ ] Phone feedback on the rebuilt site
 
 Later:
 
 - [ ] Show NHL / AHL affiliation
 - [ ] Player journey map on the player page (from Will's hockey map project)
 - [ ] Atlanta Gladiators Easter eggs
-- [ ] Check the ECHL's playoff rules before showing odds to anyone
+- [ ] Check the ECHL's playoff rules — the live playoff chances assume the top four per division
 - [ ] Test the playoff odds against past seasons
 - [ ] Ask a team for its fan profile, to settle whether the audience skews older
 
