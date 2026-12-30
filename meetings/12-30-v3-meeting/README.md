@@ -19,7 +19,7 @@
 
 ## Design review and polish pass
 
-After the first draft, an independent design review (a second Claude acting as a UI designer, shown only the screens) listed 35 changes. Most are now applied across every mock-up:
+After the first draft, an independent design review (a second Claude acting as a UI designer, shown only the screens) listed 35 changes. Most are applied across every mock-up:
 
 - Lighter page background, softer cards with a slight shadow, and one consistent set of text sizes.
 - Featured game: deeper navy, bigger logos, the start time in the middle instead of "@", one red rule underneath.
@@ -31,6 +31,18 @@ After the first draft, an independent design review (a second Claude acting as a
 - Red is now used only for the brand accent, the playoff line and the active tab.
 
 Not applied, because they conflict with what we decided: removing the ★ beside your team, and replacing the amber middle of the scale with grey.
+
+### Second pass: app UI basics
+
+Two more reviewers checked the mock-ups against standard app guidelines (Apple, Google's Material Design, and the WCAG accessibility rules — partly confirmed by search, partly from memory). Applied:
+
+- **Text:** seven sizes only, nothing under 11px, small grey text darkened so it passes the contrast rule, one letter-spacing for all capital labels.
+- **Spacing:** everything on a 4 / 8 / 12 / 16 grid, with one 16px gutter inside every card.
+- **Toggles:** 40px tall and full width. Filter pills are 36px. Tabs are 48px. Rule of thumb: tabs change what the page lists, toggles switch views of the same list, pills filter.
+- **Tap targets:** header buttons, section links and table rows are now at least 44px.
+- **Corners:** four radii only (4, 8, 12, round); cards are 12.
+- **Tables:** 44px rows, 48px where a row opens; team names no longer cut off.
+- **Feedback:** pressed and keyboard-focus states added; the score strip snaps as you swipe.
 
 **The reviewer's picks** (one outside opinion, not a decision): homepage **H2**, player page **P1**, playoff table **A-1**, and **My team in the phone bar** with search up top.
 

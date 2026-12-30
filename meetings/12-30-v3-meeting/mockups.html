@@ -397,6 +397,81 @@ td.exp{background:#f7f9fc;box-shadow:inset 3px 0 0 #002d72;height:auto}
 .wire .t tr.cut td{background-image:linear-gradient(90deg,#9aa2af 0 6px,transparent 6px 10px)!important}
 .wire td.exp,.wire tr.open td,.wire .gchip.mine,.wire .t th{background-color:#fff!important}
 .wire .chipsr{-webkit-mask-image:none;mask-image:none}
+/* ---------- app UI pass: type scale, 4/8 spacing, controls, radii, touch ---------- */
+.scr{--r-xs:4px;--r-sm:8px;--r-md:12px;--ctl:#8892a2;--press:#eef2fa;--ease:150ms cubic-bezier(.2,0,0,1)}
+.ui{font-size:13px;line-height:18px}
+.ui button,.ui a,.ui [data-a],.bn span,.hd .ic,.hd .me{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ui :focus-visible{outline:2px solid #002d72;outline-offset:2px}.hd :focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){.ui *{transition:none!important}}
+/* cards, radii */
+.sec,.lnk2{border-radius:var(--r-md)}.th .im,.od.navy{border-radius:var(--r-sm)}
+.sec>h4{padding:0 0 0 16px;min-height:44px;align-items:center}
+.sec>h4 a{min-height:44px;padding:0 12px 0 12px;align-self:stretch}
+.ph1{padding:20px 16px 4px;line-height:28px}
+.sub{padding:0 16px 12px;line-height:18px}
+.sec .sub,.tip,.foot,.bio{font-size:12px;line-height:16px}
+.sec .sub{padding:12px 16px}.tip{padding:12px 16px}.foot{color:#5a6474}
+/* header, bottom bar */
+.hd{padding:6px 8px 6px 16px;gap:4px;min-height:56px}
+.hd .ic,.hd .me{width:44px;height:44px;border:0;border-radius:var(--r-sm);background:rgba(255,255,255,.1)}
+.hd .ic svg{width:22px;height:22px}.hd .me .lg{width:26px;height:26px}
+.bn span{min-height:56px;gap:4px;font-size:11px;transition:color var(--ease)}.bn.five span{font-size:11px}
+.bn svg,.bn .lg{width:24px;height:24px}.bn .lg{padding:0;background:none;border-radius:0}
+.bn svg{stroke-width:1.75}.bn .on svg{stroke-width:2}.bn span:active{background:#f2f4f7}
+/* controls: tabs change the list, segmented = views of one list, pills = filter */
+.tabs button{height:48px;padding:0 4px}
+.bar2{display:flex;padding:12px 16px;gap:8px}
+.seg{display:flex;flex:1;border:1px solid var(--ctl);border-radius:var(--r-sm);overflow:hidden}
+.seg button{flex:1;height:40px;padding:0 10px;font:600 13px Inter,system-ui,sans-serif;color:#4a5567;transition:background-color var(--ease),color var(--ease)}
+.seg button+button{border-left:1px solid #cfd5df}
+.seg button.on{background:#002d72;color:#fff;border-left-color:#002d72}
+.seg button:not(.on):active,.pick button:active{background:#e6e9ee}
+.pick{gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}.pick.sub2{padding-top:0}
+.pick button{flex:none;height:36px;padding:0 12px;border:1px solid var(--ctl);border-radius:999px;font:600 12px Inter,system-ui,sans-serif;color:#4a5567;position:relative;transition:background-color var(--ease),border-color var(--ease)}
+.pick button::after{content:"";position:absolute;inset:-4px 0}
+.pick button.on{background:#eef2fa;color:#002d72;border-color:#002d72;box-shadow:inset 0 0 0 1px #002d72;font-weight:700}
+/* caps labels: one size, one tracking */
+.hero .when,.gchip .s,.mybar .kk,.dl .k,.story .cap small,.t th,.exp .three span,.sline span,.scale,.grp,.cutrow,.nc .k{font-size:11px;line-height:16px;letter-spacing:.06em}
+.hero .mid span,.t td.n small{font-size:11px;line-height:16px;letter-spacing:0}
+.hero .mu small,.dl small,.ld .nm small{font-size:12px;line-height:16px}
+.th small,.hl small{font-size:12px;line-height:16px;color:#667085}
+.ld .rk,.t td.z,.t td.n small,.pl .nm span{color:#667085!important}
+.t td.n i,.ld .rk,.hero .mid b,.sline b{font-variant-numeric:tabular-nums}
+/* hero */
+.hero{padding:16px 16px 16px}.hero .mu .nm{line-height:20px;min-height:40px;margin-top:8px}
+/* score strip */
+.chipsr{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.gchip{padding:8px 12px;scroll-snap-align:start}.gchip:active,.mybar:active,.lnk2:active,.ld:active,.th:active{background:#f7f8fa}
+/* lists */
+.mybar{padding:12px 16px}.mybar .go,td.cvc{color:#667085}
+.grid2>div{padding:12px 16px}
+.ld{padding:8px 16px;min-height:56px}
+.th,.hl,.fact,.lnk2{font-size:14px;line-height:20px}
+.th,.hl{padding:12px 16px}.fact{padding:12px 16px}.lnk2{padding:12px 16px}
+.story .cap{padding:40px 16px 12px;line-height:22px}
+/* tables */
+.t th,.t td{height:44px}.t th{height:32px}tr.tap td{height:48px}tr.tap:active td{background:var(--press)}
+.t th:first-child,.t td:first-child{padding-left:16px}.t th:last-child,.t td:last-child{padding-right:16px}
+td.cvc{padding:0 10px 0 0!important}td.cvc svg{width:16px;height:16px;transition:transform var(--ease)}
+table.fx td.n{white-space:normal;text-overflow:clip;line-height:16px}
+table.po th:nth-child(2){width:62px}table.po th:nth-child(3){width:34px}table.po th:nth-child(4){width:80px}table.po th:last-child{width:28px}
+table.po .cb u{width:24px}table.po td.n .lg{width:20px;height:20px;margin-right:6px}
+table.po td.n,table.po5 td.n{font-size:13px}
+table.st5 th:nth-child(n+2){width:31px}table.st5 th:last-child{width:50px}
+table.sx td.n{white-space:nowrap;text-overflow:ellipsis}
+.exp .three{padding:16px 8px 8px}
+/* player */
+.pl{padding:16px}.pl .mt{line-height:18px}.aff{padding:4px 8px;border-radius:var(--r-xs)}
+.sline{padding:16px 8px}
+.cr{grid-template-columns:1fr 56px 88px;padding:12px 16px 16px}.cr .tp{white-space:nowrap}
+.cr.one{grid-template-columns:112px 1fr 36px 76px;padding:12px 16px}.cr.one .l{font-size:13px}
+.gb{margin-top:12px}.scale{padding:8px 16px 12px}
+.wire .hd .ic,.wire .hd .me{background:#c9ced8!important}
+table.po th:nth-child(2){width:72px}table.po th:nth-child(3){width:36px}table.po th:nth-child(4){width:84px}
+table.po td:nth-child(2){letter-spacing:-.02em}
+table.sx th:nth-child(n+2){width:30px}table.sx th:last-child{width:50px}table.sx td.n small{display:none}
+table.po th:nth-child(2){width:64px}table.po th:nth-child(4){width:80px}
+table.po td.n{white-space:nowrap;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -472,7 +547,7 @@ const D = window.DATA, T = D.teams, FAV = T[D.fav], G = 72;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const logo = (id, c = '') => `<img class="lg ${c}" src="https://assets.leaguestat.com/echl/logos/${id}.png" alt="">`;
 const face = (id, c = '') => `<img class="hs ${c}" src="https://assets.leaguestat.com/echl/120x160/${id}.jpg" alt="" onerror="this.onerror=null;this.src=SIL">`;
-const CV = `<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`, CVD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+const CV = `<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`, CVD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
 const SIL = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#eef1f5"/><circle cx="20" cy="15" r="7" fill="#c5ccd8"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z" fill="#c5ccd8"/></svg>');
 const rec = t => `${t.w}-${t.l}-${t.otl}`;
 const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
@@ -496,7 +571,7 @@ const bar5 = on => bar(B5, on);
 function heat(p) { const a = [179, 38, 30], b = [232, 185, 35], c = [26, 127, 75], m = (x, y, t) => x.map((v, i) => Math.round(v + (y[i] - v) * t)); return `rgb(${p < 50 ? m(a, b, p / 50) : m(b, c, (p - 50) / 50)})`; }
 const ink = p => p > 28 && p < 68 ? '#3a2c00' : '#fff';
 const pctTxt = v => v > .99 ? '&gt;99%' : v < .01 ? '&lt;1%' : Math.round(v * 100) + '%';
-const od = (v, s = 'bar') => s === 'bar' ? `<span class="cb"><u><i class="${v < .5 ? 'lo' : ''}" style="width:${Math.max(3, v * 100)}%"></i></u><em>${pctTxt(v)}</em></span>` : s === 'tint' ? `<span class="od navy" style="background:rgba(0,45,114,${(.06 + v * .86).toFixed(2)});color:${v > .5 ? '#fff' : 'inherit'}">${pctTxt(v)}</span>` : `<b style="color:${v < .1 ? 'var(--mute)' : 'inherit'}">${pctTxt(v)}</b>`;
+const od = (v, s = 'bar') => s === 'bar' ? `<span class="cb"><u><i class="${v < .5 ? 'lo' : ''}" style="width:${Math.max(3, v * 100)}%"></i></u><em>${pctTxt(v)}</em></span>` : s === 'tint' ? `<span class="od navy" style="background:rgba(0,45,114,${(v > .7 ? .3 + v * .7 : .05 + v * .36).toFixed(2)});color:${v > .7 ? '#fff' : '#141a24'}">${pctTxt(v)}</span>` : `<b style="color:${v < .1 ? 'var(--mute)' : 'inherit'}">${pctTxt(v)}</b>`;
 const fmtD = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
 const byDate = d => D.games.filter(g => g.date === d);
@@ -549,14 +624,14 @@ function paceChart(t) {
   const pts = D.pace[t.id], n = pts.length - 1, cut = divTeams(t.div)[3], cutEnd = cut.pct * 2 * G, proj = pts[n] / n * G, above = proj >= cutEnd, col = '#002d72', halo = 'paint-order="stroke" stroke="#f7f9fc" stroke-width="3"';
   const W = 340, H = 170, L = 30, R = 12, Tp = 12, B = 24, max = 130, x = g => L + (W - L - R) * g / G, y = p => H - B - (H - Tp - B) * p / max;
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points by game against the playoff line">
-    ${[0, 40, 80, 120].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ec"/><text x="${L - 5}" y="${y(v) + 3}" font-size="9" text-anchor="end" fill="#5a6474">${v}</text>`).join('')}
+    ${[0, 40, 80, 120].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#edeff3"/><text x="${L - 5}" y="${y(v) + 3}" font-size="11" text-anchor="end" fill="#5a6474">${v}</text>`).join('')}
     <line x1="${x(0)}" y1="${y(0)}" x2="${x(G)}" y2="${y(cutEnd)}" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="6 4"/>
     <line x1="${x(n)}" y1="${y(pts[n])}" x2="${x(G)}" y2="${y(proj)}" stroke="${col}" stroke-width="2" stroke-dasharray="2 4" opacity=".7"/>
     <polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ')}"/>
     <circle class="dotc" cx="${x(n)}" cy="${y(pts[n])}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/>
     <text x="${x(G)}" y="${y(proj) + (above ? -6 : 14)}" font-size="10" font-weight="700" text-anchor="end" fill="${col}" ${halo}>${t.code} pace</text>
     <text x="${x(above ? 44 : 40)}" y="${y(cut.pct * 2 * (above ? 44 : 40)) + (above ? 22 : -12)}" font-size="10" font-weight="700" text-anchor="${above ? 'start' : 'end'}" fill="#c8102e" ${halo}>Playoff line</text>
-    <text x="${x(0)}" y="${H - 6}" font-size="9" fill="#5a6474">Game 1</text><text x="${x(n)}" y="${H - 6}" font-size="9" text-anchor="middle" fill="#5a6474">Now</text><text x="${x(G)}" y="${H - 6}" font-size="9" text-anchor="end" fill="#5a6474">Game 72</text></svg></div>`;
+    <text x="${x(0)}" y="${H - 6}" font-size="11" fill="#5a6474">Game 1</text><text x="${x(n)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="#5a6474">Now</text><text x="${x(G)}" y="${H - 6}" font-size="11" text-anchor="end" fill="#5a6474">Game 72</text></svg></div>`;
 }
 const sgn = d => d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '0', cls = d => d > 0 ? 'pos' : d < 0 ? 'neg' : '';
 const vsLine = t => Math.round(t.pts - divTeams(t.div)[3].pct * 2 * t.gp), paceOf = t => Math.round(t.pct * 2 * G);
@@ -579,7 +654,7 @@ const S = {
   odds(st, v) {
     const sc = st.sc || 'div', d = st.d || FAV.div, cf = st.cf || FAV.conf, cols = v === 'cols';
     const list = sc === 'div' ? divTeams(d) : (sc === 'conf' ? all.filter(t => t.conf === cf) : all).slice().sort((a, b) => b.odds - a.odds || b.pts - a.pts);
-    const sub = sc === 'div' ? `<div class="pick" style="padding-top:0">${DIVS.map(x => `<button data-a="d:${x}" class="${x === d ? 'on' : ''}">${x}</button>`).join('')}</div>` : sc === 'conf' ? `<div class="pick" style="padding-top:0">${['Eastern', 'Western'].map(x => `<button data-a="cf:${x}" class="${x === cf ? 'on' : ''}">${x}</button>`).join('')}</div>` : '';
+    const sub = sc === 'div' ? `<div class="pick sub2">${DIVS.map(x => `<button data-a="d:${x}" class="${x === d ? 'on' : ''}">${x}</button>`).join('')}</div>` : sc === 'conf' ? `<div class="pick sub2">${['Eastern', 'Western'].map(x => `<button data-a="cf:${x}" class="${x === cf ? 'on' : ''}">${x}</button>`).join('')}</div>` : '';
     const nc = cols ? 6 : 5;
     const row = (t, i) => { const o = st.open === t.id, dl = vsLine(t); return `<tr class="tap ${t.id === D.fav ? 'me' : ''} ${o ? 'open' : ''} ${sc === 'div' && i === 4 ? 'cut' : ''}" data-a="open:${t.id}"><td class="n">${logo(t.id, 's')}${esc(cols ? t.code : t.city)}${t.id === D.fav ? ' ★' : ''}</td>${cols ? `<td class="k">${t.pts}</td><td>${paceOf(t)}</td><td class="${cls(dl)}" style="font-weight:700">${sgn(dl)}</td><td>${od(t.odds, 'plain')}</td>` : `<td>${rec(t)}</td><td class="k">${t.pts}</td><td>${od(t.odds, v)}</td>`}<td class="cvc">${CVD}</td></tr>${o ? `<tr><td class="exp" colspan="${nc}"><div class="three"><div><b>${t.pts}</b><span>Points</span></div><div><b>${paceOf(t)}</b><span>On pace for</span></div><div><b class="${cls(dl)}">${sgn(dl)}</b><span>vs. playoff line</span></div></div>${paceChart(t)}</td></tr>` : ''}`; };
     return `<div class="ui">${head()}<div class="ph1">Playoff chances</div><div class="sub">How likely each team is to make the Kelly Cup Playoffs. Tap a team for its pace.</div>
