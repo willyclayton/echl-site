@@ -61,7 +61,8 @@ export async function load() {
   } catch (e) { console.warn('Mock-up is using sample data:', e.message); sample = true; d = fake(); }
   d.news = await news; d.sample = sample; d.today = today();
   d.team = Object.fromEntries(d.st.map(r => [r.team_id, r]));
-  for (const p of [...d.sk, ...d.gl]) p.tn = d.team[p.team_id]?.name || p.team_name || '';
+  for (const p of [...d.sk, ...d.gl]) { p.tn = d.team[p.team_id]?.name || p.team_name || ''; p.team_code ||= d.team[p.team_id]?.team_code || ''; }
+  for (const r of d.st) r.streak_wl = String(r.streak_wl || '').replace(/^(\d+)([A-Z]+)$/, '$2$1');
   const ord = (a, b) => num(b.points) - num(a.points) || num(b.percentage) - num(a.percentage);
   d.divs = [...new Set(d.st.map(r => r.divisname))].map(n => ({ n, short: n.replace(/ division/i, ''), rows: d.st.filter(r => r.divisname === n).sort(ord) }));
   d.dates = [...new Set(d.games.map(g => g.date))].sort();

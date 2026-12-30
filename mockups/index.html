@@ -31,7 +31,7 @@ const O = [
   ['Option 1: Game night', 'option-1-game-night.html', ['Giant featured game in team colours', 'Score cards in team colours', 'Day buttons above the scoreboard', 'One big number per stat leader', 'Dark arena look']],
   ['Option 2: Front page', 'option-2-front-page.html', ['Newspaper look and big headline', 'Lead story beside a box of scores', 'All standings in one compact row', 'Scoring race table', 'In-brief news list']],
   ['Option 3: My team', 'option-3-my-team.html', ['Team picker that recolours the page', 'Record, points and streak up top', 'Playoff race shown as bars', 'My team\'s week', 'Stat leader buttons with bars']],
-  ['Option 4: NHL.com style', 'option-4-nhl-style.html', ['Row of team logos at the very top', 'Score strip under the menu', 'Big photo story with headlines beside it', 'Swipeable highlights row', 'Dark stat leaders band with photos']],
+  ['Option 4: NHL.com style', 'option-4-nhl-style.html', ['Black menu with dark score strip', 'Big photo story with Top Stories beside it', 'Must Watch video row', 'Tall Spotlight photo cards', 'Columns of short news lists', 'Dark stat leader panel']],
 ];
 const m = document.getElementById('m'), o = document.getElementById('o'), c = document.getElementById('c');
 m.innerHTML = O.map(([t, f, l], i) => `<section><div class="top"><h2>${t}</h2><a href="${f}" target="_blank">Open full size</a></div><div class="v"><iframe src="${f}${location.search}" title="${t}"></iframe></div><fieldset aria-label="Features of ${t}">${l.map((x, j) => `<label><input type="checkbox" id="f${i}${j}" data-i="${i}" value="${x.replace(/"/g, '&quot;')}">${x}</label>`).join('')}</fieldset></section>`).join('');

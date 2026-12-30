@@ -20,6 +20,7 @@ header{display:flex;align-items:center;gap:28px;padding:14px max(4vw,16px)}
 .side h1{font-size:clamp(30px,5.6vw,78px)}.side p{font-weight:500;font-size:clamp(14px,1.5vw,18px)}
 .n{font-size:clamp(110px,21vw,300px);line-height:.76;font-weight:900}
 .mid{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#101418;padding:12px 26px 14px;text-align:center;font-weight:600;white-space:nowrap;border-radius:0 0 10px 10px;z-index:2}
+.ko{display:block;font:900 clamp(30px,5vw,64px)/1 "Big Shoulders Display",Impact,sans-serif;margin-top:4px}
 .cta{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#101418;font-weight:700;padding:13px 24px;border-radius:6px;white-space:nowrap}
 section{padding:clamp(30px,4vw,60px) max(4vw,16px)}h2{font-size:clamp(32px,4vw,48px);margin-bottom:20px}
 .days{display:flex;gap:8px;margin-bottom:20px}.days button{background:#232a31;border:0;border-radius:6px;padding:11px 18px;font-weight:600}.days [aria-pressed=true]{background:#fff;color:#101418}
@@ -45,11 +46,11 @@ section{padding:clamp(30px,4vw,60px) max(4vw,16px)}h2{font-size:clamp(32px,4vw,4
 import { load, mark, head, href, color, nick, city, rec, esc, num, tstr, dstr, isLive, isFinal, started, newsImg, brand, links, NAV } from './shared.js';
 const d = await load(), $ = s => document.querySelector(s), f = d.feature;
 $('#hd').innerHTML = brand + `<nav class="scroll">${links(NAV)}</nav>`;
-const side = (g, k) => { const id = g[k], r = d.team[id], n = g[k + 'n']; return `<div class="side ${k}" style="--c:${color(n)}">${mark(id, g[k + 'c'], n)}<div><p>${esc(city(n))}</p><h1>${esc(nick(n))}</h1><p>${r ? `${rec(r)}, ${r.points} points` : ''}</p></div><span class="n">${started(g) ? g[k + 'g'] : r ? r.points : ''}</span>${started(g) ? '' : '<p>season points</p>'}</div>`; };
+const side = (g, k) => { const id = g[k], r = d.team[id], n = g[k + 'n']; return `<div class="side ${k}" style="--c:${color(n)}">${mark(id, g[k + 'c'], n)}<div><p>${esc(city(n))}</p><h1>${esc(nick(n))}</h1><p>${r ? `${rec(r)}, ${r.points} points` : ''}</p></div>${started(g) ? `<span class="n">${g[k + 'g']}</span>` : ''}</div>`; };
 const when = g => isLive(g) ? `Live, ${esc(g.clock || g.text)}` : started(g) ? esc(g.text) : tstr(g.iso);
 const row = (g, k) => { const o = k === 'h' ? 'v' : 'h'; return `<div class="${isFinal(g) && g[k + 'g'] < g[o + 'g'] ? 'lose' : ''}" style="--c:${color(g[k + 'n'])}">${mark(g[k], g[k + 'c'], g[k + 'n'])}${esc(nick(g[k + 'n']))}<span class="n">${started(g) ? g[k + 'g'] : ''}</span></div>`; };
 const card = g => `<a class="g" href="${href.game(g)}">${row(g, 'v')}${row(g, 'h')}<p><span class="${isLive(g) ? 'live' : ''}">${when(g)}</span><span>${esc(g.venue || '')}</span></p></a>`;
-$('#m').innerHTML = `${f ? `<div class="hero">${side(f, 'v')}${side(f, 'h')}<div class="mid">${d.dayName(f.date)}, ${when(f)}</div><a class="cta" href="${href.game(f)}">Open game</a></div>` : ''}
+$('#m').innerHTML = `${f ? `<div class="hero">${side(f, 'v')}${side(f, 'h')}<div class="mid">${started(f) ? d.dayName(f.date) + ', ' + when(f) : `${d.dayName(f.date)}<b class="ko">${tstr(f.iso)}</b>`}</div><a class="cta" href="${href.game(f)}">Open game</a></div>` : ''}
 <section><h2>The scoreboard</h2><div class="days"></div><div class="board"></div></section>
 <section class="stars"><h2>League leaders</h2><div class="sg">${[['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'], ['save_percentage', 'Save percentage']].map(([k, l]) => { const p = d.top(k, 1)[0]; return p ? `<a class="star" href="${href.player(p.player_id)}">${head(p)}<span class="n">${esc(String(p[k]).replace(/^0\./, '.'))}</span><span><b>${esc(p.name)}</b><br><small>${l}, ${esc(p.team_code)}</small></span></a>` : ''; }).join('')}</div></section>
 <section><h2>Who's in right now</h2><div class="dv">${d.divs.map(v => `<div><h3>${esc(v.short)}</h3>${v.rows.map((r, i) => `<a class="${i === 3 ? 'cut' : ''}" href="${href.team(r.team_id)}">${mark(r.team_id, r.team_code, r.name)}${esc(nick(r.name))}<b>${r.points}</b></a>`).join('')}</div>`).join('')}</div></section>
