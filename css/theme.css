@@ -127,3 +127,81 @@ html{overflow-x:clip}
 @media(min-width:901px) and (max-width:1120px){#seasonSel{max-width:120px}nav>a,.dd>a{padding:0 8px}}
 /* phone: My team is already in the bottom bar, so the badge in the top bar goes */
 @media(max-width:900px){.top .favlink{display:none}}
+
+/* ===== Polish pass (from the ten-reviewer site review) ===== */
+html{scroll-behavior:auto}
+*{-webkit-tap-highlight-color:transparent}
+/* motion: one quick page fade; everything interactive eases; nothing moves if the visitor asks for less motion */
+#app.anim>*{animation:fade .2s ease-out both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+a,button,select,input,.chip,.tabs a,.tabs button,.x-seg a,.x-pills a,tbody tr,tbody td,.n-row,.game,.team-tile,.search-btn,.menu-btn,.sb-game,.sb-arrow,th.s{transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,opacity .15s ease,transform .1s ease}
+.x-exp:not([hidden]) td>*{animation:xopen .22s ease-out both}
+@keyframes xopen{from{opacity:0;transform:translateY(-6px)}}
+.palette{background:rgba(16,28,51,.45);animation:pfade .12s ease-out}
+.palette-box{animation:ppop .16s cubic-bezier(.2,.8,.2,1);box-shadow:0 16px 40px rgba(16,28,51,.18)}
+@keyframes pfade{from{opacity:0}}
+@keyframes ppop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+/* hover, pressed, focus */
+.tabs a:hover,.tabs button:hover{color:var(--text)}
+.tabs .on{background:none}
+.x-seg a:not(.on):hover,.chip:not(.on):hover,.x-pills a:not(.on):hover{background:var(--tint);border-color:var(--acc);color:var(--acc)}
+select:hover,input:hover{border-color:var(--acc)}
+button:not(.sb-arrow):not(.menu-btn):not(.search-btn):hover{border-color:var(--acc);background:var(--tint)}
+button[data-more]:hover{background:#0c2247;color:#fff}
+.search-btn:hover,.menu-btn:hover{background:#e6eaf2!important}
+.sb-arrow:hover{background:#0c2247}
+.sb-game:hover{background:var(--tint)}
+th.s:hover{color:var(--acc);background:var(--tint)}
+tbody tr.click:hover td,tbody tr[data-href]:hover td,.x-po tr.tap:hover td{background:var(--tint)}
+.n-row:hover b,.n-team:hover b,.n-story:hover b,.n-h a:hover{color:var(--acc)}
+.n-row:hover .x-cv{color:var(--acc)}
+:is(button,.chip,.x-seg a,.x-pills a,.tabs a,.bnav a,.search-btn,.menu-btn,.n-row):active{transform:scale(.97)}
+:focus-visible{outline:2px solid #2f6fdd;outline-offset:2px;border-radius:3px}
+.x-seg a:focus-visible,.tabs a:focus-visible{outline-offset:-3px}
+.x-seg a.on:focus-visible,.head :focus-visible{outline-color:#fff}
+/* one control size and shape */
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 12px;font-size:14px;border-radius:5px}
+.bar input[type=date],.bar select,.bar input{height:36px;padding-top:0;padding-bottom:0}
+.head .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.head .chip:hover{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:#fff!important}
+/* flat cards everywhere: no lift, no shadow */
+.game:hover,.team-tile:hover{transform:none;box-shadow:none;border-color:var(--acc)}
+.team-tile{box-shadow:none;border-radius:4px}
+.story .btn{background:none;color:var(--acc)!important;border-top:1px solid var(--line);border-radius:0;text-align:left;font-weight:600;padding:10px 14px;filter:none}
+.story:hover .btn{background:var(--tint);filter:none}
+.menu{box-shadow:0 8px 20px rgba(16,28,51,.10)}
+/* one heading and one table-header style */
+main h2:not(.x-h):not(.n-h){font-size:19px;line-height:24px;font-weight:700;letter-spacing:-.01em}
+.card h3{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+th,.x-t th,.x-fit th{font-size:12px;font-weight:700;letter-spacing:.05em}
+.n-t th{font-size:13px;font-weight:500;letter-spacing:0}
+.sb-game .st{font-size:11px}
+.crumbs{font-size:13px}.crumbs a{display:inline-block;padding:6px 0}
+/* homepage table: no leftover stripes */
+.n-t tr{background:none!important}
+/* stats: column headings stay in view while you scroll */
+.x-fit,.x-fit .tw{overflow:visible}
+.x-fit thead th{position:sticky;top:106px;z-index:5;background:#fff;box-shadow:inset 0 -1px 0 var(--line)}
+/* team page: cards keep their own height; split tables fit their cards */
+.g21{align-items:start}
+.g2 .card.pad0 th,.g2 .card.pad0 td{padding-left:7px;padding-right:7px}
+@media(min-width:901px){
+  .tabs{width:fit-content;max-width:100%}
+  .menu{display:block;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .14s ease,transform .14s ease,visibility 0s linear .2s}
+  .dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  nav.shut .menu{opacity:0!important;visibility:hidden!important}
+  .mega a{white-space:nowrap}
+}
+@media(max-width:900px){
+  /* 16px fields so iPhones do not zoom in on tap */
+  select,input{font-size:16px}
+  #seasonSel{font-size:14px}
+  .x-filt{flex-wrap:wrap}.x-filt input{flex:1 0 100%}
+  .search-btn{min-width:44px;min-height:44px}
+  /* menu drops in over a dimmed page */
+  nav.open{animation:ndrop .18s ease-out;z-index:21;box-shadow:0 12px 24px rgba(16,28,51,.16)}
+  @keyframes ndrop{from{opacity:0;transform:translateY(-8px)}}
+  body.menu-open::after{content:"";position:fixed;inset:0;background:rgba(16,28,51,.4);z-index:15;animation:pfade .15s ease-out}
+  .x-fit thead th{top:104px}
+}

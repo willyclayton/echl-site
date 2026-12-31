@@ -31,3 +31,7 @@ datetime,who,feature
 2026-12-30 18:18,Will,"New look: Navy Standard theme (navy on white, square corners, solid navy for what is selected)"
 2026-12-30 18:18,Will,"New homepage (My team): your team with its next and last game, the playoff race top four, one top story"
 2026-12-31 13:08,Will,"Narrower, tidier pages on computer: one centred column and compact tables"
+2026-12-31 13:27,Will,"Smoother feel: quick page fade, menus and search fade in, playoff row eases open, hover and pressed states on every button"
+2026-12-31 13:27,Will,"Search: no duplicate players, Enter opens the first result, page no longer scrolls behind it"
+2026-12-31 13:27,Will,"Stats: column headings stay in view while scrolling, filters kept when switching toggles"
+2026-12-31 13:27,Will,"Phone menu dims the page and closes on a tap outside; Scores opens on today's date"

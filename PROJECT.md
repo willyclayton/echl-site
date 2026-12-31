@@ -61,19 +61,15 @@ Later:
 - [ ] Test the playoff odds against past seasons
 - [ ] Ask a team for its fan profile, to settle whether the audience skews older
 
-From the site review ([all 80 findings](research/05-site-ui-review.md), 10 reviewers, not discussed yet):
+From the site review ([all 80 findings](research/05-site-ui-review.md)); the first pass is live, these are what is left, not discussed yet:
 
-- [ ] Motion pass: stop the whole page re-fading on every tab click; fade menus and search in; slide the playoff row open; honour "reduce motion"
-- [ ] Hover, pressed and keyboard-focus states on every button, tab, toggle and table row; one control height
-- [ ] One heading style, one table style and one spacing scale across all pages
-- [ ] Search: remove duplicate players, make Enter open the first result, lock the page behind it
-- [ ] Phone menu: slide in with a backdrop, close on tap outside, stop repeating the bottom bar
-- [ ] Stats: keep column headings in view while scrolling; keep filters and sort when switching toggles or going Back
-- [ ] Scores: open the date bar on today; fit the schedule table on a phone
-- [ ] Bring older pages (scores, schedule, game, news, team tiles, streaks, full standings) up to the new look
-- [ ] Score strip: stop the drift that cuts cards in half and hides today's label
-- [ ] Player page: move Career / Game log / Splits tabs above "How good is he?"
-- [ ] Phone form fields to 16px so iPhones do not zoom in on tap
+- [ ] Player page: move the Career / Game log / Splits tabs above "How good is he?"
+- [ ] Schedule table: make it fit on a phone and on the narrow computer page
+- [ ] Phone menu: stop repeating the bottom bar; put Teams and Search first
+- [ ] Season picker: group the 73 seasons and warn when an old season is showing
+- [ ] Bring the game page, full standings and compare pages fully up to the new look
+- [ ] One spacing scale across all pages
+- [ ] Score strip: reviewers want the drift stopped (cards get cut in half); it auto-scrolls because that was a round 3 decision
 
 Other ideas (from Claude, not discussed yet):
 

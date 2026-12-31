@@ -62,6 +62,7 @@ function paceChart(pts, cutRate, G, code) {
 }
 
 /* ---------- stats ---------- */
+const KEEP = {};
 export async function stats(c, k) {
   const s = k.state.season, tab = ['goalies', 'teams'].includes(c.q.tab) ? c.q.tab : 'skaters', per = c.q.per === '1' && tab === 'skaters', adv = c.q.adv === '1';
   const rows = tab === 'teams' ? await k.api.standings(s) : tab === 'goalies' ? await k.api.goalies(s) : await k.api.skaters(s);
@@ -86,10 +87,11 @@ export async function stats(c, k) {
     <p class="x-tip x-out"><span id="f-n"></span>${minGp ? ` with ${minGp}+ games. ` : '. '}Tap a column heading to sort${tab === 'teams' ? '' : ', a name for the player\'s page'}.</p>`);
   const filt = () => { if (tab === 'teams') return rows; const t = $('#f-team').value, ps = $('#f-pos')?.value || '', nm = $('#f-name').value.toLowerCase();
     return rows.filter(r => num(r.games_played) >= minGp && (!t || r.team_id == t) && (!nm || r.name.toLowerCase().includes(nm)) && (!ps || (ps === 'D' ? r.position === 'D' : r.position !== 'D'))); };
-  const sort = cols.some(x => x.k === c.q.sort) ? c.q.sort : tab === 'goalies' ? (adv ? 'shutouts' : 'save_percentage') : tab === 'teams' ? (adv ? 'power_play_pct' : 'points') : adv ? 'sp' : 'points';
+  const sort = cols.some(x => x.k === c.q.sort) ? c.q.sort : tab === 'goalies' ? (adv ? 'shutouts' : 'save_percentage') : tab === 'teams' ? (adv ? 'power_play_pct' : 'points') : adv ? 'plus_minus' : 'points';
   const tbl = mountTable($('#tbl'), { cols, rows: filt(), rank: true, name: `echl-${tab}`, sort, dir: 'desc', page: 50, href: r => tab === 'teams' ? `/team/${r.team_id}` : `/player/${r.player_id}` });
   const upd = () => { const r = filt(); tbl.set(r); $('#f-n').textContent = `${r.length} ${tab === 'teams' ? 'teams' : tab}`; };
-  ['#f-team', '#f-pos', '#f-name'].forEach(q => $(q) && ($(q).oninput = upd)); upd();
+  // filters survive the Totals / Per game / Basic / Advanced toggles and coming Back
+  ['#f-team', '#f-pos', '#f-name'].forEach(q => { const el = $(q); if (!el) return; if (KEEP[q]) el.value = KEEP[q]; el.oninput = () => { KEEP[q] = el.value; upd(); }; }); upd();
 }
 
 /* ---------- player page: header, stat line, how good is he, fun facts, last five ---------- */

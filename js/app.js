@@ -1,6 +1,6 @@
 import { home } from './home.js?v=4';
 import { api } from './api.js?v=8';
-import * as V4 from './views4.js?v=1';
+import * as V4 from './views4.js?v=2';
 import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart, cmpRow } from './ui.js?v=8';
 
 const app = document.getElementById('app'), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -135,7 +135,7 @@ const views = {
   async stats(c) {
     if (c.q.tab !== 'streaks') return V4.stats(c, kit);
     const rows = await api.streaks(state.season);
-    c.html(`<div class="head"><div><h1>Scoring streaks</h1><div class="mute">${esc(seasonObj(state.season)?.season_name || '')}</div></div></div><div class="card pad0" id="tbl"></div>`);
+    c.html(`<div class="crumbs"><a href="#/stats">Stats</a> / Scoring streaks</div><div class="head"><div><h1>Scoring streaks</h1><div class="mute">${esc(seasonObj(state.season)?.season_name || '')}</div></div></div><div class="card pad0" id="tbl"></div>`);
     return mountTable($('#tbl'), { rows: rows || [], rank: true, sort: 'points', dir: 'desc', href: r => `/player/${r.player_id}`, cols: [{ k: 'name', label: 'Player', l: 1, fmt: r => pl(r.player_id, r.name) }, { k: 'team_name', label: 'Team', l: 1 }, { k: 'length', label: 'Games' }, { k: 'goals', label: 'G' }, { k: 'assists', label: 'A' }, { k: 'points', label: 'PTS' }, { k: 'first_game_date', label: 'From', l: 1 }, { k: 'last_game_date', label: 'To', l: 1 }] });
   },
 
@@ -424,14 +424,19 @@ async function route(silent = false) {
   const r = parse(), name = r.parts[0] || 'home', view = views[name];
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (a.dataset.nav === 'teams' && name === 'team') || (a.dataset.nav === 'more' && ['playoffs', 'league', 'compare', 'transactions', 'news', 'schedule', 'teams', 'team'].includes(name) && (a.id === 'moreBtn' || ['playoffs', 'league', 'compare', 'transactions'].includes(name)))));
   $('#bnTeam').classList.toggle('on', name === 'team' && r.parts[1] == fav());
-  $('#nav').classList.remove('open'); document.body.classList.toggle('home', name === 'home');
+  $('#nav').classList.remove('open'); document.body.classList.remove('menu-open'); document.body.classList.toggle('home', name === 'home');
   if (!view) { app.innerHTML = '<div class="empty">Page not found. <a class="lnk" href="#/">Go home</a></div>'; return; }
-  app.classList.toggle('anim', !silent);
   if (r.path === lastPath && app.firstElementChild && !app.querySelector('.err')) silent = true;
-  if (!silent) { app.innerHTML = SKELETON; scrollTo(0, 0); }
+  app.classList.toggle('anim', !silent);
+  if (!silent) { app.innerHTML = SKELETON; scrollTo({ top: 0, behavior: 'instant' }); }
   lastPath = r.path;
   const ctx = { ...r, alive: () => my === token, root: () => app, html: h => { if (my !== token) throw { stale: 1 }; app.innerHTML = h; const t = app.querySelector('h1'); document.title = (t ? t.textContent.trim() + ' · ' : '') + 'Hockey Explorer — unofficial ECHL'; }, every: (sec, fn) => my === token && timers.push(setInterval(fn, sec * 1000)) };
-  try { await view(ctx); } catch (e) { if (e?.stale || my !== token) return; console.error(e); app.innerHTML = `<div class="err">Couldn't load this page: ${esc(e.message || e)}<br><button onclick="location.reload()">Retry</button></div>`; }
+  try { await view(ctx); if (my === token) centreSelected(); } catch (e) { if (e?.stale || my !== token) return; console.error(e); app.innerHTML = `<div class="err">Couldn't load this page: ${esc(e.message || e)}<br><button onclick="location.reload()">Retry</button></div>`; }
+}
+
+function centreSelected() {
+  $$('.bar .chip.on, .tabs .on', app).forEach(el => { let box = el.parentElement; for (let i = 0; i < 3 && box && box.scrollWidth <= box.clientWidth + 2; i++) box = box.parentElement;
+    if (box && box !== app && box.scrollWidth > box.clientWidth + 2) box.scrollLeft += el.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - el.offsetWidth) / 2; });
 }
 
 async function scorebar() {
@@ -487,20 +492,20 @@ async function setSeason(id) {
 
 /* ---------- search palette ---------- */
 function palette() {
-  const box = $('#palette'), inp = $('#paletteInput'), out = $('#paletteResults'); let sel = 0, to;
-  const open = () => { box.hidden = false; inp.value = ''; const f = fav(); out.innerHTML = `<div class="quick"><h6>Jump to</h6>${f && state.tmap[f] ? `<a href="#/team/${f}"><img src="${logo(f)}" alt=""><span>${esc(tname(f))} <span class="mute small">your team</span></span></a>` : ''}<a href="#/scores"><span>Today's scores</span></a><a href="#/standings"><span>Standings</span></a><a href="#/stats"><span>Scoring leaders</span></a><a href="#/stats?tab=goalies"><span>Goalie leaders</span></a><a href="#/standings?view=race"><span>Playoff race</span></a><a href="#/league"><span>League records</span></a></div>`; sel = -1; inp.focus(); };
-  const close = () => { box.hidden = true; };
+  const box = $('#palette'), inp = $('#paletteInput'), out = $('#paletteResults'); let sel = 0, to, prev;
+  const open = () => { if (!box.hidden) return; prev = document.activeElement; document.documentElement.style.overflow = 'hidden'; box.hidden = false; inp.value = ''; const f = fav(); out.innerHTML = `<div class="quick"><h6>Jump to</h6>${f && state.tmap[f] ? `<a href="#/team/${f}"><img src="${logo(f)}" alt=""><span>${esc(tname(f))} <span class="mute small">your team</span></span></a>` : ''}<a href="#/scores"><span>Today's scores</span></a><a href="#/standings"><span>Standings</span></a><a href="#/stats"><span>Scoring leaders</span></a><a href="#/stats?tab=goalies"><span>Goalie leaders</span></a><a href="#/standings?view=race"><span>Playoff race</span></a><a href="#/league"><span>League records</span></a></div>`; sel = -1; inp.focus(); sel = 0; mark(); };
+  const close = () => { if (box.hidden) return; box.hidden = true; document.documentElement.style.overflow = ''; if (prev && prev.focus) prev.focus(); };
   const mark = () => $$('a', out).forEach((a, i) => a.classList.toggle('sel', i === sel));
   const run = async () => {
     const v = inp.value.trim().toLowerCase(); if (!v) return;
     const teams = state.teams.filter(t => t.name.toLowerCase().includes(v) || t.code.toLowerCase() === v).slice(0, 5).map(t => `<a href="#/team/${t.id}"><img src="${logo(t.id)}" alt=""><span>${esc(t.name)} <span class="mute small">Team</span></span></a>`).join('');
     out.innerHTML = teams || '<div class="mute" style="padding:12px 16px">Searching…</div>'; sel = 0; mark();
     if (v.length < 2) return;
-    const r = await api.search(v).catch(() => []); if (inp.value.trim().toLowerCase() !== v) return;
+    const seen = new Set(), r = ((await api.search(v).catch(() => [])) || []).filter(x => !seen.has(x.player_id) && seen.add(x.player_id)); if (inp.value.trim().toLowerCase() !== v) return;
     out.innerHTML = teams + (r || []).slice(0, 12).map(x => `<a href="#/player/${x.player_id}">${photo(x.player_id)}<span>${esc(x.first_name)} ${esc(x.last_name)} <span class="mute small">${esc(x.position || '')} · ${esc(x.last_team_name || '')}${x.active === '1' ? '' : ' · inactive'}</span></span></a>`).join('') || '<div class="mute" style="padding:12px 16px">No matches.</div>'; sel = 0; mark();
   };
   inp.oninput = () => { clearTimeout(to); to = setTimeout(run, 200); };
-  inp.onkeydown = e => { const n = $$('a', out).length; if (e.key === 'ArrowDown') { sel = Math.min(n - 1, sel + 1); mark(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); mark(); e.preventDefault(); } else if (e.key === 'Enter') { const a = $$('a', out)[sel]; if (a) { location.hash = a.getAttribute('href'); close(); } } };
+  inp.onkeydown = e => { const n = $$('a', out).length; if (e.key === 'ArrowDown') { sel = Math.min(n - 1, sel + 1); mark(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); mark(); e.preventDefault(); } else if (e.key === 'Enter') { e.preventDefault(); const a = $$('a', out)[sel]; if (a) { location.hash = a.getAttribute('href'); close(); } } };
   out.onclick = e => e.target.closest('a') && close();
   box.onclick = e => e.target === box && close();
   $('#searchBtn').onclick = open;
@@ -517,7 +522,8 @@ async function init() {
     $('#seasonSel').value = state.season;
     $('#seasonSel').onchange = async e => { app.innerHTML = SKELETON; await setSeason(e.target.value); route(); };
   } catch (e) { app.innerHTML = `<div class="err">Couldn't reach the stats feed. <button onclick="location.reload()">Retry</button></div>`; return; }
-  $('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
+  $('#menuBtn').onclick = () => document.body.classList.toggle('menu-open', $('#nav').classList.toggle('open'));
+  document.addEventListener('click', e => { if ($('#nav').classList.contains('open') && !e.target.closest('#nav, #menuBtn')) { $('#nav').classList.remove('open'); document.body.classList.remove('menu-open'); } });
   favLink();
   $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.add('shut'); document.activeElement?.blur(); } });
   $$('#nav .dd').forEach(d => d.addEventListener('mouseleave', () => $('#nav').classList.remove('shut')));
