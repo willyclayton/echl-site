@@ -205,3 +205,55 @@ th,.x-t th,.x-fit th{font-size:12px;font-weight:700;letter-spacing:.05em}
   body.menu-open::after{content:"";position:fixed;inset:0;background:rgba(16,28,51,.4);z-index:15;animation:pfade .15s ease-out}
   .x-fit thead th{top:104px}
 }
+
+/* ===== Second polish pass ===== */
+/* score strip: stays put, snaps to whole cards */
+.scorebar{scroll-snap-type:x proximity;scroll-padding-left:0}
+.sb-day,.sb-game{scroll-snap-align:start}
+/* season: grouped picker, and a note when an old season is showing */
+#seasonSel.old{background:var(--tint);border-color:var(--acc);font-weight:600}
+.season-note{background:var(--tint);border-bottom:1px solid var(--line);font-size:14px;line-height:20px;padding:8px 18px;text-align:center;color:var(--text)}
+.season-note a{color:var(--acc);font-weight:700;text-decoration:underline}
+/* one spacing scale: 8 / 16 / 24 */
+body{line-height:1.5}
+.grid{gap:16px}
+.sec{margin-top:24px}
+.x-sec,.card{margin-bottom:0}
+.x-sec+.x-sec,.x-sec+.card,.card+.x-sec{margin-top:16px}
+.bar,.x-bar,.x-filt,.x-pills,.tabs{margin-bottom:16px}
+.head{margin-bottom:24px}
+.x-ptop{gap:16px;column-gap:16px}
+.x-ptop .x-sec{margin:0 0 16px}
+main h2:not(.x-h):not(.n-h){margin:24px 0 12px}
+.card>h2:first-child,.card>h3:first-child{margin-top:0}
+.stats{gap:8px}
+/* older pages brought into line */
+.ev{padding:10px 0;border-bottom-color:var(--soft)}
+.ev.goal{background:none;box-shadow:inset 3px 0 0 var(--acc);padding-left:10px}
+.ev .t{font-variant-numeric:tabular-nums;color:var(--mute)}
+.tag{border-radius:3px;background:var(--tint);color:var(--acc);border:0;font-weight:700}
+.leader{border-bottom-color:var(--soft)}
+.cmp-row .bar i{background:var(--acc);border-radius:0}
+.ttools{border-top:1px solid var(--line)}
+.ttools button{height:36px;padding:0 12px}
+.empty,.err{border-radius:4px}
+.stat{background:#fff;border:1px solid var(--line)}
+.stat b{font-weight:700}
+.form a{border-radius:3px}
+/* schedule: fewer columns as the screen narrows, so it never scrolls sideways */
+.sched table{width:100%}
+.sched th:nth-child(n+8),.sched td:nth-child(n+8){display:none}
+.sched td{white-space:normal}
+@media(max-width:900px){
+  .sched th:nth-child(2),.sched td:nth-child(2),.sched th:nth-child(6),.sched td:nth-child(6),.sched th:nth-child(7),.sched td:nth-child(7){display:none}
+  .sched th,.sched td{padding:8px 6px;font-size:13px}
+  .sched td:first-child{white-space:nowrap}
+  .sched .tm img{width:18px;height:18px}
+  /* phone menu: nothing the bottom bar already has */
+  nav>a[data-nav=scores],nav>a[data-nav=standings],nav>a[data-nav=stats]{display:none}
+  nav>a,.dd>a{min-height:48px;font-size:16px}
+  /* one left edge on phones */
+  main{padding-left:16px;padding-right:16px}
+  .head,.crumbs:has(+ .head),.sk.b{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .season-note{font-size:13px;padding:8px 12px}
+}

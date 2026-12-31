@@ -147,6 +147,6 @@ export function playerTop({ p, id, cur, goalie, all, pool, log, link }) {
       <div class="mute">${p.most_recent_team_id ? `<a class="tm" href="#/team/${p.most_recent_team_id}"><img src="${logo(p.most_recent_team_id)}" alt="">${esc(p.most_recent_team_name)}</a> · ` : ''}${esc(posName)}${p.rookie === '1' ? ' · Rookie' : ''}</div>
       <div class="mute small">${bio}${from ? `<br>${from}` : ''}</div></div>
       <a class="chip sp" href="#/compare?a=${esc(id)}">Compare with…</a></div>
-    <div class="x-ptop">${line ? `<section class="x-sec">${line}</section>` : ''}${how}${facts.length ? `<section class="x-sec"><h2 class="x-h"><span>Fun facts</span></h2>${facts.slice(0, 5).map(x => `<div class="x-fact">${x}</div>`).join('')}</section>` : ''}${l5}</div>`;
+    <!--overview--><div class="x-ptop">${line ? `<section class="x-sec">${line}</section>` : ''}${how}${facts.length ? `<section class="x-sec"><h2 class="x-h"><span>Fun facts</span></h2>${facts.slice(0, 5).map(x => `<div class="x-fact">${x}</div>`).join('')}</section>` : ''}${l5}</div>`;
 }
 export { rowLinks };

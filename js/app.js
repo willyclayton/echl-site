@@ -1,6 +1,6 @@
 import { home } from './home.js?v=4';
 import { api } from './api.js?v=8';
-import * as V4 from './views4.js?v=2';
+import * as V4 from './views4.js?v=3';
 import { esc, num, logo, photo, tm, pl, today, dstr, tstr, pct, G, isFinal, isLive, started, statusText, result, gameCard, mountTable, seqChart, scatter, hideTip, safeHtml, storyCard, fav, PAL, raceChart, flowChart, cmpRow } from './ui.js?v=8';
 
 const app = document.getElementById('app'), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -104,7 +104,7 @@ const views = {
       <div class="bar"><select id="tsel"><option value="">All teams</option>${state.teams.map(t => `<option value="${t.id}" ${t.id == team ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
         ${team ? chips(side, [['', 'Home & away'], ['home', 'Home'], ['away', 'Away']], 'side') : ''}</div>
       <div class="bar">${chips(month, [['all', 'Full season'], ...months.map(m => [m, dstr(m + '-01', { month: 'short', year: '2-digit' })])], 'month')}</div>
-      <div class="card pad0" id="tbl"></div>`);
+      <div class="card pad0 sched" id="tbl"></div>`);
     $('#tsel').onchange = e => setQ({ team: e.target.value, side: null });
     mountTable($('#tbl'), { rows, sort: 'date', dir: 'asc', page: 150, href: g => `/game/${g.id}`, cols: [
       { k: 'date', label: 'Date', l: 1, val: g => g.iso || g.date, fmt: g => dstr(g.date) }, { k: 'time', label: 'Time', l: 1, val: g => g.iso, fmt: g => tstr(g.iso) },
@@ -203,7 +203,7 @@ const views = {
   },
 
   async player(c) {
-    const id = c.parts[1], tab = c.q.tab || 'career';
+    const id = c.parts[1], tab = c.q.tab || 'overview';
     const [p, ss] = await Promise.all([api.profile(id), api.seasonStats(id)]);
     if (!p?.name) return c.html('<div class="empty">Player not found.</div>');
     const goalie = p.position === 'G', reg = ss?.regular || [], po = ss?.playoff || [];
@@ -213,7 +213,7 @@ const views = {
       : [['games_played', 'GP'], ['goals', 'G'], ['assists', 'A'], ['points', 'PTS'], ['plus_minus', '+/-'], ['penalty_minutes', 'PIM'], ['power_play_goals', 'PPG'], ['short_handed_goals', 'SHG'], ['game_winning_goals', 'GWG'], ['shots', 'S'], ['shooting_percentage', 'S%'], ['points_per_game', 'P/GP']];
     const ctable = rows => `<div class="tw"><table><thead><tr><th class="l">Season</th><th class="l">Team</th>${careerCols.map(x => `<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(x => { const tot = x.season_name === 'Total'; return `<tr style="${tot ? 'font-weight:700' : ''}"><td class="l">${tot ? 'Career' : `<a href="${withQ({ tab: 'log', s: x.season_id })}">${esc(x.season_name)}</a>`}</td><td class="l">${tot ? '' : x.team_id ? tm(x.team_id, x.team_name) : esc(x.team_name || '')}</td>${careerCols.map(k => `<td class="num">${tot && /pct|percentage|average|per_game/.test(k[0]) ? '' : esc(x[k[0]] ?? '')}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`;
     let body = '', after = () => { };
-    if (tab === 'career') {
+    if (tab === 'overview') { } else if (tab === 'career') {
       body = `${reg.length ? `<div class="card pad0"><h2>Regular season</h2>${ctable(reg)}</div>` : '<div class="empty">No league stats on record.</div>'}${po.length ? `<div class="card pad0 sec"><h2>Playoffs</h2>${ctable(po)}</div>` : ''}
         ${p.bio ? `<div class="card sec"><h3>Notes</h3>${safeHtml(p.bio)}</div>` : ''}<p class="mute small">Click a season to open its game log.</p>`;
     } else {
@@ -244,9 +244,9 @@ const views = {
     }
     const [allp, log0] = await Promise.all([(goalie ? api.goalies(state.season) : api.skaters(state.season)).catch(() => []), cur.length ? api.gameLog(id, state.season).catch(() => null) : null]);
     const pool = goalie ? qualified(allp) : allp.filter(x => (x.position === 'D') === (p.position === 'D') && num(x.games_played) >= 10);
-    c.html(`${V4.playerTop({ p, id, cur, goalie, all: allp, pool, log: log0, link: withQ })}
-      ${tabs(tab, [['career', 'Career'], ['log', 'Game log'], ['splits', 'Splits']])}${body}`);
-    V4.rowLinks($('.x-ptop'));
+    const [hdr, over] = V4.playerTop({ p, id, cur, goalie, all: allp, pool, log: log0, link: withQ }).split('<!--overview-->');
+    c.html(`${hdr}${tabs(tab, [['overview', 'Overview'], ['career', 'Career'], ['log', 'Game log'], ['splits', 'Splits']])}${tab === 'overview' ? over : body}`);
+    if ($('.x-ptop')) V4.rowLinks($('.x-ptop'));
     after();
   },
 
@@ -445,37 +445,12 @@ async function scorebar() {
     const set = games.map(g => { const hd = g.date !== last ? `<div class="sb-day">${dstr(g.date, { weekday: 'short', day: 'numeric' })}</div>` : ''; last = g.date; const s = started(g);
       return `${hd}<a class="sb-game ${isLive(g) ? 'live' : ''} ${g.date === today() ? 'today' : ''} ${fav() && (g.h == fav() || g.v == fav()) ? 'fav' : ''}" href="#/game/${g.id}"><div class="st">${esc(statusText(g))}</div><div class="sb-row ${isFinal(g) && g.vg < g.hg ? 'lose' : ''}"><img src="${logo(g.v)}" alt="">${esc(g.vc)}<b>${s ? g.vg : ''}</b></div><div class="sb-row ${isFinal(g) && g.hg < g.vg ? 'lose' : ''}"><img src="${logo(g.h)}" alt="">${esc(g.hc)}<b>${s ? g.hg : ''}</b></div></a>`; }).join('');
     if (!set) { box.innerHTML = '<span class="mute small" style="align-self:center;padding:0 14px">No games this week.</span>'; return; }
-    // repeat the strip so it can loop endlessly as a ticker
     box.innerHTML = `<div class="sb-set">${set}</div>`;
-    const copies = Math.ceil(box.clientWidth / Math.max(1, box.firstElementChild.offsetWidth)) + 1;
-    box.insertAdjacentHTML('beforeend', `<div class="sb-set" aria-hidden="true">${set}</div>`.repeat(copies));
-    $$('.sb-set[aria-hidden] a', box).forEach(a => a.tabIndex = -1);
     if (scorebar.done) { box.scrollLeft = keep; return; }
     scorebar.done = 1;
     const el = $('.sb-set .today', box) || $$('.sb-set:first-child .sb-game', box).find((x, i) => !isFinal(games[i]));
     if (el) { const t = el.previousElementSibling?.classList.contains('sb-day') ? el.previousElementSibling : el; box.scrollLeft = t.offsetLeft - box.offsetLeft; }
   } catch (e) { console.warn(e); }
-}
-
-/* Slow automatic scroll for the score strip; pauses on hover, touch and keyboard focus. */
-function ticker() {
-  const el = $('#scorebar'); let pos = 0, last = 0, paused = false, hold = 0;
-  ticker.hold = ms => { hold = performance.now() + ms; };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const pause = () => { paused = true; }, resume = () => { paused = false; };
-  el.addEventListener('mouseenter', pause); el.addEventListener('mouseleave', resume); el.addEventListener('focusin', pause); el.addEventListener('focusout', resume);
-  el.addEventListener('touchstart', pause, { passive: true }); el.addEventListener('touchend', () => { paused = false; ticker.hold(2500); }, { passive: true });
-  el.addEventListener('wheel', () => ticker.hold(2500), { passive: true });
-  const step = t => {
-    const dt = Math.min(100, t - last); last = t; const first = el.firstElementChild;
-    if (!paused && t > hold && first?.classList.contains('sb-set') && !document.hidden) {
-      if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
-      pos += dt * 0.035; const loop = first.offsetWidth; if (loop && pos >= loop) pos -= loop;
-      el.scrollLeft = pos;
-    }
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
 }
 
 function favLink() { const f = fav(), el = $('#favLink'); el.hidden = !f; if (f) { el.href = `#/team/${f}`; el.title = tname(f) || 'Your team'; el.innerHTML = `<img src="${logo(f)}" alt="">`; }
@@ -517,20 +492,23 @@ async function init() {
     state.seasons = (await api.seasons()) || [];
     const t = today(), saved = localStorage.getItem('season');
     const def = state.seasons.find(s => s.start_date <= t && s.career === '1') || state.seasons[0];
-    $('#seasonSel').innerHTML = state.seasons.map(s => `<option value="${s.season_id}">${esc(s.season_name)}</option>`).join('');
+    const kind = s => /playoff/i.test(s.season_name) ? 'Playoffs' : /pre-?season|all-star/i.test(s.season_name) ? 'Preseason and All-Star' : 'Regular season';
+    $('#seasonSel').innerHTML = ['Regular season', 'Playoffs', 'Preseason and All-Star'].map(k => `<optgroup label="${k}">${state.seasons.filter(s => kind(s) === k).map(s => `<option value="${s.season_id}">${esc(s.season_name)}</option>`).join('')}</optgroup>`).join('');
+    const note = () => { const old = state.season !== def.season_id, n = $('#seasonNote'); $('#seasonSel').classList.toggle('old', old); n.hidden = !old; if (old) n.innerHTML = `Showing ${esc(seasonObj(state.season)?.season_name || 'an earlier season')} · <a href="#" id="seasonBack">Back to ${esc(def.season_name)}</a>`; };
+    $('#seasonNote').onclick = async e => { if (!e.target.closest('#seasonBack')) return; e.preventDefault(); app.innerHTML = SKELETON; await setSeason(def.season_id); $('#seasonSel').value = state.season; note(); route(); };
     await setSeason(state.seasons.some(s => s.season_id === saved) ? saved : def.season_id);
-    $('#seasonSel').value = state.season;
-    $('#seasonSel').onchange = async e => { app.innerHTML = SKELETON; await setSeason(e.target.value); route(); };
+    $('#seasonSel').value = state.season; note();
+    $('#seasonSel').onchange = async e => { app.innerHTML = SKELETON; await setSeason(e.target.value); note(); route(); };
   } catch (e) { app.innerHTML = `<div class="err">Couldn't reach the stats feed. <button onclick="location.reload()">Retry</button></div>`; return; }
   $('#menuBtn').onclick = () => document.body.classList.toggle('menu-open', $('#nav').classList.toggle('open'));
   document.addEventListener('click', e => { if ($('#nav').classList.contains('open') && !e.target.closest('#nav, #menuBtn')) { $('#nav').classList.remove('open'); document.body.classList.remove('menu-open'); } });
   favLink();
   $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.add('shut'); document.activeElement?.blur(); } });
   $$('#nav .dd').forEach(d => d.addEventListener('mouseleave', () => $('#nav').classList.remove('shut')));
-  $('#sbL').onclick = () => { ticker.hold(4000); $('#scorebar').scrollBy({ left: -innerWidth * .6, behavior: 'smooth' }); };
-  $('#sbR').onclick = () => { ticker.hold(4000); $('#scorebar').scrollBy({ left: innerWidth * .6, behavior: 'smooth' }); };
+  const slide = d => { const b = $('#scorebar'); b.scrollBy({ left: d * Math.max(150, Math.floor(b.clientWidth * .8 / 150) * 150), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('#sbL').onclick = () => slide(-1); $('#sbR').onclick = () => slide(1);
   app.innerHTML = SKELETON;
   palette(); addEventListener('hashchange', () => route()); route();
-  ticker(); scorebar(); setInterval(scorebar, 30000);
+  scorebar(); setInterval(scorebar, 30000);
 }
 init();

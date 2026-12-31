@@ -35,3 +35,8 @@ datetime,who,feature
 2026-12-31 13:27,Will,"Search: no duplicate players, Enter opens the first result, page no longer scrolls behind it"
 2026-12-31 13:27,Will,"Stats: column headings stay in view while scrolling, filters kept when switching toggles"
 2026-12-31 13:27,Will,"Phone menu dims the page and closes on a tap outside; Scores opens on today's date"
+2026-12-31 13:35,Will,"Score strip stays still: opens on today and the arrows move it by whole games"
+2026-12-31 13:35,Will,"Player page: Overview / Career / Game log / Splits tabs right under the header"
+2026-12-31 13:35,Will,"Schedule fits on a phone without sideways scrolling"
+2026-12-31 13:35,Will,"Season picker grouped by type, with a note and a way back when an old season is showing"
+2026-12-31 13:35,Will,"Phone menu no longer repeats the bottom bar; even spacing across pages"

@@ -8,6 +8,8 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 
 | Date | What | Why |
 |---|---|---|
+| 2026-12-31 | Score strip no longer scrolls by itself; it opens on today and the arrows move it by whole cards. Reverses the round 3 auto-scroll decision. | Will, after the site review: the drift cut cards in half and hid today's label. |
+| 2026-12-31 | Player page opens on an Overview tab (stat line, How good is he?, fun facts, last five); Career, Game log and Splits sit beside it under the header. | Will, after the site review: the tabs were a full screen down the page. |
 | 2026-12-30 | Theme is "Navy Standard" (navy on white, square, Source Sans) and the homepage is "My team" (your team, next and last game, playoff race top four, one story). Replaces the League modernised theme and the round 3 homepage order. | Will's pick from V7; the judges' panel put Navy Standard first and My team joint first. |
 | 2026-12-30 | Theme options narrow to blues, light blues and neutrals: no green, maroon, burgundy or heavy black. The player photo keeps its ring. | Jake's call after V6. |
 | 2026-12-30 | New theme options stay on a white or near-white base, with nothing childish. | Jake's call after V5; liked the live look and V5's H and Z. |
@@ -60,16 +62,6 @@ Later:
 - [ ] Check the ECHL's playoff rules — the live playoff chances assume the top four per division
 - [ ] Test the playoff odds against past seasons
 - [ ] Ask a team for its fan profile, to settle whether the audience skews older
-
-From the site review ([all 80 findings](research/05-site-ui-review.md)); the first pass is live, these are what is left, not discussed yet:
-
-- [ ] Player page: move the Career / Game log / Splits tabs above "How good is he?"
-- [ ] Schedule table: make it fit on a phone and on the narrow computer page
-- [ ] Phone menu: stop repeating the bottom bar; put Teams and Search first
-- [ ] Season picker: group the 73 seasons and warn when an old season is showing
-- [ ] Bring the game page, full standings and compare pages fully up to the new look
-- [ ] One spacing scale across all pages
-- [ ] Score strip: reviewers want the drift stopped (cards get cut in half); it auto-scrolls because that was a round 3 decision
 
 Other ideas (from Claude, not discussed yet):
 
