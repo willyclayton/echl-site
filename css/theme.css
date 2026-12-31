@@ -20,7 +20,8 @@ button[data-more]{border-radius:5px;padding:10px 20px}
 .sb-day,.sb-arrow{background:var(--acc)}
 /* page banner: flat navy */
 .head,.crumbs + .head{background:var(--acc);border-bottom:0}
-.crumbs:has(+ .head){background:var(--acc);box-shadow:0 0 0 100vmax var(--acc)}
+.crumbs:has(+ .head){background:var(--acc)}
+.head:before,.crumbs:has(+ .head):before,.sk.b:before{background:var(--acc)}
 .head img.logo[src*="120x160"]{border-radius:4px}
 .sk.b{background:var(--acc)}
 /* cards: hairline, square, no shadow */
@@ -100,3 +101,19 @@ tr.fav td.stk,tr.fav td{background:var(--tint)}tr.fav td:first-child{box-shadow:
 .n-t tr td,.n-t tr:nth-child(n) td{background:none}
 .x-t tr.cut td{border-bottom:1px solid var(--soft)}
 .n-t td{background:none!important}
+/* computer: one narrow, centred column so lines stay short and tables stay compact */
+@media(min-width:901px){
+  :root{--page:900px;--edge:max(18px,calc((100vw - var(--page))/2 + 18px))}
+  main{max-width:var(--page)}
+  .top{padding-left:var(--edge);padding-right:var(--edge)}
+  .sbwrap{max-width:calc(var(--page) - 36px);margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .foot-in{max-width:var(--page)}
+  .n-home{max-width:none;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:48px}
+  .n-t th{width:96px}
+  .games{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .x-sec:has(>.x-st),.x-sec:has(>.x-po),.x-tip{max-width:640px}
+  .x-fit,.x-filt{max-width:760px}
+  .x-t.x-st th:not(.l),.x-t.x-st td:not(.l){width:56px}
+  .x-fit th:not(.stk):not(.l),.x-fit td:not(.stk):not(.l){width:72px}
+  .tabs{margin-bottom:16px}
+}
