@@ -117,3 +117,13 @@ tr.fav td.stk,tr.fav td{background:var(--tint)}tr.fav td:first-child{box-shadow:
   .x-fit th:not(.stk):not(.l),.x-fit td:not(.stk):not(.l){width:72px}
   .tabs{margin-bottom:16px}
 }
+/* top bar gets its own wider container so it never pushes the page sideways */
+html{overflow-x:clip}
+@media(min-width:901px){
+  .top{padding-left:max(18px,calc((100vw - 1200px)/2));padding-right:max(18px,calc((100vw - 1200px)/2))}
+  #seasonSel{max-width:170px}
+}
+@media(min-width:901px) and (max-width:1280px){.brand small{display:none}}
+@media(min-width:901px) and (max-width:1120px){#seasonSel{max-width:120px}nav>a,.dd>a{padding:0 8px}}
+/* phone: My team is already in the bottom bar, so the badge in the top bar goes */
+@media(max-width:900px){.top .favlink{display:none}}

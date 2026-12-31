@@ -61,6 +61,20 @@ Later:
 - [ ] Test the playoff odds against past seasons
 - [ ] Ask a team for its fan profile, to settle whether the audience skews older
 
+From the site review ([all 80 findings](research/05-site-ui-review.md), 10 reviewers, not discussed yet):
+
+- [ ] Motion pass: stop the whole page re-fading on every tab click; fade menus and search in; slide the playoff row open; honour "reduce motion"
+- [ ] Hover, pressed and keyboard-focus states on every button, tab, toggle and table row; one control height
+- [ ] One heading style, one table style and one spacing scale across all pages
+- [ ] Search: remove duplicate players, make Enter open the first result, lock the page behind it
+- [ ] Phone menu: slide in with a backdrop, close on tap outside, stop repeating the bottom bar
+- [ ] Stats: keep column headings in view while scrolling; keep filters and sort when switching toggles or going Back
+- [ ] Scores: open the date bar on today; fit the schedule table on a phone
+- [ ] Bring older pages (scores, schedule, game, news, team tiles, streaks, full standings) up to the new look
+- [ ] Score strip: stop the drift that cuts cards in half and hides today's label
+- [ ] Player page: move Career / Game log / Splits tabs above "How good is he?"
+- [ ] Phone form fields to 16px so iPhones do not zoom in on tap
+
 Other ideas (from Claude, not discussed yet):
 
 - [ ] Visitor counts — so we can tell if changes help, and have numbers for a pitch
