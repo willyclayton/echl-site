@@ -8,6 +8,7 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 
 | Date | What | Why |
 |---|---|---|
+| 2026-12-30 | Theme is "Navy Standard" (navy on white, square, Source Sans) and the homepage is "My team" (your team, next and last game, playoff race top four, one story). Replaces the League modernised theme and the round 3 homepage order. | Will's pick from V7; the judges' panel put Navy Standard first and My team joint first. |
 | 2026-12-30 | Theme options narrow to blues, light blues and neutrals: no green, maroon, burgundy or heavy black. The player photo keeps its ring. | Jake's call after V6. |
 | 2026-12-30 | New theme options stay on a white or near-white base, with nothing childish. | Jake's call after V5; liked the live look and V5's H and Z. |
 | 2026-12-30 | Theme is "League, modernised": the league's white, grey, navy and red with rounder cards, pill toggles and a bold featured game. | Will's pick from the round 4 looks. |
