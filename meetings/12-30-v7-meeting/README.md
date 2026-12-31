@@ -37,3 +37,13 @@ If one of these is chosen, it replaces the homepage order agreed in round 3.
 | J | Sky | Light blue with grey text. Airy and casual. |
 | K | Broadcast Blue | TV-sports lettering in navy, on plain white. |
 | L | Large Print | Bigger text and buttons, plain blue. Easiest to read. |
+
+## Judges' panel
+
+Ten AI reviewers with different viewpoints (two fans, a parent, a product designer, a brand designer, an accessibility reviewer, a sports editor, a league executive, a stats fan and an engineer) scored homepages 1, 2, 3 and 5 and all 12 themes. Homepage 4 was left out on purpose. Every score and comment is at the top of the mock-ups page.
+
+- **Homepage:** a tie. 2 (One game) and 3 (My team) got 4 votes each; 1 and 5 got one each.
+- **Theme:** E (Navy Standard) led with 17 points and the top average score, 7.7. Then K (11), L (9), G (8), C (7).
+- **Said most often:** fill the selected button so it is obvious, darken the small grey labels, and put your team's next and last game near the top.
+
+These are opinions to argue with, not a decision.
