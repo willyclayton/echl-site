@@ -53,6 +53,7 @@ Waiting on [round 4](meetings/12-30-v4-meeting/README.md) ([mock-ups](meetings/1
 Waiting on [V7](meetings/12-30-v7-meeting/README.md) ([mock-ups](meetings/12-30-v7-meeting/mockups.html)):
 
 - [ ] Jake to confirm Will's V7 picks now live: Navy Standard theme and the My team homepage
+- [ ] Vote on the V8 look: five themes A to E, each tryable on the live site ([voting page](meetings/12-31-v8-meeting/mockups.html), [Jake's checklist](JAKE-REVIEW.md))
 
 Later:
 
