@@ -50,8 +50,7 @@ Waiting on [round 4](meetings/12-30-v4-meeting/README.md) ([mock-ups](meetings/1
 
 Waiting on [V7](meetings/12-30-v7-meeting/README.md) ([mock-ups](meetings/12-30-v7-meeting/mockups.html)):
 
-- [ ] Homepage — Jake finds the live one cluttered; five simpler versions to choose from (1 to 5). Would replace the round 3 order.
-- [ ] Theme — 12 blue and neutral looks (A to L) to compare with the live "League, modernised". The live site has not changed.
+- [ ] Jake to confirm Will's V7 picks now live: Navy Standard theme and the My team homepage
 
 Later:
 
