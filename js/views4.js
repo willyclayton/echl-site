@@ -1,7 +1,7 @@
 // Standings, playoff chances, stats and the top of the player page.
-import { esc, num, logo, photo, pl, dstr, fav, mountTable, scatter } from './ui.js?v=8';
-import { playoffOdds, pctTxt } from './odds.js?v=1';
-import { city } from './home.js?v=3';
+import { esc, num, logo, photo, pl, dstr, fav, mountTable, rec3 as recTxt } from './ui.js?v=9';
+import { playoffOdds, pctTxt } from './odds.js?v=2';
+import { city } from './home.js?v=5';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const CVD = '<svg class="x-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
@@ -25,8 +25,9 @@ export async function standings(c, k) {
 
   if (tab === 'standings') {
     const groups = view === 'division' ? divs.map(d => [d + ' Division', st.filter(r => r.divisname === d)]) : view === 'conference' ? confs.map(d => [d + ' Conference', st.filter(r => r.conference_name === d)]) : [['ECHL · all teams', st]];
-    c.html(`${head}${groups.map(([t, rows]) => `<section class="x-sec"><h2 class="x-h"><span>${esc(t)}</span></h2><table class="x-t x-st"><thead><tr><th class="l">Team</th><th>GP</th><th>W</th><th>L</th><th title="Overtime and shootout losses">OTL</th><th>PTS</th></tr></thead><tbody>
-      ${rows.slice().sort(order).map((r, i) => `<tr class="${r.team_id == f ? 'me' : ''} ${view === 'division' && i === 4 ? 'cut' : ''}" data-href="/team/${r.team_id}"><td class="l"><i>${i + 1}</i>${name(r)}</td><td>${r.games_played}</td><td>${r.wins}</td><td>${r.losses}</td><td>${num(r.ot_losses) + num(r.shootout_losses)}</td><td class="k">${r.points}</td></tr>`).join('')}</tbody></table></section>`).join('')}
+    const sgn = v => (num(v) > 0 ? '+' : '') + num(v), wide = view === 'league';
+    c.html(`${head}<div class="${wide ? '' : 'st-grid'}">${groups.map(([t, rows]) => `<section class="x-sec"><h2 class="x-h"><span>${esc(t)}</span></h2><table class="x-t x-st"><thead><tr><th class="l">Team</th><th>GP</th><th>W</th><th>L</th><th title="Overtime and shootout losses">OTL</th><th>PTS</th>${wide ? '<th class="xw" title="Goals for">GF</th><th class="xw" title="Goals against">GA</th>' : ''}<th class="xw" title="Goal difference">DIFF</th><th class="xw w2" title="Last ten games">L10</th>${wide ? '<th class="xw" title="Current streak">STRK</th>' : ''}</tr></thead><tbody>
+      ${rows.slice().sort(order).map((r, i) => `<tr class="${r.team_id == f ? 'me' : ''} ${view === 'division' && i === 4 ? 'cut' : ''}" data-href="/team/${r.team_id}"><td class="l"><i>${i + 1}</i>${name(r)}</td><td>${r.games_played}</td><td>${r.wins}</td><td>${r.losses}</td><td>${num(r.ot_losses) + num(r.shootout_losses)}</td><td class="k">${r.points}</td>${wide ? `<td class="xw">${r.goals_for}</td><td class="xw">${r.goals_against}</td>` : ''}<td class="xw">${sgn(r.goals_diff)}</td><td class="xw w2">${esc(recTxt(r.past_10))}</td>${wide ? `<td class="xw">${esc(r.streak_wl)}</td>` : ''}</tr>`).join('')}</tbody></table></section>`).join('')}</div>
       <p class="x-tip x-out">${view === 'division' ? 'Dashed line: the top four in each division hold a playoff place. ' : ''}${f ? '★ = your team. ' : ''}<a class="lnk" href="${k.withQ({ cols: 'all' })}">Show every column</a></p>`);
     return rowLinks(c.root());
   }
@@ -71,7 +72,7 @@ export async function stats(c, k) {
   const who = { k: 'name', label: tab === 'goalies' ? 'Goalie' : 'Player', l: 1, fmt: r => `<span class="x-who">${pl(r.player_id, r.name)}<small>${esc(code(r))}${r.position ? ' · ' + esc(r.position) : ''}</small></span>` };
   const team = { k: 'name', label: 'Team', l: 1, fmt: r => `<span class="x-who x-tm"><img src="${logo(r.team_id)}" alt=""><a href="#/team/${r.team_id}">${esc(city(r.name))}</a>${r.team_id == fav() ? ' ★' : ''}</span>` };
   const GP = { k: 'games_played', label: 'GP', title: 'Games played' };
-  const cols = tab === 'teams' ? (adv ? [team, { k: 'power_play_pct', label: 'PP%', title: 'Power-play success rate' }, { k: 'penalty_kill_pct', label: 'PK%', title: 'Penalty-kill success rate' }, { k: 'pim_pg', label: 'PIM/G', title: 'Penalty minutes per game' }, { k: 'past_10', label: 'L10', l: 1, title: 'Last ten games' }]
+  const cols = tab === 'teams' ? (adv ? [team, { k: 'power_play_pct', label: 'PP%', title: 'Power-play success rate' }, { k: 'penalty_kill_pct', label: 'PK%', title: 'Penalty-kill success rate' }, { k: 'pim_pg', label: 'PIM/G', title: 'Penalty minutes per game' }, { k: 'past_10', label: 'L10', l: 1, title: 'Last ten games', fmt: r => esc(recTxt(r.past_10)) }]
       : [team, GP, { k: 'points', label: 'PTS' }, { k: 'goals_for', label: 'GF', title: 'Goals for' }, { k: 'goals_against', label: 'GA', title: 'Goals against' }, { k: 'goals_diff', label: 'DIFF', fmt: r => (num(r.goals_diff) > 0 ? '+' : '') + r.goals_diff }])
     : tab === 'goalies' ? (adv ? [who, { k: 'minutes_played', label: 'MIN' }, { k: 'goals_against', label: 'GA' }, { k: 'shots', label: 'SA', title: 'Shots against' }, { k: 'shutouts', label: 'SO', title: 'Shutouts' }]
       : [who, GP, { k: 'wins', label: 'W' }, { k: 'losses', label: 'L' }, { k: 'save_percentage', label: 'SV%' }, { k: 'goals_against_average', label: 'GAA', asc: 1 }])
@@ -144,7 +145,7 @@ export function playerTop({ p, id, cur, goalie, all, pool, log, link }) {
 
   return `<div class="crumbs">${p.most_recent_team_id ? `<a href="#/team/${p.most_recent_team_id}">${esc(p.most_recent_team_name)}</a> / ` : ''}${esc(p.name)}</div>
     <div class="head">${photo(id, 'logo')}<div><h1>${esc(p.name)} ${p.jersey_number ? `<span class="mute">#${esc(p.jersey_number)}</span>` : ''}</h1>
-      <div class="mute">${p.most_recent_team_id ? `<a class="tm" href="#/team/${p.most_recent_team_id}"><img src="${logo(p.most_recent_team_id)}" alt="">${esc(p.most_recent_team_name)}</a> · ` : ''}${esc(posName)}${p.rookie === '1' ? ' · Rookie' : ''}</div>
+      <div class="mute pline">${p.most_recent_team_id ? `<a class="tm" href="#/team/${p.most_recent_team_id}"><img src="${logo(p.most_recent_team_id)}" alt="">${esc(p.most_recent_team_name)}</a> <span>· ` : '<span>'}${esc(posName)}${p.rookie === '1' ? ' · Rookie' : ''}</span></div>
       <div class="mute small">${bio}${from ? `<br>${from}` : ''}</div></div>
       <a class="chip sp" href="#/compare?a=${esc(id)}">Compare with…</a></div>
     <!--overview--><div class="x-ptop">${line ? `<section class="x-sec">${line}</section>` : ''}${how}${facts.length ? `<section class="x-sec"><h2 class="x-h"><span>Fun facts</span></h2>${facts.slice(0, 5).map(x => `<div class="x-fact">${x}</div>`).join('')}</section>` : ''}${l5}</div>`;

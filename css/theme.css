@@ -1,6 +1,6 @@
 /* Theme: "Navy Standard" — navy on white, square and official. Source Sans 3 throughout, hairlines instead of shadows,
    solid navy for whatever is selected. Loaded last so it restyles everything before it. */
-:root{--bg:#fff;--panel:#fff;--panel2:#f3f5f9;--line:#e3e7ee;--soft:#edf0f5;--text:#101c33;--mute:#56617a;--acc:#12305f;--acc2:#12305f;--bad:#c8102e;--tint:#eef2f9;--ctl:#a9b4c8;--r:4px}
+:root{--bg:#fff;--panel:#fff;--panel2:#f3f5f9;--line:#e3e7ee;--soft:#edf0f5;--text:#101c33;--mute:#56617a;--acc:#12305f;--acc2:#12305f;--bad:#c8102e;--away:#c8102e;--tint:#eef2f9;--ctl:#a9b4c8;--r:4px}
 body{font-family:'Source Sans 3',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px}
 h1{letter-spacing:-.01em;font-weight:700}
 /* top bar */
@@ -103,7 +103,7 @@ tr.fav td.stk,tr.fav td{background:var(--tint)}tr.fav td:first-child{box-shadow:
 .n-t td{background:none!important}
 /* computer: one narrow, centred column so lines stay short and tables stay compact */
 @media(min-width:901px){
-  :root{--page:900px;--edge:max(18px,calc((100vw - var(--page))/2 + 18px))}
+  :root{--page:1200px;--edge:max(18px,calc((100vw - var(--page))/2 + 18px))}
   main{max-width:var(--page)}
   .top{padding-left:var(--edge);padding-right:var(--edge)}
   .sbwrap{max-width:calc(var(--page) - 36px);margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
@@ -257,3 +257,88 @@ main h2:not(.x-h):not(.n-h){margin:24px 0 12px}
   .head,.crumbs:has(+ .head),.sk.b{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
   .season-note{font-size:13px;padding:8px 12px}
 }
+
+/* ===== After the 1 January audit ===== */
+html[data-theme=a]{--away:#ff7a7d}
+.win{color:var(--acc)}
+.cmp-row .bar i{background:var(--ctl)!important}.cmp-row b.win + .bar i{background:var(--acc)!important}
+.leader i.stars{width:46px;flex:none;color:var(--acc);letter-spacing:1px}
+.game .row small{font-weight:400;font-size:12px;color:var(--mute);margin-left:4px;white-space:nowrap}
+.note{background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:12px 16px;margin-bottom:16px}
+.prose{max-width:680px;font-size:16px;line-height:1.6}.prose p{margin:0 0 12px}
+.head .pline{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.x-who.x-tm img{box-shadow:none}
+.foot .puck{background:#fff}
+#footTeams a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n-story img{object-position:center}
+.dd>a[role=button]{cursor:pointer}
+/* homepage sections below your team */
+.n-hl{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--text)}.n-story+.n-hl{margin-top:16px}
+.n-hl b{display:block;font-size:16px;line-height:21px;font-weight:600}.n-hl small{font-size:13px;color:var(--mute)}
+.n-hl:hover b,.n-hot:hover b,.n-ld a:hover b{color:var(--acc)}
+.n-more .n-sec{padding-top:24px}
+.n-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.n-ld h3{margin:0;padding:6px 0;font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;border-bottom:1px solid var(--line);color:var(--mute)}
+.n-ld>a{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--soft);color:var(--text)}
+.n-ld img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;background:var(--panel2);flex:none}
+.n-ld span{flex:1;min-width:0}.n-ld b{display:block;font-size:15px;line-height:18px;font-weight:600}.n-ld small{font-size:12px;color:var(--mute)}
+.n-ld em{font-style:normal;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;color:var(--acc)}
+.n-hot{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--text)}.n-hot img{width:48px;height:48px;object-fit:contain;flex:none}
+.n-hot b{display:block;font-size:16px;line-height:20px;font-weight:700}.n-hot small{font-size:14px;color:var(--mute)}
+.n-div{align-self:start}.n-div th,.n-div th.l{font-size:13px}.n-more .n-div th:not(.l){width:40px}
+.n-div th.l{font-weight:700;color:var(--text)}.n-div td{height:40px;font-size:15px}.n-div td.l{overflow:hidden;text-overflow:ellipsis;max-width:0}
+.n-div tr.line td{border-top:2px solid var(--acc)}
+.n-clubs{display:grid;grid-template-columns:repeat(15,1fr);gap:8px;padding-top:4px}
+.n-clubs a{display:grid;place-items:center;aspect-ratio:1;border-radius:4px}.n-clubs a:hover{background:var(--tint)}.n-clubs img{width:80%;height:80%;object-fit:contain}
+/* playoffs bracket */
+.champ{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:24px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:4px;color:var(--text)}
+.champ img{width:64px;height:64px;object-fit:contain}.champ small{display:block;font-size:14px;color:var(--mute)}.champ b{font-size:24px;line-height:28px}
+.bk section{min-width:0}.bk-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bk .game .row{font-size:14px}.bk .game .row img{width:22px;height:22px}.bk .game .row b{font-size:16px}.bk .ft{display:flex;gap:8px;flex-wrap:wrap}
+.bk .ft a{padding:2px 0}
+@media(min-width:901px){
+  .bk.tree{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:32px}
+  .bk.tree section{display:flex;flex-direction:column}.bk.tree h2{font-size:15px!important;margin:0 0 12px!important;min-height:24px;border:0;padding:0;white-space:nowrap}
+  .bk.tree .bk-c{flex:1;display:flex;flex-direction:column;gap:0}
+  .bk.tree .bk-m{flex:1;display:flex;align-items:center;position:relative;padding:6px 0}.bk.tree .bk-m .game{width:100%}
+  .bk.tree section:not(:last-child) .bk-m::after{content:"";position:absolute;right:-16px;width:16px;border:0 solid var(--ctl)}
+  .bk.tree section:not(:last-child) .bk-m:nth-child(odd)::after{top:50%;bottom:0;border-top-width:1px;border-right-width:1px}
+  .bk.tree section:not(:last-child) .bk-m:nth-child(even)::after{bottom:50%;top:0;border-bottom-width:1px;border-right-width:1px}
+  .bk.tree section:not(:first-child) .bk-m::before{content:"";position:absolute;left:-16px;width:16px;top:50%;border-top:1px solid var(--ctl)}
+  /* tables use the page width */
+  .x-sec:has(>.x-st),.x-sec:has(>.x-po),.x-tip,.x-fit,.x-filt{max-width:none}
+  .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.st-grid .x-sec{margin:0}
+  .x-t.x-st th:not(.l),.x-t.x-st td:not(.l){width:46px}.x-t.x-st .w2{width:64px!important}
+  .x-po th:nth-child(2),.x-po th:nth-child(3),.x-po th:nth-child(4){width:120px}
+  .x-fit th:not(.stk):not(.l),.x-fit td:not(.stk):not(.l){width:110px}
+}
+@media(max-width:900px){
+  .xw,.n-wide{display:none}
+  .n-four{grid-template-columns:minmax(0,1fr);gap:16px}.n-hot{padding:4px 0}
+  .n-clubs{grid-template-columns:repeat(6,1fr)}
+  .vh .tabs{margin-bottom:16px}
+}
+@media(min-width:901px) and (max-width:1100px){.n-four{grid-template-columns:1fr 1fr}.st-grid{grid-template-columns:1fr}}
+
+.n-two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.foot .brand span:nth-child(2){color:#fff}
+.card>img.logo{width:120px;height:150px;object-fit:cover;object-position:top}
+.x-fit th:first-child:not(.stk),.x-fit td:first-child:not(.stk){width:44px!important}
+@media(max-width:900px){.n-more .games .game:nth-child(n+5){display:none}}
+.grid>.x-sec,.grid>.card{margin-top:0}
+@media(min-width:901px) and (max-width:1100px){.g3:has(>.pad0){grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.card svg[viewBox^="0 0 800"] text{font-size:16px}}
+#app .cmp-row .bar{padding:0;margin:0;overflow:hidden}
+html[data-theme=c] .n-more{display:grid;gap:24px;margin-top:24px}
+@media(min-width:901px){html[data-theme=c] nav>a,html[data-theme=c] .dd>a{padding-left:8px;padding-right:8px}}
+/* in-between widths: the menu and the teams panel stay on screen */
+@media(min-width:901px) and (max-width:1280px){
+  .dd:has(>.mega){position:static}
+  .menu.mega{left:18px;right:18px;width:auto;max-width:780px;margin:0 auto}
+}
+@media(min-width:901px) and (max-width:1020px){
+  .top{gap:6px;padding-left:12px;padding-right:12px}.top .brand{font-size:17px}
+  nav>a,.dd>a{padding:0 6px!important;font-size:14px}.search-btn kbd{display:none}#seasonSel{max-width:96px}
+}
+@media(max-width:350px){.top{gap:4px;padding:0 8px}.top .brand{font-size:15px}.top .puck{display:none}#seasonSel{max-width:88px}}
+@media(min-width:901px){.sbwrap{width:100%}}

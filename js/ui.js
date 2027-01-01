@@ -7,7 +7,11 @@ export const tm = (id, name) => `<a class="tm" href="#/team/${esc(id)}"><img loa
 export const pl = (id, name) => `<a href="#/player/${esc(id)}">${esc(name)}</a>`;
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export const dstr = (ymd, o = { weekday: 'short', month: 'short', day: 'numeric' }) => ymd ? new Date(ymd + 'T12:00:00').toLocaleDateString(undefined, o) : '';
-export const tstr = iso => iso ? new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
+export const tstr = iso => iso ? new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
+// start time as a number, so games in different time zones sort correctly
+export const when = g => g.iso ? new Date(g.iso).getTime() : new Date(g.date + 'T12:00:00').getTime();
+// the feed writes records as W-L-OTL-SOL; show them as W-L-OTL everywhere
+export const rec3 = s => { const p = String(s ?? '').split('-').map(Number); return p.length === 4 && !p.some(isNaN) ? `${p[0]}-${p[1]}-${p[2] + p[3]}` : String(s ?? ''); };
 export const shift = (ymd, n) => { const d = new Date(ymd + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 export const pct = (a, b) => b ? (a / b * 100).toFixed(1) : '0.0';
 
@@ -28,12 +32,14 @@ export const statusText = g => isLive(g) ? `● LIVE ${g.clock || g.text}` : sta
 export const result = (g, t) => { const me = g.h == t ? g.hg : g.vg, op = g.h == t ? g.vg : g.hg; return me > op ? 'W' : /OT|SO/i.test(g.text) ? 'O' : 'L'; };
 
 export const fav = () => localStorage.getItem('fav') || '';
-export function gameCard(g) {
+// opts.date === false hides the date; opts.rec is {teamId: '25-5-0'}
+export function gameCard(g, opts) {
+  const o = typeof opts === 'object' ? opts : {}, r = id => o.rec?.[id] ? ` <small>${esc(o.rec[id])}</small>` : '';
   const s = started(g), hw = s && g.hg > g.vg, vw = s && g.vg > g.hg;
   return `<a class="game ${isLive(g) ? 'live' : ''} ${fav() && (g.h == fav() || g.v == fav()) ? 'fav' : ''}" href="#/game/${g.id}">
-    <div class="st"><span>${esc(statusText(g))}</span><span>${dstr(g.date)}</span></div>
-    <div class="row ${isFinal(g) && !vw ? 'lose' : ''}"><img src="${logo(g.v)}" alt=""><span>${esc(g.vn)}</span><b>${s ? g.vg : ''}</b></div>
-    <div class="row ${isFinal(g) && !hw ? 'lose' : ''}"><img src="${logo(g.h)}" alt=""><span>${esc(g.hn)}</span><b>${s ? g.hg : ''}</b></div>
+    <div class="st"><span>${esc(statusText(g))}</span>${o.date === false ? '' : `<span>${dstr(g.date)}</span>`}</div>
+    <div class="row ${isFinal(g) && !vw ? 'lose' : ''}"><img src="${logo(g.v)}" alt=""><span>${esc(g.vn)}${r(g.v)}</span><b>${s ? g.vg : ''}</b></div>
+    <div class="row ${isFinal(g) && !hw ? 'lose' : ''}"><img src="${logo(g.h)}" alt=""><span>${esc(g.hn)}${r(g.h)}</span><b>${s ? g.hg : ''}</b></div>
     <div class="ft"><div data-sc="${g.id}"></div>${esc(g.venue || '')}${g.att ? ` · ${g.att.toLocaleString()} fans` : ''}</div></a>`;
 }
 
@@ -76,14 +82,15 @@ export function mountTable(el, cfg) {
 /* Bar + cumulative line chart over a sequence of games. pts: [{v, tip, href}] */
 export function seqChart(pts, { h = 150, line = true, color = 'var(--acc)' } = {}) {
   if (!pts.length) return '<div class="empty">No games yet.</div>';
-  const W = 800, pad = 22, n = pts.length, bw = (W - pad * 2) / n;
-  const vals = pts.map(p => p.v), maxAbs = Math.max(1, ...vals.map(Math.abs)), neg = vals.some(v => v < 0);
-  const base = neg ? h / 2 : h - 14, scale = (neg ? h / 2 - 10 : h - 26) / maxAbs;
-  let cum = 0; const cums = vals.map(v => cum += v);
-  const cmax = Math.max(1, ...cums.map(Math.abs)), cs = (neg ? h / 2 - 10 : h - 26) / cmax;
+  const W = 800, pad = 22, padR = line ? 64 : 22, n = pts.length, bw = (W - pad - padR) / n, top = 12, foot = 10;
+  let cum = 0; const vals = pts.map(p => p.v), cums = vals.map(v => cum += v);
+  // the zero line sits where the data needs it, so there is no dead space above or below
+  const up = Math.max(1, ...vals), down = Math.max(0, ...vals.map(v => -v)), room = h - top - foot, neg = down > 0;
+  const scale = room / (up + down), base = top + up * scale;
+  const cs = Math.min((base - top) / Math.max(1, ...cums), cums.some(c => c < 0) ? (h - foot - base) / Math.max(...cums.map(c => -c)) : Infinity);
   const bars = pts.map((p, i) => { const bh = Math.abs(p.v) * scale; return `<a href="${p.href || 'javascript:void 0'}"><rect data-tip="${esc(p.tip)}" x="${pad + i * bw + 1}" y="${p.v >= 0 ? base - bh : base}" width="${Math.max(1, bw - 2)}" height="${Math.max(bh, 1.5)}" rx="1.5" fill="${p.v < 0 ? 'var(--bad)' : p.color || color}" opacity=".85"/><rect data-tip="${esc(p.tip)}" x="${pad + i * bw}" y="0" width="${bw}" height="${h}" fill="transparent"/></a>`; }).join('');
   const path = cums.map((c, i) => `${i ? 'L' : 'M'}${(pad + i * bw + bw / 2).toFixed(1)},${(base - c * cs).toFixed(1)}`).join('');
-  return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto"><line x1="${pad}" x2="${W - pad}" y1="${base}" y2="${base}" stroke="var(--line)"/>${bars}${line ? `<path d="${path}" fill="none" stroke="var(--text)" stroke-width="2" pointer-events="none"/><text x="${W - pad}" y="12" text-anchor="end">cumulative: ${cum > 0 && neg ? '+' : ''}${Math.round(cum * 100) / 100}</text>` : ''}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto"><line x1="${pad}" x2="${W - padR}" y1="${base}" y2="${base}" stroke="var(--line)"/>${bars}${line ? `<path d="${path}" fill="none" stroke="var(--text)" stroke-width="2" pointer-events="none"/><text x="${W - padR + 4}" y="${(base - cum * cs + 5).toFixed(1)}" style="font-size:15px;font-weight:700;fill:var(--text)">${cum > 0 && neg ? '+' : ''}${Math.round(cum * 100) / 100}</text>` : ''}</svg>`;
 }
 
 /* Scatter plot. pts: [{x,y,tip,href,color}] */
@@ -138,11 +145,14 @@ export function flowChart(events, { H, V, name }) {
   const ev = events.filter(e => (e.event === 'shot' && !e.game_goal_id) || e.event === 'goal').map(e => ({ t: sec(e), home: e.home === '1', goal: e.event === 'goal', e })).sort((a, b) => a.t - b.t);
   const W = 800, h = 220, pl = 28, pr = 64, pb = 20, T = Math.max(3600, ...ev.map(e => e.t)), cnt = { true: 0, false: 0 }, path = { true: '', false: '' }, dots = [];
   const my = Math.max(1, ev.filter(e => e.home).length, ev.filter(e => !e.home).length), X = t => pl + t / T * (W - pl - pr), Y = y => h - pb - y / my * (h - pb - 10);
-  for (const e of ev) { const n = ++cnt[e.home]; path[e.home] += `H${X(e.t).toFixed(1)}V${Y(n).toFixed(1)}`; if (e.goal) dots.push(`<circle data-tip="${esc(`GOAL ${e.home ? H.code : V.code} — ${name(e.e) || ''} · P${e.e.period_id} ${e.e.time_formatted || e.e.time}`)}" cx="${X(e.t)}" cy="${Y(n)}" r="6" fill="${e.home ? 'var(--acc)' : 'var(--acc2)'}" stroke="#fff" stroke-width="2"/>`); }
+  for (const e of ev) { const n = ++cnt[e.home]; path[e.home] += `H${X(e.t).toFixed(1)}V${Y(n).toFixed(1)}`; if (e.goal) dots.push(`<circle data-tip="${esc(`GOAL ${e.home ? H.code : V.code} — ${name(e.e) || ''} · P${e.e.period_id} ${e.e.time_formatted || e.e.time}`)}" cx="${X(e.t)}" cy="${Y(n)}" r="6" fill="${e.home ? 'var(--acc)' : 'var(--away)'}" stroke="#fff" stroke-width="2"/>`); }
   const per = []; for (let t = 0, i = 1; t < T; t += 1200, i++) per.push(`<line x1="${X(t)}" x2="${X(t)}" y1="6" y2="${h - pb}" stroke="var(--line)"/><text x="${X(Math.min(T, t + 1200) / 2 + t / 2)}" y="${h - 5}" text-anchor="middle">${i > 3 ? 'OT' : 'Period ' + i}</text>`);
   return `<svg viewBox="0 0 ${W} ${h}" style="width:100%;height:auto">${per.join('')}<line x1="${pl}" x2="${W - pr}" y1="${h - pb}" y2="${h - pb}" stroke="var(--mute)"/>
-    ${[[true, 'var(--acc)', H], [false, 'var(--acc2)', V]].map(([k, col, T2]) => `<path d="M${X(0)},${Y(0)}${path[k]}H${X(T)}" fill="none" stroke="${col}" stroke-width="2.5"/><text x="${W - pr + 5}" y="${Y(cnt[k]) + 3}" style="fill:${col};font-weight:700">${esc(T2.code)} ${cnt[k]}</text>`).join('')}${dots.join('')}</svg>`;
+    ${[[true, 'var(--acc)', H], [false, 'var(--away)', V]].map(([k, col, T2]) => `<path d="M${X(0)},${Y(0)}${path[k]}H${X(T)}" fill="none" stroke="${col}" stroke-width="2.5"/><text x="${W - pr + 5}" y="${Y(cnt[k]) + 3}" style="fill:${col};font-weight:700">${esc(T2.code)} ${cnt[k]}</text>`).join('')}${dots.join('')}</svg>`;
 }
 
-export const cmpRow = (l, a, b, low) => { const x = num(a), y = num(b), mx = Math.max(Math.abs(x), Math.abs(y), .0001), w = x === y ? '' : (low ? x < y : x > y) ? 'a' : 'b';
-  return `<div class="cmp-row"><div class="a"><b style="${w === 'a' ? 'color:var(--acc)' : ''}">${esc(a)}</b><span class="bar"><i style="width:${Math.abs(x) / mx * 100}%"></i></span></div><div class="lab">${l}</div><div class="b"><b style="${w === 'b' ? 'color:var(--acc2)' : ''}">${esc(b)}</b><span class="bar"><i style="width:${Math.abs(y) / mx * 100}%"></i></span></div></div>`; };
+// Longer bar = better. Lower-is-better stats (goals against, league rank) are flipped; a minus value never beats a plus.
+export const cmpRow = (l, a, b, low) => { const x = num(a), y = num(b), w = x === y ? '' : (low ? x < y : x > y) ? 'a' : 'b', lo = Math.min(x, y), hi = Math.max(x, y);
+  const wd = v => x === y ? 100 : lo < 0 ? Math.max(4, (v - lo) / (hi - lo) * 100) : low ? (v ? lo / v * 100 : 100) : v / hi * 100;
+  return `<div class="cmp-row"><div class="a"><b class="${w === 'a' ? 'win' : ''}">${esc(a)}</b><span class="bar"><i style="width:${wd(x)}%"></i></span></div><div class="lab">${l}</div><div class="b"><b class="${w === 'b' ? 'win' : ''}">${esc(b)}</b><span class="bar"><i style="width:${wd(y)}%"></i></span></div></div>`; };
+export const cmpText = (l, a, b) => `<div class="cmp-row"><div class="a"><b>${esc(a)}</b></div><div class="lab">${l}</div><div class="b"><b>${esc(b)}</b></div></div>`;

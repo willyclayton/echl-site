@@ -1,0 +1,9 @@
+# GitHub Pages builds the site with this file. Everything listed here stays in the repo but off the public site.
+exclude:
+  - "*.md"
+  - "*.csv"
+  - research
+  - mockups
+  - scripts
+  - meetings/12-30-*
+  - meetings/*/*.md

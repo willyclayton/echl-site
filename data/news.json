@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-30T13:37:33.160Z",
+ "updated": "2027-01-01T17:19:00.504Z",
  "source": "https://echl.com/news",
  "items": [
+  {
+   "title": "ECHL Today - Jan. 1",
+   "url": "https://echl.com/news/2027/01/echl-today-jan-1",
+   "date": "2027-01-01",
+   "image": "https://echl.imgix.net/production/echl/post/12745/featured_image/48908e5d-9add-4612-b403-5acc594f241f/today010127.jpg?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=0fac55a28369013786061efece846548"
+  },
+  {
+   "title": "ECHL Transactions - Dec. 31",
+   "url": "https://echl.com/news/2026/12/echl-transactions-dec-31",
+   "date": "2026-12-31",
+   "image": "https://echl.imgix.net/production/echl/post/12744/featured_image/8994df3b-4427-4b21-922f-9e2c344613d7/transactions123126.jpg?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=1de19708dfee849d6389340256fc48be"
+  },
+  {
+   "title": "ECHL Today - Dec. 31",
+   "url": "https://echl.com/news/2026/12/echl-today-dec-31",
+   "date": "2026-12-31",
+   "image": "https://echl.imgix.net/production/echl/post/12743/featured_image/053db284-7282-478f-a3ce-a158950e5685/today123126.jpg?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=3bce16e91afe7bf8cf081b6881ac8ffb"
+  },
+  {
+   "title": "ECHL Transactions - Dec. 30",
+   "url": "https://echl.com/news/2026/12/echl-transactions-dec-30",
+   "date": "2026-12-30",
+   "image": "https://echl.imgix.net/production/echl/post/12742/featured_image/c58362b2-0a1b-4b31-b709-de198ce68aeb/transactions123026.jpg?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=ed1f37c8ef047ba45197c8c06d252dd6"
+  },
+  {
+   "title": "Rosters announced for 2027 ECHL All-Star Classic",
+   "url": "https://echl.com/news/2026/12/rosters-announced-for-2027-echl-all-star-classic",
+   "date": "2026-12-30",
+   "image": "https://echl.imgix.net/production/echl/post/12741/featured_image/50f12147-8960-4497-96a2-0af9771a0933/img-5072.png?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=7067613fa3da70c373ab4e2e6479c0e2"
+  },
   {
    "title": "ECHL Today - Dec. 30",
    "url": "https://echl.com/news/2026/12/echl-today-dec-30",

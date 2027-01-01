@@ -8,6 +8,8 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 
 | Date | What | Why |
 |---|---|---|
+| 2027-01-01 | Fix everything from the site audit: bugs, navigation, polish, wider pages, and a fuller homepage. My team stays on top, then headlines, games, leaders, standings and teams. Replaces the "one story" homepage. | Will: the site looked sparse, and it has to be polished enough to sell to the ECHL. |
+| 2027-01-01 | Planning files stay in the repo but off the public site, except the V8 voting page while the vote is open. | Will, from the audit: visitors could open them. |
 | 2026-12-31 | Score strip no longer scrolls by itself; it opens on today and the arrows move it by whole cards. Reverses the round 3 auto-scroll decision. | Will, after the site review: the drift cut cards in half and hid today's label. |
 | 2026-12-31 | Player page opens on an Overview tab (stat line, How good is he?, fun facts, last five); Career, Game log and Splits sit beside it under the header. | Will, after the site review: the tabs were a full screen down the page. |
 | 2026-12-30 | Theme is "Navy Standard" (navy on white, square, Source Sans) and the homepage is "My team" (your team, next and last game, playoff race top four, one story). Replaces the League modernised theme and the round 3 homepage order. | Will's pick from V7; the judges' panel put Navy Standard first and My team joint first. |
@@ -55,22 +57,12 @@ Waiting on [V7](meetings/12-30-v7-meeting/README.md) ([mock-ups](meetings/12-30-
 - [ ] Jake to confirm Will's V7 picks now live: Navy Standard theme and the My team homepage
 - [ ] Vote on the V8 look: five themes A to E, each tryable on the live site ([voting page](meetings/12-31-v8-meeting/mockups.html), [Jake's checklist](JAKE-REVIEW.md))
 
-From the 1 January site audit (Claude's suggestions, not decided yet):
+Left from the 1 January site audit (everything else shipped):
 
-- [ ] Fuller homepage: keep My team on top, then tonight's games, headlines, league leaders with headshots, all four divisions, hot streaks, team logos
-- [ ] Wider page on computers, with tables that fill it
-- [ ] Publish only the site files; keep planning files elsewhere
-- [ ] Game flow, shot map: a different colour for each team
-- [ ] Goalie tables: drop the "Totals" and "Empty Net" rows
-- [ ] Player rankings: leave goalies out of the forwards group
-- [ ] Schedule: sort games by actual start time; show the time zone
-- [ ] Player page: show something useful when a player has no games this season
-- [ ] News: refresh automatically
-- [ ] Compare: start with two players filled in; fix the bar lengths
-- [ ] Navigation: Home link, highlight the section on game and player pages, Back returns to the same spot
-- [ ] Kelly Cup Playoffs as a real bracket
-- [ ] Small polish: third star, player header line, cut-off tables, repeated dates, footer logo, season picker
-- [ ] About, contact and privacy pages; own web address; share picture
+- [ ] News: refresh automatically. echl.com refuses GitHub's servers, so it has to run from one of our computers
+- [ ] Own web address (needs one of us to buy it)
+- [ ] Contact address for the About page (needs one we are happy to publish)
+- [ ] When the V8 vote closes, take the voting page off the public site too (add `meetings` to `_config.yml`)
 
 Later:
 

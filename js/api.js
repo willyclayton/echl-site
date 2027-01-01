@@ -24,7 +24,7 @@ function jsonp(params, ttl = 300) {
 }
 const kit = (view, extra, key, ttl) => jsonp({ feed: 'modulekit', view, ...extra }, ttl).then(d => d?.SiteKit?.[key]);
 const feedRows = d => (d?.[0]?.sections || []).flatMap(s => s.data || []).map(x => ({ ...x.row, team_id: x.prop?.team_name?.teamLink || x.prop?.team_code?.teamLink }));
-const players = (season, position, team, ttl) => jsonp({ feed: 'statviewfeed', view: 'players', season, team: team || 'all', position, rookies: 0, statsType: 'standard', sort: position === 'goalies' ? 'gaa' : 'points', qualified: 'all', limit: 2500, first: 0, league_id: 1, site_id: 0 }, ttl).then(feedRows);
+const players = (season, position, team, ttl) => jsonp({ feed: 'statviewfeed', view: 'players', season, team: team || 'all', position, rookies: 0, statsType: 'standard', sort: position === 'goalies' ? 'gaa' : 'points', qualified: 'all', limit: 2500, first: 0, league_id: 1, site_id: 0 }, ttl).then(feedRows).then(r => r.filter(x => x.player_id && !/^\s*(totals|empty net)\s*$/i.test(x.name || ''))); // the feed adds filler rows to team tables
 
 export const api = {
   news: () => (api._news ||= fetch('data/news.json').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }))),

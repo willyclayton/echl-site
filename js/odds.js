@@ -1,6 +1,6 @@
 // Playoff chances: a simple team rating from results so far, then the rest of the season played out many times.
 // Assumes the top four teams in each division qualify. A fan-built estimate, not an official number.
-import { num, G, isFinal } from './ui.js?v=8';
+import { num, G, isFinal } from './ui.js?v=9';
 
 let memo = { key: '', val: null };
 export function playoffOdds(st, sched, sims = 3000) {

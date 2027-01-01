@@ -9,14 +9,19 @@
 <meta property="og:title" content="Hockey Explorer — unofficial ECHL scores, stats &amp; standings">
 <meta property="og:description" content="Live scores, standings, stats, game centres and player deep-dives for the ECHL. Fan-made and unofficial.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://willyclayton.github.io/echl-site/">
+<meta property="og:image" content="https://willyclayton.github.io/echl-site/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23002d72'/%3E%3Cellipse cx='32' cy='36' rx='20' ry='10' fill='%23e03a3e'/%3E%3Cellipse cx='32' cy='29' rx='20' ry='10' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://lscluster.hockeytech.com">
 <link rel="preconnect" href="https://assets.leaguestat.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=10">
-<link rel="stylesheet" href="css/v4.css?v=1">
-<link rel="stylesheet" href="css/theme.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/v4.css?v=2">
+<link rel="stylesheet" href="css/theme.css?v=7">
 <script>/* try-out themes: add ?theme=a (a to e) to the address */(function(){var t=new URLSearchParams(location.search).get('theme');if(t&&/^[a-e]$/.test(t)){var l=document.createElement('link');l.rel='stylesheet';l.href='css/themes/'+t+'.css';document.head.appendChild(l);document.documentElement.dataset.theme=t}})()</script>
 </head>
 <body>
@@ -25,13 +30,14 @@
   <a class="brand" href="#/" aria-label="Hockey Explorer home"><span class="puck"></span><span>Hockey</span><b>Explorer</b><small>unofficial ECHL</small></a>
   <button id="menuBtn" class="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav id="nav" aria-label="Main">
+    <a href="#/" data-nav="home">Home</a>
     <a href="#/scores" data-nav="scores">Scores</a>
     <a href="#/schedule" data-nav="schedule">Schedule</a>
     <a href="#/standings" data-nav="standings">Standings</a>
     <a href="#/stats" data-nav="stats">Stats</a>
     <div class="dd"><a href="#/teams" data-nav="teams">Teams <i>▾</i></a><div class="menu mega" id="teamMenu"></div></div>
-    <div class="dd"><a href="#/league" data-nav="more">More <i>▾</i></a><div class="menu">
-      <a href="#/playoffs">Kelly Cup Playoffs</a><a href="#/league">League records &amp; trends</a><a href="#/compare">Compare players</a><a href="#/compare?mode=teams">Compare teams</a><a href="#/transactions">Transactions</a><a href="#/standings?tab=playoffs">Playoff chances</a><a href="#/stats?tab=streaks">Scoring streaks</a></div></div>
+    <div class="dd"><a role="button" tabindex="0" aria-haspopup="true" data-nav="more">More <i>▾</i></a><div class="menu">
+      <a href="#/playoffs">Kelly Cup Playoffs</a><a href="#/league">League records &amp; trends</a><a href="#/compare">Compare players</a><a href="#/compare?mode=teams">Compare teams</a><a href="#/transactions">Transactions</a><a href="#/standings?tab=playoffs">Playoff chances</a><a href="#/about">About</a></div></div>
     <a href="#/news" data-nav="news">News</a>
   </nav>
   <div class="tools">
@@ -52,7 +58,7 @@
     <div class="about"><a class="brand" href="#/"><span class="puck"></span><span>Hockey</span><b>Explorer</b></a>
       <p>A fan-made way to explore the ECHL: live scores, standings, stats and game detail, with every number a click away from the story behind it.</p></div>
     <div><h4>Explore</h4><a href="#/scores">Scores</a><a href="#/schedule">Schedule</a><a href="#/standings">Standings</a><a href="#/stats">Player stats</a><a href="#/news">News</a></div>
-    <div><h4>Go deeper</h4><a href="#/standings?tab=playoffs">Playoff chances</a><a href="#/league">Records &amp; trends</a><a href="#/compare">Compare players</a><a href="#/playoffs">Kelly Cup Playoffs</a><a href="#/transactions">Transactions</a></div>
+    <div><h4>Go deeper</h4><a href="#/standings?tab=playoffs">Playoff chances</a><a href="#/league">Records &amp; trends</a><a href="#/compare">Compare players</a><a href="#/playoffs">Kelly Cup Playoffs</a><a href="#/transactions">Transactions</a><a href="#/about">About &amp; privacy</a></div>
     <div class="fteams"><h4>Teams</h4><div id="footTeams"></div></div>
   </div>
   <div class="legal">Unofficial and fan-made — not affiliated with or endorsed by the ECHL or its teams. Statistics come from the league's public stats feed; news headlines link to the original stories on echl.com. Team names and logos belong to their owners.</div>
@@ -70,6 +76,6 @@
     <div id="paletteResults" class="palette-results"></div>
   </div>
 </div>
-<script type="module" src="js/app.js?v=15"></script>
+<script type="module" src="js/app.js?v=16"></script>
 </body>
 </html>

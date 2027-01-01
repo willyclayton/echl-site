@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /echl-site/meetings/
+Allow: /
+Sitemap: https://willyclayton.github.io/echl-site/sitemap.xml
