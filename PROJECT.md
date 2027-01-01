@@ -55,6 +55,23 @@ Waiting on [V7](meetings/12-30-v7-meeting/README.md) ([mock-ups](meetings/12-30-
 - [ ] Jake to confirm Will's V7 picks now live: Navy Standard theme and the My team homepage
 - [ ] Vote on the V8 look: five themes A to E, each tryable on the live site ([voting page](meetings/12-31-v8-meeting/mockups.html), [Jake's checklist](JAKE-REVIEW.md))
 
+From the 1 January site audit (Claude's suggestions, not decided yet):
+
+- [ ] Fuller homepage: keep My team on top, then tonight's games, headlines, league leaders with headshots, all four divisions, hot streaks, team logos
+- [ ] Wider page on computers, with tables that fill it
+- [ ] Publish only the site files; keep planning files elsewhere
+- [ ] Game flow, shot map: a different colour for each team
+- [ ] Goalie tables: drop the "Totals" and "Empty Net" rows
+- [ ] Player rankings: leave goalies out of the forwards group
+- [ ] Schedule: sort games by actual start time; show the time zone
+- [ ] Player page: show something useful when a player has no games this season
+- [ ] News: refresh automatically
+- [ ] Compare: start with two players filled in; fix the bar lengths
+- [ ] Navigation: Home link, highlight the section on game and player pages, Back returns to the same spot
+- [ ] Kelly Cup Playoffs as a real bracket
+- [ ] Small polish: third star, player header line, cut-off tables, repeated dates, footer logo, season picker
+- [ ] About, contact and privacy pages; own web address; share picture
+
 Later:
 
 - [ ] Show NHL / AHL affiliation
