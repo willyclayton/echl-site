@@ -8,6 +8,7 @@ Rule of thumb: decide it before building it (small fixes excepted), and change o
 
 | Date | What | Why |
 |---|---|---|
+| 2027-01-01 | Headlines refresh every morning at 7:00 from a scheduled job on Will's Mac. | echl.com refuses GitHub's servers. |
 | 2027-01-01 | Fix everything from the site audit: bugs, navigation, polish, wider pages, and a fuller homepage. My team stays on top, then headlines, games, leaders, standings and teams. Replaces the "one story" homepage. | Will: the site looked sparse, and it has to be polished enough to sell to the ECHL. |
 | 2027-01-01 | Planning files stay in the repo but off the public site, except the V8 voting page while the vote is open. | Will, from the audit: visitors could open them. |
 | 2026-12-31 | Score strip no longer scrolls by itself; it opens on today and the arrows move it by whole cards. Reverses the round 3 auto-scroll decision. | Will, after the site review: the drift cut cards in half and hid today's label. |
@@ -59,7 +60,6 @@ Waiting on [V7](meetings/12-30-v7-meeting/README.md) ([mock-ups](meetings/12-30-
 
 Left from the 1 January site audit (everything else shipped):
 
-- [ ] News: refresh automatically. echl.com refuses GitHub's servers, so it has to run from one of our computers
 - [ ] Own web address (needs one of us to buy it)
 - [ ] Contact address for the About page (needs one we are happy to publish)
 - [ ] When the V8 vote closes, take the voting page off the public site too (add `meetings` to `_config.yml`)
