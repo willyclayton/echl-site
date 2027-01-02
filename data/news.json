@@ -1,7 +1,13 @@
 {
- "updated": "2027-01-02T03:06:09.063Z",
+ "updated": "2027-01-02T13:18:34.240Z",
  "source": "https://echl.com/news",
  "items": [
+  {
+   "title": "ECHL Today - Jan. 2",
+   "url": "https://echl.com/news/2027/01/echl-today-jan-2",
+   "date": "2027-01-02",
+   "image": "https://echl.imgix.net/production/echl/post/12748/featured_image/ed498150-bfeb-4909-b20e-b4216279258f/today010227.jpg?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=4004acfc10229cdae62b88a2d24d40f2"
+  },
   {
    "title": "ECHL Transactions - Jan. 1",
    "url": "https://echl.com/news/2027/01/echl-transactions-jan-1",
