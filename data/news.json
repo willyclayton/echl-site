@@ -1,7 +1,19 @@
 {
- "updated": "2027-01-01T17:19:00.504Z",
+ "updated": "2027-01-02T03:06:09.063Z",
  "source": "https://echl.com/news",
  "items": [
+  {
+   "title": "ECHL Transactions - Jan. 1",
+   "url": "https://echl.com/news/2027/01/echl-transactions-jan-1",
+   "date": "2027-01-01",
+   "image": "https://echl.imgix.net/production/echl/post/12747/featured_image/5a455dfb-ea7c-4cb0-9408-a974ba50d5b4/transactions010127.jpg?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=d9707643d3cdd287c13ca223783a5e68"
+  },
+  {
+   "title": "ECHL announces fine, suspension",
+   "url": "https://echl.com/news/2027/01/echl-announces-fine-suspension",
+   "date": "2027-01-01",
+   "image": "https://echl.imgix.net/production/echl/post/12746/featured_image/83272f24-5266-4707-8cbf-3a76164a1fbd/playersafety-pr.png?ar=16%3A9&auto=compress%2Cformat&crop=faces%2Ccenter&fit=crop&w=600&s=3d0947d9f0ef911769d23e3f3279381b"
+  },
   {
    "title": "ECHL Today - Jan. 1",
    "url": "https://echl.com/news/2027/01/echl-today-jan-1",
